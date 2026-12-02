@@ -1,7 +1,8 @@
 # Release v1.0
 
 The first release of the repository of "The cost of beyond-quantum correlations in pilot-wave theory": five papers,
-with the code, the run logs and the claims register behind them. Each paper cites this release.
+with the code, the run logs and the claims register behind them. Each paper cites this release. Each paper is dated
+2 December 2026; each paper's DOI is pending.
 
 ## Papers
 

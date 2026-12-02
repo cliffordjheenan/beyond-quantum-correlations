@@ -10,8 +10,8 @@ author's. The fields follow Zenodo's policy on AI for depositors
 - **Title:** The relative-entropy cost of a Popescu–Rohrlich box in pilot-wave theory
 - **Creators:** Heenan, Clifford James. Affiliation: Independent. ORCID: 0009-0002-6449-3302. No AI system is listed
   as a creator or contributor; Zenodo's policy does not allow it.
-- **Publication date:** the date of deposit. The PDF's dateline reads "Draft" and is set to that date, and the PDF
-  rebuilt, before the file is uploaded.
+- **Publication date:** the date of deposit. The PDF's dateline reads 2 December 2026, the date the paper was
+  posted on the author's site; the record's DOI is pending until deposit.
 - **Version:** 1
 - **Language:** English
 - **Licence:** Creative Commons Attribution 4.0 International (CC BY 4.0) for the paper. The code in the linked
