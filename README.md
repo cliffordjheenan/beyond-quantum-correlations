@@ -20,7 +20,8 @@ Clifford James Heenan, ORCID [0009-0002-6449-3302](https://orcid.org/0009-0002-6
 Each folder holds the LaTeX source, the built PDF, the references, and each figure's script with the data it plots;
 `paper.json` (title, author, abstract); `literature.md`, the draft-time literature pass; `references-checked.md`, each
 reference resolved against its record; and `zenodo-record.md`, the text of the paper's archive record. This is release
-v1.0; its notes are `papers/RELEASE-NOTES-v1.0.md`. Each paper's DOI is pending.
+v1.1; its notes are `papers/RELEASE-NOTES-v1.1.md`, and those of v1.0, which the papers cite, are
+`papers/RELEASE-NOTES-v1.0.md`. Each paper's DOI is pending.
 
 ## Claims
 

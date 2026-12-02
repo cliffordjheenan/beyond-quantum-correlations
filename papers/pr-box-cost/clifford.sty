@@ -1,0 +1,351 @@
+% clifford.sty -- the setting of W. K. Clifford, *Elements of Dynamic*,
+% Macmillan, 1878, reconstructed from measurements of the UCLA facsimile.
+% Measurements and their provenance: macmillan-1870s.md (the macmillan skill)
+%
+% ONE KNOB. Everything below is driven by \cliffbase, the body size. Every
+% other quantity is a measured RATIO to it, so changing the body rescales the
+% page and no absolute is duplicated.
+%
+%   MEASURED RATIOS (401 dpi scan, survey of all 240 pages of vol 1)
+%     leading / body ......... 10.23 / 10   = 1.023   (set nearly solid)
+%     measure / body ......... 249.6 / 10   = 24.96   (about 60 characters)
+%     lines per page ......... 43
+%     paragraph lead ......... 0 to 6.8 pt by page: leads added to fill the
+%                              page -> 3 pt stretching to 7, flush bottom
+%     display lead ........... 1.8 - 4.0 pt above and below     -> 0.35 body
+%     heading sizes .......... 1 : 0.85 : 0.64  (glyph widths 7.18:6.10:4.58)
+%     letterspacing .......... book 10.5%, chapter 6.2%, section 5.5% of em
+%     chapter-opening gaps ... sink 6.8, book->chap 3.5, chap->sect 2.9,
+%                              sect->text 1.4, all in lines
+%     figure width ........... median 0.34 of the measure, IQR 0.27-0.45
+%     figure placement ....... 73% set right, text wrapping left; 97% at the
+%                              right whatever the page parity (NOT mirrored)
+%     x-height ............... 4.49 pt at a 10 pt body
+%     stroke contrast ........ 3.3, Scotch / British Modern family
+%     ink .................... #382d29, a warm brown-black, measured
+%     paper .................. #f9efc8, a warm cream, measured
+%     colour ................. four inks from Byrne's Euclid 1847, measured as
+%                              transmittances: red #f34b1d, yellow #f5a60e,
+%                              blue #174357, black #1a190e; never overprinted
+%
+%   INFERRED, not measured
+%     trim ................... every scan on disk is cropped inside the leaf,
+%                              so the trim is unrecoverable. Crown octavo
+%                              (5 x 7.5 in) is the smallest standard octavo
+%                              whose margins come out plausible. It is the
+%                              only trim: a paper set here IS an octavo, and
+%                              a printer scales or imposes it two-up.
+%     margins ................ unmeasurable for the same reason. Derived as
+%                              trim minus block, split 2:3 inner:outer and
+%                              2:3 head:foot.
+%
+%   CHOSEN, and said so
+%     face ................... Old Standard (A. Kryukov), a revival of the
+%                              Modern faces of the 19th-century scientific
+%                              press. Measured against Latin Modern, TeX
+%                              Gyre Termes and Schola on the facsimile's
+%                              own stroke-width statistics: Old Standard is
+%                              the one in the same design family, and with
+%                              an outline stroke of 0.4 standing in for ink
+%                              spread its weight lands on the facsimile's.
+%     section numbering ...... Clifford's headings are unnumbered; a paper
+%                              needs \ref, so sections carry "S 1." in the
+%                              period's form.
+%     figure numbering ....... "Fig. 1." centred above, as p.37; the caption
+%                              text below in the small size, which Clifford
+%                              does not have and a paper does.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{clifford}[2026/09/11 Clifford 1878 setting, reconstructed]
+
+% ---- options --------------------------------------------------------------
+%   texture   paper ground and impression overlay      (default)
+%   plain     no texture: the type, ink colour and figures only
+\newif\ifcliff@texture  \cliff@texturetrue
+\DeclareOption{texture}{\cliff@texturetrue}
+\DeclareOption{plain}{\cliff@texturefalse}
+\DeclareOption*{\PackageWarning{clifford}{Option `\CurrentOption' ignored: the trim is fixed at crown octavo}}
+\ProcessOptions\relax
+
+\RequirePackage{geometry}
+\RequirePackage{fancyhdr}
+\RequirePackage{fontspec}
+\RequirePackage{unicode-math}
+\RequirePackage{calc}
+\RequirePackage{eso-pic}
+\RequirePackage{graphicx}
+\RequirePackage{xcolor}
+\RequirePackage{titlesec}
+\RequirePackage{wrapfig}
+\RequirePackage{tikz}
+
+% Two-sided always. The margins are inner and outer and the folio sits at the
+% outer margin; a one-sided article would put the asymmetry on every page the
+% same way round, which is what the first version did.
+\@twosidetrue
+\@mparswitchtrue
+
+% ---- the knob -------------------------------------------------------------
+% Held as a LENGTH, not a bare number. As a number it concatenates: writing
+% 1.023\cliffbase pt expands to 1.02310pt, which set the leading to one point
+% and ran the document to 132 pages.
+\newlength{\cliffbase}      \setlength{\cliffbase}{10pt}
+
+% ---- measured ratios, as lengths -------------------------------------------
+\newlength{\cliffleading}   \setlength{\cliffleading}{1.023\cliffbase}
+\newlength{\cliffmeasure}   \setlength{\cliffmeasure}{24.96\cliffbase}
+\newlength{\cliffblock}     \setlength{\cliffblock}{43\cliffleading}
+\newlength{\cliffparlead}   \setlength{\cliffparlead}{0.6\cliffbase}
+\newlength{\cliffdisplead}  \setlength{\cliffdisplead}{0.35\cliffbase}
+\newlength{\cliffsmall}     \setlength{\cliffsmall}{0.80\cliffbase}
+\newlength{\cliffsmalll}    \setlength{\cliffsmalll}{0.82\cliffbase}
+\newlength{\clifflarge}     \setlength{\clifflarge}{1.20\cliffbase}
+\newlength{\clifflargel}    \setlength{\clifflargel}{1.32\cliffbase}
+
+% ---- trim INFERRED; margins follow as trim minus block, split 2:3 ----------
+\newlength{\clifftrimw}     \setlength{\clifftrimw}{5in}
+\newlength{\clifftrimh}     \setlength{\clifftrimh}{7.5in}
+\newlength{\cliffhmarg}     \setlength{\cliffhmarg}{\clifftrimw-\cliffmeasure}
+\newlength{\cliffvmarg}     \setlength{\cliffvmarg}{\clifftrimh-\cliffblock}
+
+\geometry{
+  twoside,
+  papersize={\clifftrimw,\clifftrimh},
+  textwidth=\cliffmeasure,
+  textheight=\cliffblock,
+  inner=0.4\cliffhmarg, outer=0.6\cliffhmarg,
+  top=0.4\cliffvmarg,   bottom=0.6\cliffvmarg,
+  headheight=\cliffleading, headsep=1.0\cliffleading, footskip=2.0\cliffleading
+}
+
+% ---- type -----------------------------------------------------------------
+% MEASURED leading/body = 1.023, set nearly solid. Fixed directly rather than
+% through \linespread, so \baselineskip carries the measured value and every
+% gap expressed in \baselineskip below is automatically correct.
+\renewcommand{\normalsize}{%
+  \fontsize{\the\cliffbase}{\the\cliffleading}\selectfont
+  \setlength{\abovedisplayskip}{\cliffdisplead}%
+  \setlength{\belowdisplayskip}{\cliffdisplead}%
+  \setlength{\abovedisplayshortskip}{0.5\cliffdisplead}%
+  \setlength{\belowdisplayshortskip}{0.5\cliffdisplead}}
+\renewcommand{\small}{\fontsize{\the\cliffsmall}{\the\cliffsmalll}\selectfont}
+\renewcommand{\large}{\fontsize{\the\clifflarge}{\the\clifflargel}\selectfont}
+\normalsize
+\setlength{\parindent}{1em}
+% MEASURED: the lead between paragraphs varies by page -- none on book pp. 2
+% and 48, 0.2 to 0.67 of a line on pp. 1 and 10 -- because the compositor
+% added leads between paragraphs to fill the page. So: a small natural lead
+% that stretches to the largest measured value, and pages set flush at the
+% foot, which is TeX's version of the same practice.
+\setlength{\parskip}{0.3\cliffbase plus 0.4\cliffbase}
+\flushbottom
+% CHOSEN: the measure is 60 characters and the face sets wide, so the
+% paragraph builder is allowed the loose word spacing the facsimile shows
+% rather than an overfull line.
+\tolerance=1500
+\emergencystretch=1.5em
+
+% The face, with an outline stroke of 0.4 standing in for the ink spread of
+% letterpress; see the header. Small caps are synthesised by fontspec since
+% Old Standard carries none.
+\setmainfont{OldStandard-Regular.otf}[
+  BoldFont=OldStandard-Bold.otf,
+  ItalicFont=OldStandard-Italic.otf,
+  FakeBold=0.4]
+% Mathematics: letters and digits from the text face, as Clifford sets them;
+% operators, relations and Greek from Latin Modern Math.
+\setmathfont{latinmodern-math.otf}
+\setmathfont{OldStandard-Regular.otf}[range=up/{latin,Latin,num},FakeBold=0.4]
+\setmathfont{OldStandard-Italic.otf}[range=it/{latin,Latin},FakeBold=0.4]
+
+% Letterspacing. microtype's \textls does not work under XeTeX, which tectonic
+% runs; fontspec's LetterSpace does. It takes a percentage of the font size.
+\newcommand{\ls}[2]{{\addfontfeature{LetterSpace=#1}#2}}
+\newcommand{\cliff@caps}[1]{\ls{5.5}{\MakeUppercase{#1}}}
+
+% ---- ink and paper -------------------------------------------------------
+% MEASURED from the facsimile at 300 dpi, scan page 14:
+%   paper  RGB 249.4 239.3 200.3  = #f9efc8, a warm cream
+%   ink    RGB  56.2  45.2  41.5  = #382d29, a warm brown-black, NOT neutral
+% The ink is set as measured rather than to black, which is the single most
+% visible difference between a letterpress page and a laser one.
+\definecolor{cliffink}{RGB}{56,45,41}
+\definecolor{cliffpaper}{RGB}{249,239,200}
+\AtBeginDocument{\color{cliffink}}
+% The four inks of Byrne's *Euclid* (Pickering 1847), MEASURED as
+% transmittances over its paper and applied to this paper. Flat opaque spot
+% colours that never overprint; see the spec, "colour". Figures from
+% the engrave crate define the same four values themselves.
+\definecolor{cliffred}{RGB}{243,75,29}
+\definecolor{cliffyellow}{RGB}{245,166,14}
+\definecolor{cliffblue}{RGB}{23,67,87}
+\definecolor{cliffblack}{RGB}{26,25,14}
+
+% Paper ground behind every page, impression overlay in front of it. Both are
+% generated by make-paper.py from the measured colours. They are looked for
+% beside the document.
+% (\IfFileExists is not expandable, so the lookup runs at load time and
+% stores a plain string; an \edef around it left an open \csname.)
+\newcommand{\cliff@texfile}[2]{%
+  \IfFileExists{#2}{\def#1{#2}}{\def#1{}}}
+\ifcliff@texture
+  \cliff@texfile{\cliff@ground}{paper-ground.jpg}
+  \cliff@texfile{\cliff@grain}{paper-grain.png}
+  \ifx\cliff@ground\@empty
+    \PackageWarning{clifford}{paper-ground.jpg not found beside the document; setting without texture}
+  \else
+    \AddToShipoutPictureBG{\put(0,0){%
+      \includegraphics[width=\paperwidth,height=\paperheight]{\cliff@ground}}}
+    \AddToShipoutPictureFG{\put(0,0){%
+      \includegraphics[width=\paperwidth,height=\paperheight]{\cliff@grain}}}
+  \fi
+\fi
+
+% ---- running heads --------------------------------------------------------
+% MEASURED: folio at the OUTER margin, title centred in letterspaced caps,
+% no article number (which is where Clifford differs from Maxwell).
+\newcommand{\cliffordhead}{}
+\newcommand{\setrunninghead}[1]{\renewcommand{\cliffordhead}{#1}}
+\newcommand{\cliffordsig}{}
+\newcommand{\setsignature}[1]{\renewcommand{\cliffordsig}{#1}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\normalfont\small\thepage}
+\fancyhead[CE,CO]{\normalfont\small\cliff@caps{\cliffordhead}}
+\renewcommand{\headrulewidth}{0pt}
+
+% MEASURED: on a chapter opening the running head is suppressed and the folio
+% moves to the foot, beside the gathering signature.
+\fancypagestyle{cliffordopening}{%
+  \fancyhf{}%
+  \fancyfoot[L]{\normalfont\small\cliffordsig}%
+  \fancyfoot[R]{\normalfont\small\thepage}%
+  \renewcommand{\headrulewidth}{0pt}}
+\let\ps@plain\ps@cliffordopening
+
+% ---- divisions, book form -------------------------------------------------
+% MEASURED gaps, in lines, from the facsimile's chapter opening (book p.1)
+% anchored against a normal page (book p.2). Each \vspace is the measured gap
+% less the one line the heading itself occupies.
+%     sink before BOOK ....... 6.8 lines  ->  5.8 blank
+%     BOOK -> CHAPTER ........ 3.5        ->  2.5
+%     CHAPTER -> SECTION ..... 2.9        ->  1.9
+%     SECTION -> text ........ 1.4        ->  0.4
+% Sizes 1 : 0.85 : 0.64 from measured glyph widths 7.18 : 6.10 : 4.58.
+% Each heading is boxed to exactly one \baselineskip, whatever its type size,
+% so the measured gaps -- baseline to baseline -- hold as written.
+\newcommand{\cliffheadline}[1]{%
+  \par\noindent
+  \makebox[\linewidth][c]{\raisebox{0pt}[\baselineskip][0pt]{#1}}\par}
+\newcommand{\bookhead}[1]{%
+  \thispagestyle{cliffordopening}%
+  \vspace*{8.4\baselineskip}%
+  \cliffheadline{\normalfont\large\ls{10.5}{\MakeUppercase{#1}}}%
+  \vspace{2.5\baselineskip}}
+\newcommand{\chapterhead}[1]{%
+  \cliffheadline{\normalfont\normalsize\ls{6.2}{\MakeUppercase{#1}}}%
+  \vspace{1.9\baselineskip}}
+% No space above: at a chapter opening this follows \chapterhead, whose
+% trailing 1.9 lines already give the measured 2.9-line gap.
+\newcommand{\sectionhead}[1]{%
+  \cliffheadline{\normalfont\small\ls{5.5}{\MakeUppercase{#1}}}%
+  \vspace{0.4\baselineskip}\par\noindent\ignorespaces}
+% Mid-text section head, which does need space above it.
+\newcommand{\sectionheadmid}[1]{%
+  \par\vspace{1.2\baselineskip}\sectionhead{#1}}
+\newcommand{\opening}[1]{\textsc{#1}}
+
+% ---- divisions, paper form -------------------------------------------------
+% \section in the form of Clifford's section head: centred, small,
+% letterspaced caps, closed with a period. Numbered "S 1." because a paper
+% cross-references its sections; Clifford's own are unnumbered.
+\newcommand{\cliff@sechead}[1]{\cliff@caps{#1.}}
+\titleformat{\section}[block]
+  {\centering\normalfont\small}{\S\,\thesection.}{0.5em}{\cliff@sechead}
+\titlespacing*{\section}{0pt}{1.2\baselineskip minus 0.2\baselineskip}{0.4\baselineskip}
+\titleformat{\subsection}[runin]
+  {\normalfont\itshape}{\thesubsection.}{0.5em}{}[.]
+\titlespacing*{\subsection}{\parindent}{0.6\baselineskip}{0.5em}
+\titleformat{\subsubsection}[runin]
+  {\normalfont\itshape}{}{0pt}{}[.]
+\titlespacing*{\subsubsection}{\parindent}{0.3\baselineskip}{0.5em}
+
+% The title block as a chapter opening: the sink, the title in the book size,
+% the author in small caps, the date small; running head suppressed and the
+% folio at the foot, as the facsimile's p.1.
+\renewcommand{\maketitle}{%
+  \thispagestyle{cliffordopening}%
+  \vspace*{5.8\baselineskip}%
+  {\centering\normalfont\large\ls{10.5}{\MakeUppercase{\@title}}\par}%
+  \vspace{1.5\baselineskip}%
+  {\centering\normalfont\normalsize\renewcommand{\thanks}[1]{\footnote{##1}}\textsc{\@author}\par}%
+  \vspace{0.3\baselineskip}%
+  {\centering\normalfont\small\@date\par}%
+  \vspace{1.6\baselineskip}}
+% The book class has no abstract; define it there, redefine it in article.
+\@ifundefined{abstract}{\let\cliff@defenv\newenvironment}{\let\cliff@defenv\renewenvironment}
+\cliff@defenv{abstract}{%
+  \par\cliffheadline{\normalfont\small\ls{5.5}{ABSTRACT.}}%
+  \vspace{0.2\baselineskip}%
+  \begin{list}{}{\leftmargin=1.5em \rightmargin=1.5em \parsep=0.5\cliffparlead
+    \listparindent=1em \itemindent=\listparindent \topsep=0pt \partopsep=0pt}%
+  \item\relax\small\ignorespaces}
+  {\end{list}\vspace{0.8\baselineskip}}
+
+% ---- figures --------------------------------------------------------------
+% MEASURED: width median 0.34 of the measure (IQR 0.27-0.45); 73% set right
+% with text wrapping left, and 97% at the right whatever the page parity, so
+% the layout is NOT mirrored across the spread. "Fig. 1." centred above in the
+% small size, as p.37; the caption text, which Clifford does not have, is set
+% below in the small size, centred, with no label.
+%
+% Three placements:
+%   cliffordwrap[0.34]   set right, text wrapping left  (Clifford's 73%)
+%   cliffordfigure       full measure                    (his 5%)
+%   cliffordplate        a page of its own               (Maxwell's plates)
+% and cliffordtable, which labels "Table 1." the same way.
+%
+% \cliffordwrap must be issued INSIDE a paragraph, not before one. A previous
+% version put it after a heading, where wrapfig silently dropped the figure.
+% \caption inside these takes the text only; the number was set above.
+\newcommand{\cliff@numabove}[2]{%
+  \refstepcounter{#1}%
+  {\normalfont\small #2~\csname the#1\endcsname.}\par\nobreak
+  \vspace{0.4\baselineskip}}
+% A caption shorter than the line is centred; a longer one is justified in
+% the small size, indented an em each side.
+\newcommand{\cliff@captionbelow}[1]{%
+  \par\vspace{0.4\baselineskip}%
+  \begingroup\normalfont\small
+  \settowidth{\@tempdima}{#1}%
+  \ifdim\@tempdima<\linewidth
+    {\centering #1\par}%
+  \else
+    {\leftskip=1em \rightskip=1em \parindent=0pt #1\par}%
+  \fi
+  \endgroup}
+% Built on \wrapfigure/\endwrapfigure directly, not \begin{wrapfigure}: an
+% extra environment group around wrapfig undoes its \aftergroup hook and the
+% figure is silently carried to the end of the document.
+\newenvironment{cliffordwrap}[1][0.34]%
+  {\wrapfigure{r}{#1\cliffmeasure}\centering
+   \cliff@numabove{figure}{Fig.}%
+   \renewcommand{\caption}[1]{\cliff@captionbelow{##1}}}%
+  {\endwrapfigure}
+\newenvironment{cliffordfigure}%
+  {\begin{figure}[!htb]\centering
+   \cliff@numabove{figure}{Fig.}%
+   \renewcommand{\caption}[1]{\cliff@captionbelow{##1}}}%
+  {\end{figure}}
+\newenvironment{cliffordplate}%
+  {\begin{figure}[p]\centering\vspace*{\fill}%
+   \cliff@numabove{figure}{Fig.}%
+   \renewcommand{\caption}[1]{\cliff@captionbelow{##1}}}%
+  {\vspace*{\fill}\end{figure}}
+\newenvironment{cliffordtable}%
+  {\begin{table}[!htb]\centering
+   \cliff@numabove{table}{Table}%
+   \renewcommand{\caption}[1]{\cliff@captionbelow{##1}}}%
+  {\end{table}}
+
+\endinput
