@@ -1,0 +1,37 @@
+     Running tests/cost_minimum_and_influence_over_the_schmidt_family.rs (target/release/build/cglmp-guidance/8005cd8d00125418/out/cost_minimum_and_influence_over_the_schmidt_family-8005cd8d00125418)
+
+running 1 test
+(C17) d = 3, gamma 0.60: influence 0.825581 (60^2: 0.825579)
+(C17) d = 3, gamma 0.70: influence 0.870550 (60^2: 0.870548)
+(C17) d = 3, gamma 0.79: influence 0.901276 (60^2: 0.901275)
+(C17) d = 3, gamma 0.87: influence 0.921498 (60^2: 0.921497)
+(C17) d = 3, gamma 0.91: influence 0.929315 (60^2: 0.929314)
+(C17) d = 3, gamma 1.00: influence 0.941852 (60^2: 0.941851)
+(C17) d = 3, gamma 1.15: influence 0.949428 (60^2: 0.949426)
+(C17) d = 3: successive differences ["+4.50e-2", "+3.07e-2", "+2.02e-2", "+7.82e-3", "+1.25e-2", "+7.58e-3"]; largest quadrature difference 1.4e-6; strictly monotone: yes
+(C17) d = 4, gamma 0.65: influence 1.554142 (60^2: 1.554139)
+(C17) d = 4, gamma 0.77: influence 1.652692 (60^2: 1.652688)
+(C17) d = 4, gamma 0.83: influence 1.688999 (60^2: 1.688996)
+(C17) d = 4, gamma 0.87: influence 1.709011 (60^2: 1.709007)
+(C17) d = 4, gamma 0.91: influence 1.725976 (60^2: 1.725972)
+(C17) d = 4, gamma 1.00: influence 1.754316 (60^2: 1.754313)
+(C17) d = 4, gamma 1.06: influence 1.766699 (60^2: 1.766695)
+(C17) d = 4: successive differences ["+9.85e-2", "+3.63e-2", "+2.00e-2", "+1.70e-2", "+2.83e-2", "+1.24e-2"]; largest quadrature difference 3.9e-6; strictly monotone: yes
+[0 s]
+(C16) d = 3, M = 120000, seed 0x5EED_A20A, 8 blocks
+test cost_minimum_and_influence_over_the_schmidt_family has been running for over 60 seconds
+(C16) gamma 0.79: cost 0.46610 = -ln q 0.45171 + T2 0.01440  [96 s]
+(C16) gamma 0.89: cost 0.42218 = -ln q 0.41177 + T2 0.01041  [193 s]
+(C16) gamma 1.00: cost 0.43015 = -ln q 0.42073 + T2 0.00942  [290 s]
+(C16) gamma 1.15: cost 0.45664 = -ln q 0.44739 + T2 0.00924  [385 s]
+(C16) cost(1.00) - cost(0.89) = +0.00797 +/- 0.00047 (blocks), +17.01 SE
+(C16) cost(0.79) - cost(0.89) = +0.04392 +/- 0.00085 (blocks), +51.46 SE
+(C16) cost(1.15) - cost(1.00) = +0.02649 +/- 0.00050 (blocks), +52.88 SE
+finished in 386 s
+test cost_minimum_and_influence_over_the_schmidt_family ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 385.56s
+
+   Compiling cglmp-guidance v0.1.0 (~/Documents/Research/beyond-quantum-correlations/compute/crates/cglmp-guidance)
+    Building [=============>               ] 1/2: apparatus_label_placement_p…
+    Finished `release` profile [optimized] target(s) in 1.16s

@@ -1,0 +1,255 @@
+\documentclass[aps,pra,reprint,superscriptaddress,nofootinbib]{revtex4-2}
+\usepackage{amsmath}
+\usepackage{amssymb}
+% Loaded for \url in the footnotes; hidelinks suppresses coloured link borders, and xurl lets the long file paths
+% break at any character so they stay inside the column.
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+% \ptitle{...} names a paragraph's topic in the source and prints nothing.
+\newcommand{\ptitle}[1]{}
+
+\begin{document}
+
+\title{The relative-entropy cost of staying non-signalling at the algebraic
+maximum away from maximal entanglement in pilot-wave theory}
+
+\author{Clifford James Heenan}
+\affiliation{Independent}
+
+\date{Draft}
+
+\thanks{\copyright{} 2026 Clifford James Heenan. This work is licensed under a
+Creative Commons Attribution 4.0 International License,
+\url{https://creativecommons.org/licenses/by/4.0/}.}
+
+\begin{abstract}
+In pilot-wave models of Bell experiments, a distribution of hidden
+configurations that attains the algebraic maximum of a Bell expression has a
+relative entropy from the Born distribution that splits into two terms: the
+cost of concentrating on the extremal class, and the cost of making the
+concentrated ensemble non-signalling. At the singlet the second term is zero,
+because a reflection of the configuration plane preserves the Born density and
+negates each outcome. We compute it away from the singlet. For spin measured
+along directions in a plane, it is positive at every partially entangled
+state examined ($a$ from $0.7$ to $0.2$). At the settings that maximise the singlet's quantum value it rises from
+$0.028$ to $1.007$~nats as the state moves from $a = 0.7$ to $a = 0.2$. At
+settings refined to minimise the total cost it remains, at $0.0435$, $0.138$
+and $0.459$~nats for $a = 0.6$, $0.4$ and $0.2$. For the measurement of
+Collins, Gisin, Linden, Massar and Popescu (CGLMP) at two outcomes the parity
+holds at every entanglement and the term vanishes. At three outcomes their relations break the parity at every state, and
+the term is measured present even at maximal entanglement.
+\end{abstract}
+
+\maketitle
+
+\ptitle{The cost splits in two}
+In de Broglie--Bohm theory~\cite{BohmPhysRev1952} a distribution $\sigma$ of
+initial configurations other than the Born distribution $p = |\psi|^2$ can
+exceed the quantum bound on a Bell expression. If $\sigma$ attains the
+algebraic maximum, it is supported on the extremal class $E$, the configurations
+whose outcomes at all four setting pairs attain it, and
+\begin{equation}
+  \mathrm{KL}(\sigma\,\|\,p) = -\ln q + \mathrm{KL}(\sigma\,\|\,p_E),
+  \label{eqn:split}
+\end{equation}
+with $q$ the Born measure of $E$ and $p_E$ the Born distribution conditioned on
+it~\cite[Eq.~(1)]{HeenanCostDimension2026}. The left side is Valentini's
+$H$-function~\cite{ValentiniPhysLettA1991a} evaluated at $\sigma$. The second
+term, minimised over $\sigma$ supported on $E$ and satisfying no-signalling, we
+write $T_2$. It is the relative entropy of staying non-signalling once the
+extremal class has been reached. Valentini proved that every deterministic
+hidden-variable theory reproducing quantum theory in equilibrium predicts
+signals at the statistical level for non-equilibrium
+ensembles~\cite{ValentiniPhysLettA2002}. Not every such ensemble signals: at the
+singlet $p_E$ itself does not (below). $T_2$ prices how far the cheapest
+non-signalling ensemble sits from $p_E$.
+
+\ptitle{At the singlet it vanishes; elsewhere it is measured here}
+For two spin-$\tfrac12$ particles in the singlet, measured by Stern--Gerlach
+magnets with one coordinate per particle, the reflection $z \mapsto -z$ of the
+configuration plane preserves the Born density and negates each outcome. The
+extremal class of the Clauser--Horne--Shimony--Holt (CHSH)
+expression~\cite{ClauserPhysRevLett1969} is then invariant under it, so
+conditioning on $E$ leaves every marginal at one half and
+$T_2 = 0$~\cite{HeenanPRBox2026}. The density is parity-even exactly when the
+squared amplitudes satisfy $|c_{++}|^2 = |c_{--}|^2$ and
+$|c_{+-}|^2 = |c_{-+}|^2$~\cite{HeenanOrderStructure2026}. Off the singlet
+that can fail, and this paper measures what restoring no-signalling then costs
+at the Popescu--Rohrlich value $|S| = 4$~\cite{PopescuFoundPhys1994}, and at
+$I_3 = 4$ for three outcomes.
+
+\ptitle{The models and the estimator}
+The models are those of Refs.~\cite{HeenanPRBox2026,HeenanCostDimension2026}:
+an impulsive magnet giving outcome $k$ a mean momentum proportional to its
+position in the outcome order, free Gaussian branches of width $\sigma = 1$,
+impulse $10$, read-out at $t = 2$, $\hbar = m = 1$, and the outcome read as
+the nearest packet. The state $\cos a\,|{+}z,{-}z\rangle - \sin a\,|{-}z,{+}z\rangle$
+is measured along directions in the $x$--$z$ plane; at three outcomes, Schmidt
+states are measured with CGLMP's phases and Fourier bases~\cite[Eqs.~(13)--(15)]{CollinsPRL2002}.
+Initial configurations are drawn from the Born distribution rather than placed
+on a grid. Each conditioned ensemble's outcome-pattern frequencies give $T_2$
+as a convex projection, solved through its dual. Any extremum found by a search
+over settings is read out on a fresh, independent sample, since the minimum of
+many noisy values on the sample that selected it is biased low. That bias was
+found in this work at three to four standard errors.\footnote{Code and runs in
+the study's repository at release v1.0, under
+\url{compute/crates/stern-gerlach-guidance/tests/} and
+\url{compute/crates/cglmp-guidance/tests/}, with full output in \url{runs/}.
+Each table names its test and run.}
+
+\ptitle{The parity is decided before any trajectory is run}
+Whether $T_2$ can vanish follows from the joint probabilities and from the Bell
+expression's relations. For CGLMP's measurement on any Schmidt state the joint
+probability $P(k,l)$ depends only on $k - l$. At two outcomes this forces
+$P(0,0) = P(1,1)$ and $P(0,1) = P(1,0)$, the parity condition, at every
+entanglement, so $T_2 = 0$ there identically. For spin measured in a plane,
+$|c_{++}|^2 - |c_{--}|^2$ reaches $0.33$ and $|c_{+-}|^2 - |c_{-+}|^2$ reaches
+$0.79$ over the settings used, at $a = 0.2$, so at those settings the parity
+fails at every $a \neq \pi/4$. Off the singlet it survives only with both
+magnets along the axis perpendicular to the state's quantisation axis, where
+the quantum value is at most $2$~\cite{HeenanOrderStructure2026}. At three outcomes the reflection maps outcome $k$ to $2 - k$.
+CGLMP's relation $s = B_1 - A_2 - 1 = 0$~\cite[Eq.~(7)]{CollinsPRL2002} then
+becomes $s = 1 \pmod 3$, so the extremal class is not mapped to itself at any
+state or settings, and no parity argument applies.
+
+\begin{table}[b]
+\caption{\label{tab:fixed} Spin measured in a plane, settings $(0, \pi/2;
+\pi/4, -\pi/4)$, $80\,000$ Born-sampled configurations per state. $T_2$ is the
+cost of staying non-signalling, and ``signal'' is the largest change of one
+wing's marginal with the other wing's setting before projection. At the singlet
+$T_2 = 9\times10^{-7}$, against an estimator floor of $1.5\times10^{-5}$. CGLMP's
+two-outcome measurement gives $T_2 \le 2\times10^{-5}$ at every $a$ from
+$\pi/4$ to $0.2$.\footnote{Tests
+\url{no_signalling_cost_for_spin_measurements_away_from_maximal_entanglement.rs}
+and \url{no_signalling_cost_away_from_maximal_entanglement.rs}; runs
+\url{runs/2026-11-27-no-signalling-cost-for-spin-measurements-full.log} and
+\url{runs/2026-11-27-no-signalling-cost-away-from-maximal-entanglement-full.log}.}}
+\begin{ruledtabular}
+\begin{tabular}{cccccc}
+$a$ & $q$ & $-\ln q$ & $T_2$ (nats) & signal & total (nats) \\
+\hline
+$\pi/4$ & 0.7081 & 0.3452 & $<10^{-5}$ & 0.001 & 0.3452 \\
+0.7 & 0.6567 & 0.4205 & 0.0280 & 0.049 & 0.4486 \\
+0.6 & 0.5825 & 0.5404 & 0.0763 & 0.102 & 0.6167 \\
+0.5 & 0.4907 & 0.7119 & 0.1404 & 0.159 & 0.8524 \\
+0.4 & 0.3853 & 0.9539 & 0.2391 & 0.224 & 1.1929 \\
+0.3 & 0.2705 & 1.3076 & 0.4240 & 0.304 & 1.7316 \\
+0.2 & 0.1662 & 1.7946 & 1.0070 & 0.380 & 2.8016 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\ptitle{The term grows as entanglement falls}
+For spin measured in a plane, at the settings that maximise the singlet's
+quantum value, $T_2$ is positive at every partially entangled state examined
+and grows
+from $0.028$ to $1.007$~nats between $a = 0.7$ and $a = 0.2$
+(Table~\ref{tab:fixed}), from $6$ to $36$ per cent of the total. The checks run
+beside it hold. The trajectories reproduce the quantum CHSH value within
+$1.9$ standard errors at every state. The singlet gives $q = 0.7081 \pm 0.0016$
+against $1/\sqrt 2$. The product state $a = 0$ gives no configuration with
+$|S| = 4$.
+
+\ptitle{Minimising over settings lowers the term and does not remove it}
+Settings were first searched over all arrangements of four directions on a
+15-degree grid, then refined from the grid's best by a local search, and read
+out on a fresh sample of $10\,000$ (Table~\ref{tab:refined}). At the singlet
+the search reaches the closed-form minimum
+$\ln(3\sqrt3/4) = 0.2616$~nats~\cite{HeenanPRBox2026}: three setting
+differences of $55.5^\circ$ against $54.74^\circ$, read out at $0.2636 \pm
+0.0055$. Away from it, the cost-minimising settings lower the total cost and
+leave $T_2$ at $0.0435$, $0.138$ and $0.459$~nats, each above ten times the
+estimator floor ($2.9\times10^{-3}$, the largest value over all singlet
+arrangements, where the exact value is zero). On the grid,
+arrangements with $T_2$ near the floor appear at $a = 0.6$ and $0.4$ only with
+extremal classes of Born measure about $0.09$, at two to four times the
+minimum total cost, and at $a = 0.2$ none appears. Those arrangements were
+found as in-sample extremes; whether they survive a fresh sample is open.
+
+\begin{table}[t]
+\caption{\label{tab:refined} Settings refined (Nelder--Mead) from the best
+arrangement on a 15-degree grid to minimise the total cost; values on an
+independent sample of $10\,000$. Angles in degrees,
+$(a_0, a_1;\, b_0, b_1)$.\footnote{Tests
+\url{settings_minimising_the_no_signalling_cost.rs} and
+\url{settings_minimising_the_no_signalling_cost_off_the_grid.rs}; runs
+\url{runs/2026-11-27-settings-minimising-the-no-signalling-cost-full.log} and
+\url{runs/2026-11-27-settings-minimising-the-no-signalling-cost-off-the-grid-full.log}.}}
+\begin{ruledtabular}
+\begin{tabular}{cccc}
+$a$ & settings & total (nats) & $T_2$ (nats) \\
+\hline
+$\pi/4$ & $3.4, 114.3;\ 58.9, 307.9$ & $0.2636 \pm 0.0055$ & $5\times10^{-5}$ \\
+0.6 & $29.9, 283.4;\ 334.3, 79.1$ & $0.5597 \pm 0.0082$ & 0.0435 \\
+0.4 & $20.2, 286.1;\ 330.0, 61.3$ & $1.1651 \pm 0.0134$ & 0.1379 \\
+0.2 & $43.8, 315.4;\ 179.8, 240.6$ & $2.3349 \pm 0.0235$ & 0.4589 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\ptitle{At three outcomes the term is present at maximal entanglement}
+At three outcomes and CGLMP's settings $T_2$ is resolved from zero at every
+state examined, from $0.013$~nats at maximal entanglement to $0.225$~nats at
+Schmidt coefficients proportional to $(1, 0.4, 0.2)$ (Table~\ref{tab:three}).
+Offsets refined by a local search from CGLMP's lower the total cost by $0.08$
+to $0.14$~nats at every state, and they do so by giving up quantum violation
+for a larger extremal class. At the refined offsets $T_2$ is of similar size,
+but a sample of $6000$ resolves it from zero at one of the four states only.
+
+\begin{table}[t]
+\caption{\label{tab:three} Three outcomes, Schmidt coefficients (normalised)
+as listed; CGLMP's offsets $(\alpha_1, \beta_0, \beta_1) = (\tfrac12,
+\tfrac14, -\tfrac14)$ and offsets refined by Nelder--Mead (30 evaluations, a
+local minimum). Values on an independent sample of $6000$; an asterisk marks
+$T_2$ not resolved from zero at that sample.\footnote{Test
+\url{no_signalling_cost_at_dimension_three_off_the_family.rs}; run
+\url{runs/2026-11-27-no-signalling-cost-at-dimension-three-off-the-family-full.log}.}}
+\begin{ruledtabular}
+\begin{tabular}{ccccc}
+state & \multicolumn{2}{c}{CGLMP's offsets} & \multicolumn{2}{c}{refined offsets} \\
+ & total & $T_2$ & total & $T_2$ \\
+\hline
+$(1, 1, 1)$ & 0.447 & 0.013 & 0.365 & $0.013^{*}$ \\
+$(1, 0.792, 1)$ & 0.489 & 0.020 & 0.378 & 0.019 \\
+$(1, 0.7, 0.4)$ & 0.734 & 0.041 & 0.640 & $0.026^{*}$ \\
+$(1, 0.4, 0.2)$ & 1.444 & 0.225 & 1.306 & $0.175^{*}$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\ptitle{Scope}
+Every number is computed from a model and is a statement about it, not about a
+measurement of nature. The settings refined here are local minima: no other
+region of settings is excluded beyond the coverage of the 15-degree grid at two
+outcomes. The three-outcome results rest on four states and a sample of $6000$.
+The apparatus scale (impulse, packet width, read-out time) was not varied for
+$T_2$; the independence of $q$ from it was measured in
+Ref.~\cite{HeenanCostDimension2026} only. At every arrangement in
+Tables~\ref{tab:refined} and~\ref{tab:three} the solver's constraint residual is
+at most $10^{-12}$, which by weak duality certifies each $T_2$ as the
+minimum.\footnote{Tests
+\url{feasibility_residual_at_the_reported_two_outcome_arrangements.rs} and
+\url{feasibility_residual_at_the_reported_three_outcome_arrangements.rs}, run
+log \url{runs/2026-11-27.log}.}
+In the language of simulation resources, partially entangled states need more
+nonlocal resources, used less often~\cite{BrunnerPRA2008}; the present
+quantity is in another currency, and no comparison of numbers is made. To our
+knowledge no earlier work prices staying non-signalling in relative entropy.
+
+\ptitle{Tool and computational resource disclosure}
+\section*{Tool and computational resource disclosure}
+The computations, the derivations of the parity conditions, the literature
+searches and the drafting of this paper were carried out with Claude (Anthropic,
+model Claude Opus~5.5) under the author's direction, in Rust (cargo workspace
+\texttt{compute/}, fixed-step fourth-order Runge--Kutta, Born sampling with a
+fixed seed) at the release given above, with every run's full output kept in
+the repository. The repository is \url{https://github.com/cliffordjheenan/beyond-quantum-correlations}, release v1.0; every path given in this paper is relative to it. The results were re-examined in a referee check run by the
+same assistant, recorded in the repository (\texttt{review/}). The author
+directed the work and delegated the acceptance of each claim's statement to the
+assistant. Responsibility for the correctness of
+the arguments and results, and for the completeness and accuracy of the
+citations, rests with the author. No automated system is credited as an author.
+
+\bibliography{refs}
+\end{document}

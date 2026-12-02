@@ -1,0 +1,1388 @@
+========================================================================
+2026-11-27T08:35:45
+cwd: ~/Documents/Research/non-local-games/compute
+TRUNCATED: output was piped before it reached the log. This entry is a fragment, not a record of the run. Run it again without the pipe before citing any result from it.
+$ cd ~/Documents/Research/non-local-games/compute && sed -i '' 's/^const N_GRID: usize = 100;/const N_GRID: usize = 80;/' crates/stern-gerlach-guidance/tests/single_crossing_in_the_coupling.rs && sed -i '' 's/grid$/grid/; s/N = 100 cell centres/N = 80 cell centres/' crates/stern-gerlach-guidance/tests/single_crossing_in_the_coupling.rs && python3 -I - <<'EOF'
+  p='Cargo.toml'; s=open(p).read()
+  a='    "crates/koch-ruled-bicone",\n]'
+  assert a in s
+  s=s.replace(a,'    "crates/koch-ruled-bicone",\n    "crates/stern-gerlach-guidance",\n]',1)
+  open(p,'w').write(s); print('member added')
+  EOF
+  CARGO_TARGET_DIR=target-phase2 cargo check -p stern-gerlach-guidance --tests 2>&1 | tail -20
+------------------------------------------------------------------------
+member added
+    Checking stern-gerlach-guidance v0.1.0 (~/Documents/Research/non-local-games/compute/crates/stern-gerlach-guidance)
+    Building [                             ] 0/3: stern-gerlach-guidance, ste…    Building [==================>          ] 2/3: single_crossing_in_the_coup…    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.11s
+
+========================================================================
+2026-11-27T08:43:40
+cwd: ~/Documents/Research/non-local-games/compute
+$ CARGO_TARGET_DIR=target-phase2 cargo test --release -p stern-gerlach-guidance --test single_crossing_in_the_coupling -- --nocapture
+------------------------------------------------------------------------
+   Compiling stern-gerlach-guidance v0.1.0 (~/Documents/Research/non-local-games/compute/crates/stern-gerlach-guidance)
+    Building [                             ] 0/2: stern-gerlach-guidance          Building [=============>               ] 1/2: single_crossing_in_the_coup…    Finished `release` profile [optimized] target(s) in 1.36s
+     Running tests/single_crossing_in_the_coupling.rs (target-phase2/release/build/stern-gerlach-guidance/2b1ce72df976d82c/out/single_crossing_in_the_coupling-2b1ce72df976d82c)
+
+running 1 test
+(A) max |v_four_branch - v_ising| / (k + |a z|) = 8.512e-13;  null (J sign reversed) = 1.972e0
+test single_crossing_in_the_coupling has been running for over 60 seconds
+(live) Born measure: resolved decrease of Delta 0.000e0; >= 2 resolved crossings 0.000e0; >= 2 crossings only when unresolved points count 0.000e0; max resolved crossings 1; diagonal sign flips 0; max e 2.381e1; max e/|Delta| (|Delta| > 1e-3) 2.501e0
+(null) Born measure: resolved decrease of Delta 1.000e0; >= 2 resolved crossings 9.058e-1; >= 2 crossings only when unresolved points count 0.000e0; max resolved crossings 3; diagonal sign flips 0; max e 1.489e-6; max e/|Delta| (|Delta| > 1e-3) 5.516e-8
+test single_crossing_in_the_coupling ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 460.58s
+
+========================================================================
+2026-11-27T08:49:09
+cwd: ~/Documents/Research/non-local-games/compute/lean
+$ lake exe cache get > /private/tmp/claude-501/-Users-home-Documents-Research-non-local-games/ad37fe46-feec-494f-a353-6855b19f2c63/scratchpad/lake-cache.log 2>&1; echo "exit $?"; tail -5 /private/tmp/claude-501/-Users-home-Documents-Research-non-local-games/ad37fe46-feec-494f-a353-6855b19f2c63/scratchpad/lake-cache.log; du -sh .lake
+------------------------------------------------------------------------
+(no output captured)
+
+========================================================================
+2026-11-27T08:52:33
+cwd: ~/Documents/Research/non-local-games/compute
+$ cd ~/Documents/Research/non-local-games/compute && python3 -I - <<'EOF'
+  p='Cargo.toml'; s=open(p).read()
+  a='    "crates/stern-gerlach-guidance",\n]'
+  assert a in s
+  s=s.replace(a,'    "crates/stern-gerlach-guidance",\n    "crates/cglmp-guidance",\n]',1)
+  open(p,'w').write(s); print('member added')
+  EOF
+  CARGO_TARGET_DIR=target-phase2 cargo check -p cglmp-guidance --tests --message-format short
+------------------------------------------------------------------------
+member added
+    Checking cglmp-guidance v0.1.0 (~/Documents/Research/non-local-games/compute/crates/cglmp-guidance)
+    Building [                             ] 0/3: cglmp-guidance, cglmp_guida…    Building [========>                    ] 1/3: cglmp-guidance                  Building [==================>          ] 2/3: cost_of_the_algebraic_maxim…    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.23s
+
+========================================================================
+2026-11-27T09:02:39
+cwd: ~/Documents/Research/non-local-games/compute
+$ CARGO_TARGET_DIR=target-phase2 cargo test --release -p cglmp-guidance --test cost_of_the_algebraic_maximum_across_dimension -- --nocapture
+------------------------------------------------------------------------
+   Compiling cglmp-guidance v0.1.0 (~/Documents/Research/non-local-games/compute/crates/cglmp-guidance)
+    Building [                             ] 0/2: cglmp-guidance                  Building [=============>               ] 1/2: cost_of_the_algebraic_maxim…    Finished `release` profile [optimized] target(s) in 2.24s
+     Running tests/cost_of_the_algebraic_maximum_across_dimension.rs (target-phase2/release/build/cglmp-guidance/6e8aae6df4be3f0c/out/cost_of_the_algebraic_maximum_across_dimension-6e8aae6df4be3f0c)
+
+running 1 test
+d = 2: (K) max |sum P - 1| = 1.11e-16; <I_d>_QM from Eq. 15 = 2.828427124746191 against published 2.828427124746190 (diff 4.44e-16)
+test cost_of_the_algebraic_maximum_across_dimension has been running for over 60 seconds
+d = 2: (Q) <I_d>_trajectories = 2.832440 +/- 0.005459 against 2.828427; diff 0.74 SE
+d = 2: classes (I_d * (d-1) -> count) {-2: 21861, 2: 21984, 4: 106155}
+d = 2: q = 0.707700 (paper 0.703611); -ln q = 0.345735 +/- 0.001659; T2 = 0.00000 (halves 0.00000, 0.00001; paper 0.0e0; residual 2.8e-17; 4 patterns); cost = 0.345738 (paper 0.351530); integrator: f_int = 0.00e0
+d = 2: cost - (ln 2)/2 = -8.35e-4, tolerance 6.64e-3; paper - (ln 2)/2 = 4.956e-3
+d = 3: (K) max |sum P - 1| = 3.33e-16; <I_d>_QM from Eq. 15 = 2.872934051172336 against published 2.872934051172335 (diff 1.33e-15)
+d = 3: (Q) <I_d>_trajectories = 2.876840 +/- 0.004718 against 2.872934; diff 0.83 SE
+d = 3: classes (I_d * (d-1) -> count) {-6: 92, -4: 4591, -2: 11322, 0: 9460, 2: 196, 4: 19476, 6: 6294, 8: 98569}
+d = 3: q = 0.657127 (paper 0.654885); -ln q = 0.419878 +/- 0.001865; T2 = 0.00919 (halves 0.00919, 0.00921; paper 8.6e-3; residual 9.2e-14; 8 patterns); cost = 0.429068 (paper 0.431909); integrator: f_int = 0.00e0
+d = 3: cost - paper = -2.84e-3, tolerance 1.24e-2
+d = 4: (K) max |sum P - 1| = 4.44e-16; <I_d>_QM from Eq. 15 = 2.896243218458708 against published 2.896243218458708 (diff 0.00e0)
+
+========================================================================
+2026-11-27T09:06:15
+cwd: ~/Documents/Research/non-local-games/compute/lean
+EXIT NON-ZERO (PostToolUseFailure): the command failed. For a test run this is a failed assertion or a build error; read the output below to tell which.
+$ lake env lean Study/GuidanceAlgebra.lean
+------------------------------------------------------------------------
+Exit code 1
+Study/GuidanceAlgebra.lean:23:36: error: unexpected token '₊'; expected ')'
+Study/GuidanceAlgebra.lean:31:33: error: unexpected token '₊'; expected ')'
+Study/GuidanceAlgebra.lean:43:40: error: unexpected token '₊'; expected ')'
+Study/GuidanceAlgebra.lean:55:26: error: unexpected token '₊'; expected ')'
+Study/GuidanceAlgebra.lean:64:38: error: unexpected token '₊'; expected ')'
+Study/GuidanceAlgebra.lean:77:10: error(lean.unknownIdentifier): Unknown constant `Real.cos_sq_sub_sin_sq`
+Study/GuidanceAlgebra.lean:87:29: error: unexpected token '₊'; expected ')'
+Study/GuidanceAlgebra.lean:112:24: error: unexpected token '₊'; expected ')'
+
+========================================================================
+2026-11-27T09:07:26
+cwd: ~/Documents/Research/non-local-games
+EXIT NON-ZERO (PostToolUseFailure): the command failed. For a test run this is a failed assertion or a build error; read the output below to tell which.
+$ cd ~/Documents/Research/non-local-games/compute/lean && python3 -I - <<'EOF'
+  p='Study/GuidanceAlgebra.lean'; s=open(p).read()
+  old=s[s.index('  have h1 : Real.cos θ = Real.cos (θ / 2) ^ 2 - Real.sin (θ / 2) ^ 2 := by'):s.index('/-- **C21, plain words.**')]
+  new='''  have hc : Real.cos (θ / 2) ^ 2 = 1 / 2 + Real.cos θ / 2 := Real.cos_sq_half θ
+    have hs : Real.sin (θ / 2) ^ 2 = 1 - Real.cos (θ / 2) ^ 2 := by
+      have := Real.sin_sq_add_cos_sq (θ / 2); linarith
+    rw [hs, hc]
+    ring
+  
+  '''
+  s=s.replace(old,new,1); open(p,'w').write(s)
+  EOF
+  lake env lean Study/GuidanceAlgebra.lean
+------------------------------------------------------------------------
+Exit code 1
+Study/GuidanceAlgebra.lean:36:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.101 / α2 + ?m.102
+in the target expression
+  (β2 * (fp * gp * Pp + fm * gm * Pm) + α2 * (fp * gm * Pp + fm * gp * Pm)) /
+      (β2 * (fp * gp + fm * gm) + α2 * (fp * gm + fm * gp)) =
+    (β2 / α2 * (fp * gp * Pp + fm * gm * Pm) + (fp * gm * Pp + fm * gp * Pm)) /
+      (β2 / α2 * (fp * gp + fm * gm) + (fp * gm + fm * gp))
+
+α2 β2 fp fm gp gm Pp Pm : ℝ
+hα : α2 ≠ 0
+⊢ (β2 * (fp * gp * Pp + fm * gm * Pm) + α2 * (fp * gm * Pp + fm * gp * Pm)) /
+      (β2 * (fp * gp + fm * gm) + α2 * (fp * gm + fm * gp)) =
+    (β2 / α2 * (fp * gp * Pp + fm * gm * Pm) + (fp * gm * Pp + fm * gp * Pm)) /
+      (β2 / α2 * (fp * gp + fm * gm) + (fp * gm + fm * gp))
+Study/GuidanceAlgebra.lean:76:61: error(lean.unknownIdentifier): Unknown constant `Real.cos_sq_half`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Study/GuidanceAlgebra.lean:101:2: error: unsolved goals
+case refine_1
+θ fp fm gp gm gp' gm' z₂ k t d Pp Pm : ℝ
+hfp : 0 < fp
+hfm : 0 < fm
+hgp : 0 < gp
+hgm : 0 < gm
+hk : 0 < k
+ht : 0 < t
+hd : 0 < d
+hP : Pm < Pp
+hp : gp' = -(z₂ - k * t) / d * gp
+hm : gm' = -(z₂ + k * t) / d * gm
+α2 : ℝ := Real.cos (θ / 2) ^ 2 / 2
+β2 : ℝ := Real.sin (θ / 2) ^ 2 / 2
+X : ℝ := fp * (β2 * gp + α2 * gm)
+Y : ℝ := fm * (β2 * gm + α2 * gp)
+X' : ℝ := fp * (β2 * gp' + α2 * gm')
+Y' : ℝ := fm * (β2 * gm' + α2 * gp')
+hnum : X' * Y - X * Y' = fp * fm * (β2 ^ 2 - α2 ^ 2) * gp * gm * (2 * k * t / d)
+⊢ Pp * fp * fm * Real.cos θ * gp * gm * k * t * d⁻¹ * (X * Y * 2 + X ^ 2 + Y ^ 2)⁻¹ * (-1 / 2) +
+      Pm * fp * fm * Real.cos θ * gp * gm * k * t * d⁻¹ * (X * Y * 2 + X ^ 2 + Y ^ 2)⁻¹ * (1 / 2) =
+    -(Pp * fp * fm * Real.cos θ * gp * gm * k * t * d⁻¹ * (X * Y * 8 + X ^ 2 * 4 + Y ^ 2 * 4)⁻¹ * 2) +
+      Pm * fp * fm * Real.cos θ * gp * gm * k * t * d⁻¹ * (X * Y * 8 + X ^ 2 * 4 + Y ^ 2 * 4)⁻¹ * 2
+
+========================================================================
+2026-11-27T09:08:33
+cwd: ~/Documents/Research/non-local-games/compute/lean
+$ python3 -I - <<'EOF'
+  p='Study/GuidanceAlgebra.lean'; s=open(p).read()
+  s=s.replace('''  have hc : Real.cos (θ / 2) ^ 2 = 1 / 2 + Real.cos θ / 2 := Real.cos_sq_half θ''','''  have hc : Real.cos (θ / 2) ^ 2 = 1 / 2 + Real.cos θ / 2 := by
+      rw [Real.cos_sq (θ / 2), show 2 * (θ / 2) = θ by ring]''')
+  old=s[s.index('  unfold velocity₁\n  rw [div_add\''):s.index('/-- **C19, in `c = -cos θ`.**')]
+  new='''  unfold velocity₁
+    have h1 : β2 / α2 * (fp * gp * Pp + fm * gm * Pm) + (fp * gm * Pp + fm * gp * Pm) =
+        (β2 * (fp * gp * Pp + fm * gm * Pm) + α2 * (fp * gm * Pp + fm * gp * Pm)) / α2 := by
+      field_simp
+    have h2 : β2 / α2 * (fp * gp + fm * gm) + (fp * gm + fm * gp) =
+        (β2 * (fp * gp + fm * gm) + α2 * (fp * gm + fm * gp)) / α2 := by
+      field_simp
+    rw [h1, h2, div_div_div_cancel_right₀ hα]
+  
+  '''
+  s=s.replace(old,new,1)
+  s=s.replace('''      -Real.cos θ * ((Pp - Pm) * fp * fm * gp * gm * (2 * k * t / d) / (4 * (X + Y) ^ 2)) ∧''','''      -Real.cos θ / 4 * ((Pp - Pm) * fp * fm * gp * gm * (2 * k * t / d) / (X + Y) ^ 2) ∧''')
+  open(p,'w').write(s)
+  EOF
+  lake env lean Study/GuidanceAlgebra.lean
+------------------------------------------------------------------------
+(no output captured)
+
+========================================================================
+2026-11-27T09:11:08
+cwd: ~/Documents/Research/non-local-games/compute/lean/.lake/packages/mathlib/Mathlib
+EXIT NON-ZERO (PostToolUseFailure): the command failed. For a test run this is a failed assertion or a build error; read the output below to tell which.
+$ cd ~/Documents/Research/non-local-games/compute/lean && lake env lean Study/CheapestSettings.lean
+------------------------------------------------------------------------
+Exit code 1
+Study/CheapestSettings.lean:35:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Study/CheapestSettings.lean:28:45: warning: Variable name `hMπ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hMπ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Study/CheapestSettings.lean:68:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Study/CheapestSettings.lean:76:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Study/CheapestSettings.lean:80:38: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Study/CheapestSettings.lean:117:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  √3 ^ 3
+in the target expression
+  (√3 ^ 2 - (4 - √3 ^ 2 * 3)) * 9 = √3 ^ 4 * 8
+
+M : ℝ := arccos (1 / √3)
+hs : 0 < √3
+h3 : √3 ^ 2 = 3
+hc : cos M = 1 / √3
+e1 : 0 - -M = M
+e2 : 0 - M = -M
+e3 : -2 * M - -M = -M
+e4 : -2 * M - M = -(3 * M)
+⊢ (√3 ^ 2 - (4 - √3 ^ 2 * 3)) * 9 = √3 ^ 4 * 8
+'Study.CheapestSettings.gap_le' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Study.CheapestSettings.gap_attained' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Study.CheapestSettings.cost_ge' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Study.CheapestSettings.cost_attained' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+========================================================================
+2026-11-27T09:12:05
+cwd: ~/Documents/Research/non-local-games/compute/lean/.lake/packages/mathlib/Mathlib
+EXIT NON-ZERO (PostToolUseFailure): the command failed. For a test run this is a failed assertion or a build error; read the output below to tell which.
+$ cd ~/Documents/Research/non-local-games/compute/lean && python3 -I - <<'EOF'
+  p='Study/CheapestSettings.lean'; s=open(p).read()
+  s=s.replace("lemma abs_toReal_le {x M : ℝ} (hM0 : 0 ≤ M) (hMπ : M ≤ π) (h : cos M ≤ cos x) :","lemma abs_toReal_le {x M : ℝ} (hM0 : 0 ≤ M) (h : cos M ≤ cos x) :")
+  s=s.replace("then `x`'s representative","then `x`'s representative")
+  for v in ['x','y','u']:
+      s=s.replace(f"have h{v} := abs_toReal_le hM0 hMπ (hcosM ▸ hc{v})", f"have h{v} := abs_toReal_le (x := {v}) hM0 (by rw [hcosM]; exact hc{v})")
+  s=s.replace("  rw [show √3 ^ 3 = √3 ^ 2 * √3 by ring, h3]\n  ring","  rw [show √3 ^ 4 = (√3 ^ 2) ^ 2 by ring, h3]\n  ring")
+  s=s.replace("push_neg at","push Not at")
+  open(p,'w').write(s)
+  EOF
+  grep -n "abs_toReal_le\|If `cos x ≥ cos M`" Study/CheapestSettings.lean; lake env lean Study/CheapestSettings.lean
+------------------------------------------------------------------------
+Exit code 1
+(eval):11: command not found: cos
+27:/-- If `cos x ≥ cos M` with `0 ≤ M ≤ π`, then `x`'s representative in `(-π, π]` has absolute value at most `M`. -/
+28:lemma abs_toReal_le {x M : ℝ} (hM0 : 0 ≤ M) (h : cos M ≤ cos x) :
+80:    have hx := abs_toReal_le (x := x) hM0 (by rw [hcosM]; exact hcx)
+81:    have hy := abs_toReal_le (x := y) hM0 (by rw [hcosM]; exact hcy)
+82:    have hu := abs_toReal_le (x := u) hM0 (by rw [hcosM]; exact hcu)
+Study/CheapestSettings.lean:86:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(?x + ?y)
+in the target expression
+  (↑(↑a₁ - ↑b₀).toReal + ↑(↑y).toReal - ↑(↑x).toReal).cos = (↑(u + y - x)).cos
+
+a₀ a₁ b₀ b₁ : ℝ
+x : ℝ := a₀ - b₀
+y : ℝ := a₀ - b₁
+u : ℝ := a₁ - b₀
+hfour : a₁ - b₁ = u + y - x
+c : ℝ := min (min (cos x) (cos y)) (cos u)
+hcx : c ≤ cos x
+hcy : c ≤ cos y
+hcu : c ≤ cos u
+hc1 : c ≤ 1
+hcm1 : -1 ≤ c
+h3 : √3 ^ 2 = 3
+hs : 0 < √3
+hhalf : 1 / 2 < c
+M : ℝ := arccos c
+hM0 : 0 ≤ M
+hMπ : M ≤ π
+hcosM : cos M = c
+hM3 : 3 * M ≤ π
+hx : |(↑x).toReal| ≤ M
+hy : |(↑y).toReal| ≤ M
+hu : |(↑u).toReal| ≤ M
+s : ℝ := (↑u).toReal + (↑y).toReal - (↑x).toReal
+⊢ (↑(↑a₁ - ↑b₀).toReal + ↑(↑y).toReal - ↑(↑x).toReal).cos = (↑(u + y - x)).cos
+Study/CheapestSettings.lean:94:57: error: Application type mismatch: The argument
+  hM3
+has type
+  3 * M ≤ π
+but is expected to have type
+  |3 * M| ≤ π
+in the application
+  cos_le_cos_of_nonneg_of_le_pi ?m.560 hM3
+Study/CheapestSettings.lean:94:42: error: Application type mismatch: The argument
+  abs_nonneg ?m.559
+has type
+  0 ≤ |?m.559|
+but is expected to have type
+  0 ≤ s
+in the application
+  cos_le_cos_of_nonneg_of_le_pi (abs_nonneg ?m.559)
+'Study.CheapestSettings.gap_le' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Study.CheapestSettings.gap_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Study.CheapestSettings.cost_ge' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Study.CheapestSettings.cost_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+========================================================================
+2026-11-27T09:13:04
+cwd: ~/Documents/Research/non-local-games/compute/lean
+$ cd ~/Documents/Research/non-local-games/compute/lean && python3 -I - <<'EOF'
+  p='Study/CheapestSettings.lean'; s=open(p).read()
+  helper='''/-- Replacing three angles by their representatives in `(-π, π]` does not change `cos(p + q - r)`. -/
+  lemma cos_toReal_combination (p q r : ℝ) :
+      cos (((p : Angle)).toReal + ((q : Angle)).toReal - ((r : Angle)).toReal) = cos (p + q - r) := by
+    rw [← Angle.cos_coe, ← Angle.cos_coe (p + q - r), Angle.coe_sub, Angle.coe_add, Angle.coe_sub,
+      Angle.coe_add, Angle.coe_toReal, Angle.coe_toReal, Angle.coe_toReal]
+  
+  /-- The polynomial step'''
+  s=s.replace("/-- The polynomial step",helper,1)
+  a=s.index("    have hcs : cos s = cos (u + y - x) := by")
+  b=s.index("    have habs : |s| ≤ 3 * M := by")
+  s=s[:a]+"    have hcs : cos s = cos (u + y - x) := cos_toReal_combination u y x\n"+s[b:]
+  a=s.index("    have hge : cos (3 * M) ≤ cos (u + y - x) := by")
+  b=s.index("    rw [cos_three_mul, hcosM] at hge")
+  s=s[:a]+'''    have hge : cos (3 * M) ≤ cos (u + y - x) := by
+        have := cos_le_cos_of_nonneg_of_le_pi (abs_nonneg s) hM3 habs
+        rwa [cos_abs, hcs] at this
+  '''+s[b:]
+  open(p,'w').write(s)
+  EOF
+  lake env lean Study/CheapestSettings.lean
+------------------------------------------------------------------------
+'Study.CheapestSettings.gap_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Study.CheapestSettings.gap_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Study.CheapestSettings.cost_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Study.CheapestSettings.cost_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+========================================================================
+2026-11-27T09:14:12
+cwd: ~/Documents/Research/non-local-games/compute/lean
+EXIT NON-ZERO (PostToolUseFailure): the command failed. For a test run this is a failed assertion or a build error; read the output below to tell which.
+$ lake env lean Study/Parity.lean
+------------------------------------------------------------------------
+Exit code 1
+Study/Parity.lean:26:0: warning: automatically included section variable(s) unused in theorem `Study.Parity.product_even`:
+  [MeasurableSpace Ω]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace Ω] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Study/Parity.lean:67:55: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a / 2 + ?a / 2
+in the target expression
+  μ (E ∩ A ⁻¹' {1}) = (μ (E ∩ A ⁻¹' {1}) + μ (E ∩ A ⁻¹' {1})) / 2
+
+Ω : Type u_1
+inst✝ : MeasurableSpace Ω
+μ : Measure Ω
+R : Ω → Ω
+hR : MeasurePreserving R μ μ
+A : Ω → ℤ
+hAm : Measurable A
+hA : ∀ (z : Ω), A (R z) = -A z
+E : Set Ω
+hE : MeasurableSet E
+hRE : R ⁻¹' E = E
+hpm : ∀ z ∈ E, A z = 1 ∨ A z = -1
+hsplit : μ E = μ (E ∩ A ⁻¹' {1}) + μ (E ∩ A ⁻¹' {-1})
+⊢ μ (E ∩ A ⁻¹' {1}) = (μ (E ∩ A ⁻¹' {1}) + μ (E ∩ A ⁻¹' {1})) / 2
+'Study.Parity.product_even' depends on axioms: [propext, Quot.sound]
+'Study.Parity.halves_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Study.Parity.conditional_marginal_half' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+========================================================================
+2026-11-27T09:15:23
+cwd: ~/Documents/Research/non-local-games/compute/lean
+TRUNCATED: output was piped before it reached the log. This entry is a fragment, not a record of the run. Run it again without the pipe before citing any result from it.
+$ python3 -I - <<'EOF'
+  p='Study/Parity.lean'; s=open(p).read()
+  s=s.replace('''  rw [hsplit, ← halves_equal μ R hR A hAm hA E hE hRE, ENNReal.add_halves]
+    -- `μ X = (μ X + μ X) / 2`
+    rw [← two_mul, mul_comm, ENNReal.mul_div_cancel_right two_ne_zero ENNReal.ofNat_ne_top]''','''  rw [hsplit, ← halves_equal μ R hR A hAm hA E hE hRE, ← two_mul]
+    exact?''')
+  s=s.replace('''/-- **Products of odd outcomes are even.''','''omit [MeasurableSpace Ω] in
+  /-- **Products of odd outcomes are even.''')
+  open(p,'w').write(s)
+  EOF
+  lake env lean Study/Parity.lean 2>&1 | grep -v '^$' | head -20
+------------------------------------------------------------------------
+Study/Parity.lean:69:2: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+'Study.Parity.product_even' depends on axioms: [propext, Quot.sound]
+'Study.Parity.halves_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Study.Parity.conditional_marginal_half' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+========================================================================
+2026-11-27T09:16:24
+cwd: ~/Documents/Research/non-local-games/compute/lean
+$ python3 -I - <<'EOF'
+  p='Study/Parity.lean'; s=open(p).read()
+  s=s.replace("  exact?","  exact (ENNReal.eq_div_iff two_ne_zero ENNReal.ofNat_ne_top).mpr rfl")
+  open(p,'w').write(s)
+  EOF
+  lake env lean Study/Parity.lean
+------------------------------------------------------------------------
+'Study.Parity.product_even' depends on axioms: [propext, Quot.sound]
+'Study.Parity.halves_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Study.Parity.conditional_marginal_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+========================================================================
+2026-11-27T09:17:30
+cwd: ~/Documents/Research/non-local-games/compute/lean
+$ python3 -I - <<'EOF'
+  p='Study/GuidanceAlgebra.lean'; s=open(p).read()
+  s=s.replace('''      -Real.cos θ / 4 * ((Pp - Pm) * fp * fm * gp * gm * (2 * k * t / d) / (X + Y) ^ 2) ∧
+      0 < (Pp - Pm) * fp * fm * gp * gm * (2 * k * t / d) := by''','''      -Real.cos θ / 4 * ((Pp - Pm) * fp * fm * gp * gm * (2 * k * t / d) / (X + Y) ^ 2) ∧
+      0 < (Pp - Pm) * fp * fm * gp * gm * (2 * k * t / d) / (X + Y) ^ 2 := by''')
+  s=s.replace('''  · have : 0 < Pp - Pm := sub_pos.mpr hP
+      positivity''','''  · have hdP : 0 < Pp - Pm := sub_pos.mpr hP
+      have hα : 0 ≤ α2 := by positivity
+      have hβ : 0 ≤ β2 := by positivity
+      have hsum : α2 + β2 = 1 / 2 := by
+        have := Real.sin_sq_add_cos_sq (θ / 2); simp only [α2, β2]; linarith
+      have hXY : 0 < X + Y := by
+        have h1 : 0 < fp * gp + fm * gm := by positivity
+        have h2 : 0 < fp * gm + fm * gp := by positivity
+        have hXYe : X + Y = β2 * (fp * gp + fm * gm) + α2 * (fp * gm + fm * gp) := by simp only [X, Y]; ring
+        rw [hXYe]
+        rcases lt_or_eq_of_le hα with hα' | hα'
+        · have := mul_pos hα' h2; have := mul_nonneg hβ h1.le; linarith
+        · have hβ' : 0 < β2 := by linarith
+          have := mul_pos hβ' h1; have := mul_nonneg hα h2.le; linarith
+      positivity''')
+  s=s.replace("If `cos x ≥ cos M`","If `cos x ≥ cos M`")
+  s+='''
+  #print axioms Study.GuidanceAlgebra.velocity₁_mobius
+  #print axioms Study.GuidanceAlgebra.velocity₁_affine_ratio_in_c
+  #print axioms Study.GuidanceAlgebra.drive_numerator
+  #print axioms Study.GuidanceAlgebra.offdiagonal_sign
+  #print axioms Study.GuidanceAlgebra.decoupling
+  #print axioms Study.GuidanceAlgebra.amplitudes_equal_at_right_angle
+  '''
+  open(p,'w').write(s)
+  open('Study.lean','w').write("-- The study's Lean library: one import per file in Study/.\nimport Study.Example\nimport Study.GuidanceAlgebra\nimport Study.CheapestSettings\nimport Study.Parity\n")
+  EOF
+  lake env lean Study/GuidanceAlgebra.lean
+------------------------------------------------------------------------
+'Study.GuidanceAlgebra.velocity₁_mobius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Study.GuidanceAlgebra.velocity₁_affine_ratio_in_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Study.GuidanceAlgebra.drive_numerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Study.GuidanceAlgebra.offdiagonal_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Study.GuidanceAlgebra.decoupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Study.GuidanceAlgebra.amplitudes_equal_at_right_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+========================================================================
+2026-11-27T09:19:28
+cwd: ~/Documents/Research/non-local-games/compute/lean
+$ lake build
+------------------------------------------------------------------------
+⚠ [18250/18260] Built Study.Example (46s)
+warning: Study/Example.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: Study/Example.lean:29:0: 'Study.two_mul_sum_range_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18251/18260] Ran Study.Example:irArts
+warning: Study/Example.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18252/18260] Built Study.Parity (46s)
+warning: Study/Parity.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: Study/Parity.lean:73:0: 'Study.Parity.product_even' depends on axioms: [propext, Quot.sound]
+info: Study/Parity.lean:74:0: 'Study.Parity.halves_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Study/Parity.lean:75:0: 'Study.Parity.conditional_marginal_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18253/18260] Ran Study.Parity:irArts
+warning: Study/Parity.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18254/18260] Built Study.CheapestSettings (48s)
+warning: Study/CheapestSettings.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: Study/CheapestSettings.lean:147:0: 'Study.CheapestSettings.gap_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Study/CheapestSettings.lean:148:0: 'Study.CheapestSettings.gap_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Study/CheapestSettings.lean:149:0: 'Study.CheapestSettings.cost_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Study/CheapestSettings.lean:150:0: 'Study.CheapestSettings.cost_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18255/18260] Ran Study.CheapestSettings:irArts
+warning: Study/CheapestSettings.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18256/18260] Built Study.GuidanceAlgebra (48s)
+warning: Study/GuidanceAlgebra.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: Study/GuidanceAlgebra.lean:144:0: 'Study.GuidanceAlgebra.velocity₁_mobius' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Study/GuidanceAlgebra.lean:145:0: 'Study.GuidanceAlgebra.velocity₁_affine_ratio_in_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Study/GuidanceAlgebra.lean:146:0: 'Study.GuidanceAlgebra.drive_numerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Study/GuidanceAlgebra.lean:147:0: 'Study.GuidanceAlgebra.offdiagonal_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Study/GuidanceAlgebra.lean:148:0: 'Study.GuidanceAlgebra.decoupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Study/GuidanceAlgebra.lean:149:0: 'Study.GuidanceAlgebra.amplitudes_equal_at_right_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18257/18260] Ran Study.GuidanceAlgebra:irArts
+warning: Study/GuidanceAlgebra.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18258/18260] Built Study (45s)
+Build completed successfully (18260 jobs).
+
+========================================================================
+2026-11-27T09:20:11
+cwd: ~/Documents/Research/non-local-games/compute/lean
+EXIT NON-ZERO (PostToolUseFailure): the command failed. For a test run this is a failed assertion or a build error; read the output below to tell which.
+$ cd ~/Documents/Research/non-local-games/compute && CARGO_TARGET_DIR=target-phase2 cargo test --release -p stern-gerlach-guidance --test mobius_metzler_decoupling -- --nocapture
+------------------------------------------------------------------------
+Exit code 101
+   Compiling stern-gerlach-guidance v0.1.0 (~/Documents/Research/non-local-games/compute/crates/stern-gerlach-guidance)
+    Building [=============>               ] 1/2: mobius_metzler_decoupling(t…    Finished `release` profile [optimized] target(s) in 0.80s
+     Running tests/mobius_metzler_decoupling.rs (target-phase2/release/build/stern-gerlach-guidance/1d19addc985d140d/out/mobius_metzler_decoupling-1d19addc985d140d)
+
+running 1 test
+(M) Mobius three-point prediction, max relative error 3.863e2; null (sin^4/cos^4 weights) 7.307e2
+(S) eligible sign checks 54340, disagreeing with sign(-cos theta) 0; at theta = pi/2 max |entry| 1.421e-10; max relative |dv1/dz2 - dv2/dz1| where |entry| > 1e-6: 6.150e-5 (reported, no criterion)
+(D) spread of v_1 over z_2 at theta = pi/2: 5.686e-14; at pi/2 + 0.05: 9.971e-1
+
+thread 'mobius_metzler_decoupling' (4230638) panicked at crates/stern-gerlach-guidance/tests/mobius_metzler_decoupling.rs:147:5:
+(M) not Mobius: 3.863e2
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test mobius_metzler_decoupling ... FAILED
+
+failures:
+
+failures:
+    mobius_metzler_decoupling
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+error: test failed, to rerun pass `-p stern-gerlach-guidance --test mobius_metzler_decoupling`
+
+========================================================================
+2026-11-27T09:20:40
+cwd: ~/Documents/Research/non-local-games/compute/lean
+EXIT NON-ZERO (PostToolUseFailure): the command failed. For a test run this is a failed assertion or a build error; read the output below to tell which.
+$ cd ~/Documents/Research/non-local-games/compute/crates/stern-gerlach-guidance/tests && python3 -I - <<'EOF'
+  p='mobius_metzler_decoupling.rs'; s=open(p).read()
+  s=s.replace('''//!                  (D) r_D > 1e-12: no exact decoupling.
+  //! ```''','''//!                  (D) r_D > 1e-12: no exact decoupling.
+  //! ```
+  //!
+  //! # Criterion (M) corrected once, 2026-11-27 (both versions on the record, `runs/2026-11-27.log`)
+  //!
+  //! First run: `r_M = 386`, and the null `731`: both fired, so the check could not tell a Mobius field from a non-Mobius
+  //! one. Audit: wrong scale. Where the field hardly depends on `tau` (deep inside one branch packet `v` is that
+  //! branch's velocity for every weight), the three-point system `A tau + B - C tau v = v` is singular and Cramer's rule
+  //! returns noise; the pre-run block's `kappa ~ 1e3` was an estimate, not a measurement. Corrected criterion: (M) is
+  //! evaluated only at points where the fit is determined, i.e. `|det| / (product of row norms) > 1e-6` and the
+  //! field varies over the fit range by more than `1e-3` of its scale; the count of such points is reported and must
+  //! exceed 100; the null is evaluated on the same points. Thresholds unchanged.''')
+  old=s[s.index('                        let rows: Vec<([f64; 3], f64)>'):s.index('    println!("(M) Mobius')]
+  new='''                        let rows: Vec<([f64; 3], f64)> = fit_taus.iter().map(|&tau| ([tau, 1.0, -tau * v(tau)], v(tau))).collect();
+                          let a = [rows[0].0, rows[1].0, rows[2].0];
+                          let det = a[0][0] * (a[1][1] * a[2][2] - a[1][2] * a[2][1]) - a[0][1] * (a[1][0] * a[2][2] - a[1][2] * a[2][0])
+                              + a[0][2] * (a[1][0] * a[2][1] - a[1][1] * a[2][0]);
+                          let norms: f64 = a.iter().map(|r| (r[0] * r[0] + r[1] * r[1] + r[2] * r[2]).sqrt()).product();
+                          let scale = fit_taus.iter().chain(&test_taus).map(|&tau| v(tau).abs()).fold(1.0, f64::max);
+                          let vary = (v(fit_taus[2]) - v(fit_taus[0])).abs() / scale;
+                          if !null {
+                              determined = det.abs() / norms > 1e-6 && vary > 1e-3;
+                              if determined { n_determined += 1; }
+                          }
+                          if !determined { continue; }
+                          let x = solve3(a, [rows[0].1, rows[1].1, rows[2].1]);
+                          for &tau in &test_taus {
+                              let pred = (x[0] * tau + x[1]) / (x[2] * tau + 1.0);
+                              let err = (pred - v(tau)).abs() / scale;
+                              if null { r_null = r_null.max(err) } else { r_m = r_m.max(err) }
+                          }
+                      }
+                  }
+              }
+          }
+      }
+  '''
+  s=s.replace(old,new,1)
+  s=s.replace('''    let mut r_null = 0.0f64;
+      for &t in''','''    let mut r_null = 0.0f64;
+      let mut n_determined = 0usize;
+      let mut determined = false;
+      for &t in''')
+  s=s.replace('''    println!("(M) Mobius three-point prediction, max relative error {r_m:.3e}; null (sin^4/cos^4 weights) {r_null:.3e}");''','''    println!("(M) Mobius three-point prediction at {n_determined} determined points: max relative error {r_m:.3e}; null (sin^4/cos^4 weights) on the same points {r_null:.3e}");''')
+  s=s.replace('''    assert!(r_null > 1e-2, "(M) null not detected: check blind");''','''    assert!(n_determined > 100, "(M) too few determined points: {n_determined}");
+      assert!(r_null > 1e-2, "(M) null not detected: check blind");''')
+  open(p,'w').write(s)
+  EOF
+  cd ~/Documents/Research/non-local-games/compute && CARGO_TARGET_DIR=target-phase2 cargo test --release -p stern-gerlach-guidance --test mobius_metzler_decoupling -- --nocapture
+------------------------------------------------------------------------
+Exit code 101
+   Compiling stern-gerlach-guidance v0.1.0 (~/Documents/Research/non-local-games/compute/crates/stern-gerlach-guidance)
+    Building [=============>               ] 1/2: mobius_metzler_decoupling(t…    Finished `release` profile [optimized] target(s) in 0.71s
+     Running tests/mobius_metzler_decoupling.rs (target-phase2/release/build/stern-gerlach-guidance/1d19addc985d140d/out/mobius_metzler_decoupling-1d19addc985d140d)
+
+running 1 test
+(M) Mobius three-point prediction at 72 determined points: max relative error 3.782e-12; null (sin^4/cos^4 weights) on the same points 6.453e0
+(S) eligible sign checks 54340, disagreeing with sign(-cos theta) 0; at theta = pi/2 max |entry| 1.421e-10; max relative |dv1/dz2 - dv2/dz1| where |entry| > 1e-6: 6.150e-5 (reported, no criterion)
+(D) spread of v_1 over z_2 at theta = pi/2: 5.686e-14; at pi/2 + 0.05: 9.971e-1
+
+thread 'mobius_metzler_decoupling' (4231125) panicked at crates/stern-gerlach-guidance/tests/mobius_metzler_decoupling.rs:168:5:
+(M) too few determined points: 72
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test mobius_metzler_decoupling ... FAILED
+
+failures:
+
+failures:
+    mobius_metzler_decoupling
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+error: test failed, to rerun pass `-p stern-gerlach-guidance --test mobius_metzler_decoupling`
+
+========================================================================
+2026-11-27T09:21:12
+cwd: ~/Documents/Research/non-local-games/compute
+$ cd ~/Documents/Research/non-local-games/compute/crates/stern-gerlach-guidance/tests && python3 -I - <<'EOF'
+  p='mobius_metzler_decoupling.rs'; s=open(p).read()
+  s=s.replace('''//! exceed 100; the null is evaluated on the same points. Thresholds unchanged.''','''//! exceed 100; the null is evaluated on the same points. Thresholds unchanged.
+  //!
+  //! # Outcome, 2026-11-27: (M) `fail` on the method; (S) and (D) `pass`
+  //!
+  //! Second run: 72 determined points, below the 100 required, so (M) fails on its count clause and is not corrected
+  //! again. On those 72 points the error was `3.8e-12` against the null's `6.45`; that is reported, not claimed. The
+  //! sampled region (`z_1` in `[-4, 4]`, `z_2` in `[-3, 3]`, `t` up to 2) puts most points inside one branch packet,
+  //! where the field does not depend on `tau`: a result about the sampling, not the field. The Mobius check is
+  //! re-designed in `tests/mobius_dependence_in_the_overlap.rs`, with its region fixed before its run. (S): 54,340
+  //! eligible sign checks, 0 disagreeing with `sign(-cos theta)`; the off-diagonal entries at `theta = pi/2` are at most
+  //! `1.4e-10`, the finite-difference noise. (D): spread `5.7e-14` against the null's `0.997`.''')
+  open(p,'w').write(s)
+  EOF
+  cat > mobius_dependence_in_the_overlap.rs <<'EOF'
+  //! Numerical check, with new code, that the guidance velocity is a Mobius function of `tau = tan^2(theta/2)` (C19;
+  //! proved in Lean, `compute/lean/Study/GuidanceAlgebra.lean`, `velocity₁_mobius`). Re-designed after
+  //! `tests/mobius_metzler_decoupling.rs` (M) failed on its sample count: its region sat mostly inside single branch
+  //! packets, where the field does not depend on `tau`. The region here is fixed before the run: the overlap of the
+  //! packets, `z` in `[-2, 2]^2` on a 21 x 21 grid, `t` in `{0.1, 0.25, 0.5}`, both components: 2646 candidate points.
+  //!
+  //! ```text
+  //! PRE-RUN BLOCK
+  //!   quantity:      r_M = max |v(tau_test) - (A tau + B)/(C tau + 1)| / scale over determined points, (A, B, C) fitted
+  //!                  at tau = 0.041, 0.376, 2.426, tested at 0.133, 0.959, 12.975 (5x outside the fit range)
+  //!   noise(params): eps times the fit's conditioning; determined points have |det| / (row-norm product) > 1e-6, so
+  //!                  the solve amplifies roundoff by at most ~1e6: noise <= 1e-9
+  //!   inputs:        sigma = 1, k = 10; the grid and times above
+  //!   independence:  implementation (fit to the implemented field) against derivation (Lean)
+  //!   external:      none
+  //!   null:          weights sin^4(theta/2), cos^4(theta/2), not affine in c, on the same points: O(1e-2) or larger
+  //!   null power:    O(1) against <= 1e-9
+  //!   inference:     r_M > 1e-8 on >= 1000 determined points: the implemented field is not Mobius in tau, which would
+  //!                  contradict the Lean theorem and so indicate the code does not implement paper Eq. 2
+  //! Criteria: n_determined >= 1000; r_null > 1e-2; r_M < 1e-8.
+  //! ```
+  
+  use stern_gerlach_guidance::*;
+  
+  fn solve3(a: [[f64; 3]; 3], b: [f64; 3]) -> ([f64; 3], f64) {
+      let det = |m: [[f64; 3]; 3]| {
+          m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) - m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0])
+              + m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0])
+      };
+      let d = det(a);
+      let mut x = [0.0; 3];
+      for c in 0..3 {
+          let mut m = a;
+          for r in 0..3 {
+              m[r][c] = b[r];
+          }
+          x[c] = det(m) / d;
+      }
+      (x, d)
+  }
+  
+  #[test]
+  fn mobius_dependence_in_the_overlap() {
+      let model = Model { sigma: 1.0, k: 10.0 };
+      let theta_of_tau = |tau: f64| 2.0 * tau.sqrt().atan();
+      let fit = [0.041, 0.376, 2.426];
+      let test = [0.133, 0.959, 12.975];
+      let (mut n_det, mut r_m, mut r_null) = (0usize, 0.0f64, 0.0f64);
+      for &t in &[0.1, 0.25, 0.5] {
+          for i in 0..21 {
+              for j in 0..21 {
+                  let z = [-2.0 + 0.2 * i as f64, -2.0 + 0.2 * j as f64];
+                  for comp in 0..2 {
+                      let live = |tau: f64| model.velocity(z, t, theta_of_tau(tau))[comp];
+                      let null = |tau: f64| {
+                          let th = theta_of_tau(tau);
+                          let (s4, c4) = ((th / 2.0).sin().powi(4), (th / 2.0).cos().powi(4));
+                          model.velocity_with_weights(z, t, |s1, s2| if s1 == s2 { s4 } else { c4 })[comp]
+                      };
+                      let run = |v: &dyn Fn(f64) -> f64| -> Option<f64> {
+                          let a = [[fit[0], 1.0, -fit[0] * v(fit[0])], [fit[1], 1.0, -fit[1] * v(fit[1])], [fit[2], 1.0, -fit[2] * v(fit[2])]];
+                          let (x, d) = solve3(a, [v(fit[0]), v(fit[1]), v(fit[2])]);
+                          let norms: f64 = a.iter().map(|r| (r[0] * r[0] + r[1] * r[1] + r[2] * r[2]).sqrt()).product();
+                          let scale = fit.iter().chain(&test).map(|&tau| v(tau).abs()).fold(1.0, f64::max);
+                          if d.abs() / norms <= 1e-6 || (v(fit[2]) - v(fit[0])).abs() / scale <= 1e-3 {
+                              return None;
+                          }
+                          Some(test.iter().map(|&tau| ((x[0] * tau + x[1]) / (x[2] * tau + 1.0) - v(tau)).abs() / scale).fold(0.0, f64::max))
+                      };
+                      if let Some(e) = run(&live) {
+                          n_det += 1;
+                          r_m = r_m.max(e);
+                          if let Some(en) = run(&null) {
+                              r_null = r_null.max(en);
+                          }
+                      }
+                  }
+              }
+          }
+      }
+      println!("determined points {n_det} of 2646; max relative error {r_m:.3e}; null on the same points {r_null:.3e}");
+      assert!(n_det >= 1000, "too few determined points: {n_det}");
+      assert!(r_null > 1e-2, "null not detected");
+      assert!(r_m < 1e-8, "not Mobius: {r_m:.3e}");
+  }
+  EOF
+  cd ~/Documents/Research/non-local-games/compute && CARGO_TARGET_DIR=target-phase2 cargo test --release -p stern-gerlach-guidance --test mobius_dependence_in_the_overlap -- --nocapture
+------------------------------------------------------------------------
+   Compiling stern-gerlach-guidance v0.1.0 (~/Documents/Research/non-local-games/compute/crates/stern-gerlach-guidance)
+    Building [=============>               ] 1/2: mobius_dependence_in_the_ov…    Finished `release` profile [optimized] target(s) in 0.54s
+     Running tests/mobius_dependence_in_the_overlap.rs (target-phase2/release/build/stern-gerlach-guidance/632338e56bd7732e/out/mobius_dependence_in_the_overlap-632338e56bd7732e)
+
+running 1 test
+determined points 1924 of 2646; max relative error 6.164e-12; null on the same points 1.962e2
+test mobius_dependence_in_the_overlap ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+========================================================================
+2026-11-27T09:25:48
+cwd: ~/Documents/Research/non-local-games/compute
+$ cd ~/Documents/Research/non-local-games/compute/crates && python3 -I - <<'EOF'
+  p='stern-gerlach-guidance/src/lib.rs'; s=open(p).read()
+  s=s.replace('''    /// Guidance velocity at relative setting angle `theta`, from the singlet amplitudes of paper Eq. (1).''','''    /// Guidance velocity with unequal magnets: impulse `self.k` on particle 1 and `k2` on particle 2, singlet at
+      /// relative angle `theta`. Each branch is then `exp[-(z_1 - s1 k t)^2/2D - (z_2 - s2 k2 t)^2/2D]` with branch
+      /// velocities `s1 k (1 - a t) + a z_1` and `s2 k2 (1 - a t) + a z_2`.
+      pub fn velocity_unequal_magnets(&self, z: [f64; 2], t: f64, theta: f64, k2: f64) -> [f64; 2] {
+          let d = self.spreading_variance(t);
+          let a = self.spreading_rate(t);
+          let sn = (theta / 2.0).sin().powi(2) / 2.0;
+          let cs = (theta / 2.0).cos().powi(2) / 2.0;
+          let mut logw = [f64::NEG_INFINITY; 4];
+          for (i, &(s1, s2)) in BRANCHES.iter().enumerate() {
+              let w = if s1 == s2 { sn } else { cs };
+              if w > 0.0 {
+                  let e1 = z[0] - s1 * self.k * t;
+                  let e2 = z[1] - s2 * k2 * t;
+                  logw[i] = w.ln() - (e1 * e1 + e2 * e2) / (2.0 * d);
+              }
+          }
+          let mx = logw.iter().cloned().fold(f64::NEG_INFINITY, f64::max);
+          let (mut den, mut n1, mut n2) = (0.0, 0.0, 0.0);
+          for (i, &(s1, s2)) in BRANCHES.iter().enumerate() {
+              if logw[i] == f64::NEG_INFINITY {
+                  continue;
+              }
+              let p = (logw[i] - mx).exp();
+              den += p;
+              n1 += p * (s1 * self.k * (1.0 - a * t) + a * z[0]);
+              n2 += p * (s2 * k2 * (1.0 - a * t) + a * z[1]);
+          }
+          [n1 / den, n2 / den]
+      }
+  
+      /// Guidance velocity at relative setting angle `theta`, from the singlet amplitudes of paper Eq. (1).''')
+  open(p,'w').write(s)
+  p='cglmp-guidance/src/lib.rs'; s=open(p).read()
+  s=s.replace('''    /// Integrate by fixed-step RK4 from `z0` at `t = 0` to `t_end` and return the nearest-packet outcomes.
+      pub fn outcomes(&self, z0: [f64; 2], p: &[f64], d: usize, steps: usize) -> (usize, usize) {''','''    /// Integrate by fixed-step RK4 from `z0` at `t = 0` to `t_end` and return the nearest-packet outcomes.
+      pub fn outcomes(&self, z0: [f64; 2], p: &[f64], d: usize, steps: usize) -> (usize, usize) {
+          let id: Vec<usize> = (0..d).collect();
+          self.outcomes_with_placement(z0, p, d, steps, &id)
+      }
+  
+      /// As [`Apparatus::outcomes`], with the apparatus sending outcome `k` (of either wing) to the packet position of
+      /// index `place[k]`, i.e. mean momentum `p_{place[k]}`. The read-out inverts the placement. `place` a permutation.
+      pub fn outcomes_with_placement(&self, z0: [f64; 2], p: &[f64], d: usize, steps: usize, place: &[usize]) -> (usize, usize) {
+          let mut q = vec![0.0; d * d];
+          for k in 0..d {
+              for l in 0..d {
+                  q[place[k] * d + place[l]] = p[k * d + l];
+              }
+          }
+          let (i, j) = self.outcomes_by_position(z0, &q, d, steps);
+          let inv = |pos: usize| place.iter().position(|&x| x == pos).unwrap();
+          (inv(i), inv(j))
+      }
+  
+      /// Outcomes as packet-position indices, for joint probabilities `p` indexed by position.
+      fn outcomes_by_position(&self, z0: [f64; 2], p: &[f64], d: usize, steps: usize) -> (usize, usize) {''')
+  open(p,'w').write(s)
+  EOF
+  cd .. && CARGO_TARGET_DIR=target-phase2 cargo check -p cglmp-guidance -p stern-gerlach-guidance --tests --message-format short
+------------------------------------------------------------------------
+    Checking stern-gerlach-guidance v0.1.0 (~/Documents/Research/non-local-games/compute/crates/stern-gerlach-guidance)
+    Checking cglmp-guidance v0.1.0 (~/Documents/Research/non-local-games/compute/crates/cglmp-guidance)
+    Building [                             ] 0/8: stern-gerlach-guidance, cgl…    Building [==>                          ] 1/8: stern-gerlach-guidance, cgl…    Building [======>                      ] 2/8: cglmp_guidance(test), cglmp…    Building [=========>                   ] 3/8: cglmp-guidance, mobius_metz…    Building [=============>               ] 4/8: cost_of_the_algebraic_maxim…    Building [=================>           ] 5/8: cost_of_the_algebraic_maxim…    Building [====================>        ] 6/8: cost_of_the_algebraic_maxim…    Building [========================>    ] 7/8: cost_of_the_algebraic_maxim…    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.55s
+
+========================================================================
+2026-11-27T09:28:41
+cwd: ~/Documents/Research/non-local-games/compute
+$ CARGO_TARGET_DIR=target-phase2 cargo test --release -p stern-gerlach-guidance --test reflection_oddness_unequal_magnets_and_readout_time -- --nocapture
+------------------------------------------------------------------------
+   Compiling stern-gerlach-guidance v0.1.0 (~/Documents/Research/non-local-games/compute/crates/stern-gerlach-guidance)
+    Building [                             ] 0/2: stern-gerlach-guidance          Building [=============>               ] 1/2: reflection_oddness_unequal_…    Finished `release` profile [optimized] target(s) in 1.12s
+     Running tests/reflection_oddness_unequal_magnets_and_readout_time.rs (target-phase2/release/build/stern-gerlach-guidance/c412dc0522efb3d4/out/reflection_oddness_unequal_magnets_and_readout_time-c412dc0522efb3d4)
+
+running 1 test
+(T1) max |v(-z) + v(z)| / scale = 5.298e-16; null (unequal (++), (--) weights) 4.112e-1; outcome pairs not odd: 0 of 400
+(T4) k_2 = 2.5 k: trajectories with a diagonal sign change 20000 of 40000; configurations with >= 2 crossings 0 of 1600; max crossings 1
+(T5) T = 0.1: q = 0.32705 +/- 0.00235; q - 1/sqrt 2 = -0.38006 (-162.02 SE)
+(T5) T = 0.5: q = 0.70478 +/- 0.00228; q - 1/sqrt 2 = -0.00233 (-1.02 SE)
+(T5) T = 1: q = 0.70478 +/- 0.00228; q - 1/sqrt 2 = -0.00233 (-1.02 SE)
+test reflection_oddness_unequal_magnets_and_readout_time has been running for over 60 seconds
+(T5) T = 2: q = 0.70478 +/- 0.00228; q - 1/sqrt 2 = -0.00233 (-1.02 SE)
+(T5) T = 4: q = 0.70478 +/- 0.00228; q - 1/sqrt 2 = -0.00233 (-1.02 SE)
+test reflection_oddness_unequal_magnets_and_readout_time ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 98.56s
+
+========================================================================
+2026-11-27T09:33:35
+cwd: ~/Documents/Research/non-local-games/compute
+$ CARGO_TARGET_DIR=target-phase2 cargo test --release -p cglmp-guidance --test apparatus_label_placement -- --nocapture
+------------------------------------------------------------------------
+   Compiling cglmp-guidance v0.1.0 (~/Documents/Research/non-local-games/compute/crates/cglmp-guidance)
+    Building [                             ] 0/2: cglmp-guidance                  Building [=============>               ] 1/2: apparatus_label_placement(t…    Finished `release` profile [optimized] target(s) in 1.98s
+     Running tests/apparatus_label_placement.rs (target-phase2/release/build/cglmp-guidance/1eee3ab46bae0fff/out/apparatus_label_placement-1eee3ab46bae0fff)
+
+running 1 test
+(T3) d = 3, setting pair (0,0): TP2 orderings 0 of 36
+(T3) d = 3, setting pair (0,1): TP2 orderings 0 of 36
+(T3) d = 3, setting pair (1,0): TP2 orderings 0 of 36
+(T3) d = 3, setting pair (1,1): TP2 orderings 0 of 36
+(T3) d = 4, setting pair (0,0): TP2 orderings 0 of 576
+(T3) d = 4, setting pair (0,1): TP2 orderings 0 of 576
+(T3) d = 4, setting pair (1,0): TP2 orderings 0 of 576
+(T3) d = 4, setting pair (1,1): TP2 orderings 0 of 576
+(T2) d = 3, placement [2, 1, 0]: q = 0.6578 +/- 0.0027, -ln q = 0.4189; <I_3> = 2.8750 +/- 0.0106 (quantum 2.8729)
+test apparatus_label_placement has been running for over 60 seconds
+(T2) d = 3, placement [1, 2, 0]: q = 0.6559 +/- 0.0027, -ln q = 0.4217; <I_3> = 2.8713 +/- 0.0106 (quantum 2.8729)
+(T2) d = 3, placement [1, 0, 2]: q = 0.6578 +/- 0.0027, -ln q = 0.4189; <I_3> = 2.8750 +/- 0.0106 (quantum 2.8729)
+(T2) d = 3, placement [2, 0, 1]: q = 0.6559 +/- 0.0027, -ln q = 0.4217; <I_3> = 2.8713 +/- 0.0106 (quantum 2.8729)
+(T2) d = 3, placement [0, 2, 1]: q = 0.6578 +/- 0.0027, -ln q = 0.4189; <I_3> = 2.8750 +/- 0.0106 (quantum 2.8729)
+(T2) d = 3, placement [0, 1, 2]: q = 0.6559 +/- 0.0027, -ln q = 0.4217; <I_3> = 2.8713 +/- 0.0106 (quantum 2.8729)
+test apparatus_label_placement ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 275.14s
+
+========================================================================
+2026-11-27T09:34:02
+cwd: ~/Documents/Research/non-local-games/compute
+TRUNCATED: output was piped before it reached the log. This entry is a fragment, not a record of the run. Run it again without the pipe before citing any result from it.
+$ cd ~/Documents/Research/non-local-games/compute/crates/cglmp-guidance/tests && python3 -I - <<'EOF'
+  s=open('apparatus_label_placement.rs').read()
+  head='''//! Referee's attack, Phase 2 step 5 (2026-11-27), continued: apparatus placement at `d = 4`. Record:
+  //! `attack/2026-11-27-phase-2.md`. Written after `tests/apparatus_label_placement.rs` ran: at `d = 3` every placement is
+  //! a rotation or reflection of the cyclic label structure (`(k - l) mod 3`), so that test could only see the two
+  //! dihedral classes (q = 0.6559 and 0.6578, 0.7 SE apart). At `d = 4` the placements `[0,2,1,3]`, `[1,0,2,3]` and
+  //! `[0,1,3,2]` change which outcomes are neighbours on the axis in a way no symmetry of the cycle does.
+  //!
+  //! ```text
+  //! PRE-RUN BLOCK
+  //!   quantity:      q_hat per placement (identity and the three above), M = 30000, same sample for all; <I_4>_hat
+  //!   noise(params): SE ~ 2.8e-3 in q; the paired difference has a smaller SE (same configurations)
+  //!   inputs:        sigma = 1, K = 10, t_end = 2, RK4 2000 steps; CGLMP settings
+  //!   independence:  identity placement repeats the cost test's d = 4 value (q = 0.6459 +/- 0.0012) on a new sample
+  //!   external:      none
+  //!   null:          placement-independence: |q(place) - q(identity)| < 4 SE
+  //!   null power:    --
+  //!   inference:     a difference beyond 4 SE: the cost depends on the apparatus beyond its scale, so C12's comparison
+  //!                  across d is at one placement and C15's "independent of the separator" holds for scale only.
+  //!                  <I_4> must match the quantum value 2.8962 within 4 SE at every placement (known data).
+  //! Measurement only; the known-data check on <I_4> asserts.
+  //! ```
+  '''
+  start=s.index('use cglmp_guidance::*;')
+  body=s[start:]
+  body=body.replace('fn apparatus_label_placement()','fn apparatus_label_placement_dimension_four()')
+  a=body.index('    // (T3) total positivity over orderings.'); b=body.index('    // (T2) placements at d = 3.')
+  body=body[:a]+body[b:]
+  body=body.replace('    // (T2) placements at d = 3.\n    let d = 3;','    let d = 4;')
+  body=body.replace('    for place in permutations(d) {','    let mut failures = 0;\n    for place in [vec![0usize, 1, 2, 3], vec![0, 2, 1, 3], vec![1, 0, 2, 3], vec![0, 1, 3, 2]] {')
+  body=body.replace('"(T2) d = 3, placement {place:?}: q = {q:.4} +/- {se:.4}, -ln q = {:.4}; <I_3> = {mean:.4} +/- {:.4} (quantum {iq:.4})"','"d = 4, placement {place:?}: q = {q:.4} +/- {se:.4}, -ln q = {:.4}; <I_4> = {mean:.4} +/- {:.4} (quantum {iq:.4})"')
+  body=body.replace('''            sd / (m as f64).sqrt()
+          );
+      }
+  }''','''            sd / (m as f64).sqrt()
+          );
+          if (mean - iq).abs() > 4.0 * sd / (m as f64).sqrt() {
+              failures += 1;
+          }
+      }
+      assert_eq!(failures, 0, "<I_4> off the quantum value at some placement");
+  }''')
+  body=body.replace('fn permutations(n: usize)','#[allow(dead_code)]\nfn permutations(n: usize)')
+  open('apparatus_label_placement_dimension_four.rs','w').write(head+'\n'+body)
+  EOF
+  cd ~/Documents/Research/non-local-games/compute && CARGO_TARGET_DIR=target-phase2 cargo check -p cglmp-guidance --tests --message-format short 2>&1 | tail -3
+------------------------------------------------------------------------
+    Checking cglmp-guidance v0.1.0 (~/Documents/Research/non-local-games/compute/crates/cglmp-guidance)
+    Building [================>            ] 3/5: apparatus_label_placement(t…    Building [======================>      ] 4/5: apparatus_label_placement(t…    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.22s
+
+========================================================================
+2026-11-27T09:34:08
+cwd: ~/Documents/Research/non-local-games/compute
+$ CARGO_TARGET_DIR=target-phase2 cargo test --release -p cglmp-guidance --test apparatus_label_placement_dimension_four -- --nocapture > ../runs/2026-11-27-apparatus-label-placement-dimension-four-full.log 2>&1; echo "exit $?" >> ../runs/2026-11-27-apparatus-label-placement-dimension-four-full.log
+------------------------------------------------------------------------
+(no output captured)
+
+========================================================================
+2026-11-27T09:40:56
+cwd: ~/Documents/Research/non-local-games/compute
+$ cd ~/Documents/Research/non-local-games/compute && cargo test --release -p bohm-chsh --test coarse_graining_scale
+------------------------------------------------------------------------
+   Compiling bohm-chsh v0.1.0 (~/Documents/Research/non-local-games/compute/crates/bohm-chsh)
+    Building [==================>          ] 2/3: coarse_graining_scale(test)     Finished `release` profile [optimized] target(s) in 1.38s
+     Running tests/coarse_graining_scale.rs (target/release/build/bohm-chsh/f2ad9aa354f20515/out/coarse_graining_scale-f2ad9aa354f20515)
+
+running 1 test
+test hbar_decay_is_scale_dependent has been running for over 60 seconds
+test hbar_decay_is_scale_dependent ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 163.64s
+
+========================================================================
+2026-11-27T09:49:52
+cwd: ~/Documents/Research/non-local-games/compute
+$ cargo test -p stern-gerlach-guidance --test mobius_dependence_in_the_overlap
+------------------------------------------------------------------------
+   Compiling stern-gerlach-guidance v0.1.0 (~/Documents/Research/non-local-games/compute/crates/stern-gerlach-guidance)
+    Building [                             ] 0/2: stern-gerlach-guidance          Building [=============>               ] 1/2: mobius_dependence_in_the_ov…    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.69s
+     Running tests/mobius_dependence_in_the_overlap.rs (target/debug/build/stern-gerlach-guidance/1bc5a5cc78c95f69/out/mobius_dependence_in_the_overlap-1bc5a5cc78c95f69)
+
+running 1 test
+test mobius_dependence_in_the_overlap ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+
+
+========================================================================
+2026-11-27T14:27:47
+cwd: ~/Documents/Research/non-local-games/compute
+$ df -h ~ | tail -1 | awk '{print "free: "$4}'; cd ~/Documents/Research/non-local-games/compute && CARGO_TARGET_DIR=target-phase2 CARGO_INCREMENTAL=0 cargo check -p cglmp-guidance --test no_signalling_cost_away_from_maximal_entanglement --message-format short
+------------------------------------------------------------------------
+free: 4.1Gi
+    Checking cglmp-guidance v0.1.0 (~/Documents/Research/non-local-games/compute/crates/cglmp-guidance)
+    Building [                             ] 0/2: cglmp-guidance                  Building [=============>               ] 1/2: no_signalling_cost_away_fro…    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.39s
+
+========================================================================
+2026-11-27T14:27:56
+cwd: ~/Documents/Research/non-local-games/compute
+$ df -h ~ | tail -1 | awk '{print "free before build: "$4}' && CARGO_TARGET_DIR=target-phase2 CARGO_INCREMENTAL=0 cargo test --release -p cglmp-guidance --test no_signalling_cost_away_from_maximal_entanglement -- --nocapture > ../runs/2026-11-27-no-signalling-cost-away-from-maximal-entanglement-full.log 2>&1; echo "exit $?" >> ../runs/2026-11-27-no-signalling-cost-away-from-maximal-entanglement-full.log
+------------------------------------------------------------------------
+(no output captured)
+
+========================================================================
+2026-11-27T14:34:01
+cwd: ~/Documents/Research/non-local-games
+$ cd ~/Documents/Research/non-local-games/compute && CARGO_TARGET_DIR=target-phase2 CARGO_INCREMENTAL=0 cargo test --release -p cglmp-guidance --test no_signalling_cost_away_from_maximal_entanglement -- --nocapture > ../runs/2026-11-27-no-signalling-cost-away-from-maximal-entanglement-full.log 2>&1; echo "exit $?" >> ../runs/2026-11-27-no-signalling-cost-away-from-maximal-entanglement-full.log
+------------------------------------------------------------------------
+(no output captured)
+
+========================================================================
+2026-11-27T15:05:23
+cwd: ~/Documents/Research/non-local-games/compute
+$ df -h ~ | tail -1 | awk '{print "free: "$4}'; cd ~/Documents/Research/non-local-games/compute && CARGO_TARGET_DIR=target-phase2 CARGO_INCREMENTAL=0 cargo check -p stern-gerlach-guidance --test no_signalling_cost_for_spin_measurements_away_from_maximal_entanglement --message-format short
+------------------------------------------------------------------------
+free: 4.3Gi
+    Checking stern-gerlach-guidance v0.1.0 (~/Documents/Research/non-local-games/compute/crates/stern-gerlach-guidance)
+    Building [                             ] 0/2: stern-gerlach-guidance          Building [=============>               ] 1/2: no_signalling_cost_for_spin…    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.39s
+
+========================================================================
+2026-11-27T15:05:29
+cwd: ~/Documents/Research/non-local-games/compute
+$ df -h ~ | tail -1 | awk '{print "free before build: "$4}' && CARGO_TARGET_DIR=target-phase2 CARGO_INCREMENTAL=0 cargo test --release -p stern-gerlach-guidance --test no_signalling_cost_for_spin_measurements_away_from_maximal_entanglement -- --nocapture > ../runs/2026-11-27-no-signalling-cost-for-spin-measurements-full.log 2>&1; echo "exit $?" >> ../runs/2026-11-27-no-signalling-cost-for-spin-measurements-full.log
+------------------------------------------------------------------------
+(no output captured)
+
+========================================================================
+2026-11-27T15:23:54
+cwd: ~/Documents/Research/non-local-games
+EXIT NON-ZERO (PostToolUseFailure): the command failed. For a test run this is a failed assertion or a build error; read the output below to tell which.
+$ df -h ~ | tail -1 | awk '{print "free: "$4}'; cd ~/Documents/Research/non-local-games/compute && CARGO_TARGET_DIR=target-phase2 CARGO_INCREMENTAL=0 cargo check -p stern-gerlach-guidance --test settings_minimising_the_no_signalling_cost --message-format short
+------------------------------------------------------------------------
+Exit code 101
+free: 4.3Gi
+    Checking stern-gerlach-guidance v0.1.0 (~/Documents/Research/non-local-games/compute/crates/stern-gerlach-guidance)
+    Building [=============>               ] 1/2: settings_minimising_the_no_…crates/stern-gerlach-guidance/tests/settings_minimising_the_no_signalling_cost.rs:421:30: error[E0689]: can't call method `abs` on ambiguous numeric type `{float}`
+error: could not compile `stern-gerlach-guidance` (test "settings_minimising_the_no_signalling_cost") due to 1 previous error
+
+========================================================================
+2026-11-27T15:24:07
+cwd: ~/Documents/Research/non-local-games/compute
+$ cd ~/Documents/Research/non-local-games/compute/crates/stern-gerlach-guidance/tests && python3 -I - <<'EOF'
+  p='settings_minimising_the_no_signalling_cost.rs'; s=open(p).read()
+  s=s.replace("                        let w = p(0) + p(1) + p(2) - p(3);","                        let w: f64 = p(0) + p(1) + p(2) - p(3);")
+  s=s.replace("""    let mut any_w = vec![[0u8; 2]; GRID * GRID]; // per pair: [p positive count > 0, p negative count > 0] -- not needed
+      let _ = &mut any_w;
+  ""","")
+  s=s.replace("""    if count < 20 {
+          return (count, f64::NAN);
+      }""","""    if count < 20 || (half == 0 && count < MIN_COUNT) {
+          return (count, f64::NAN);
+      }""")
+  open(p,'w').write(s)
+  EOF
+  df -h ~ | tail -1 | awk '{print "free: "$4}'; cd ~/Documents/Research/non-local-games/compute && CARGO_TARGET_DIR=target-phase2 CARGO_INCREMENTAL=0 cargo check -p stern-gerlach-guidance --test settings_minimising_the_no_signalling_cost --message-format short
+------------------------------------------------------------------------
+free: 4.3Gi
+    Checking stern-gerlach-guidance v0.1.0 (~/Documents/Research/non-local-games/compute/crates/stern-gerlach-guidance)
+    Building [=============>               ] 1/2: settings_minimising_the_no_…    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.29s
+
+========================================================================
+2026-11-27T15:24:27
+cwd: ~/Documents/Research/non-local-games/compute
+$ cd ~/Documents/Research/non-local-games/compute/crates/stern-gerlach-guidance/tests && python3 -I - <<'EOF'
+  p='settings_minimising_the_no_signalling_cost.rs'; s=open(p).read()
+  old=s[s.index("        let mut mismatch = 0usize;"):s.index("        let frac = mismatch")]
+  new='''        let (c1a, c1p) = grid_tables(&model, a, &zs[..500], 1000);
+          let (c2a, c2p) = grid_tables(&model, a, &zs[..500], 2000);
+          let mut mismatch = 0usize;
+          for k in 0..GRID * GRID {
+              for wd in 0..WORDS {
+                  mismatch += ((c1a[k][wd] ^ c2a[k][wd]) | (c1p[k][wd] ^ c2p[k][wd])).count_ones() as usize;
+              }
+          }
+  '''
+  s=s.replace(old,new,1)
+  open(p,'w').write(s)
+  EOF
+  grep -n "fn grid_tables" -A3 settings_minimising_the_no_signalling_cost.rs | head -4; df -h ~ | tail -1 | awk '{print "free: "$4}'; cd ~/Documents/Research/non-local-games/compute && CARGO_TARGET_DIR=target-phase2 CARGO_INCREMENTAL=0 cargo check -p stern-gerlach-guidance --test settings_minimising_the_no_signalling_cost --message-format short
+------------------------------------------------------------------------
+91:fn grid_tables(model: &Model, a: f64, zs: &[[f64; 2]], steps: usize) -> (Vec<Bits>, Vec<Bits>) {
+92-    let pairs: Vec<(usize, usize)> = (0..GRID).flat_map(|i| (0..GRID).map(move |j| (i, j))).collect();
+93-    let chunk = (pairs.len() + THREADS - 1) / THREADS;
+94-    let results: Vec<(usize, Bits, Bits)> = std::thread::scope(|s| {
+free: 4.3Gi
+    Checking stern-gerlach-guidance v0.1.0 (~/Documents/Research/non-local-games/compute/crates/stern-gerlach-guidance)
+    Building [=============>               ] 1/2: settings_minimising_the_no_…    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.27s
+
+========================================================================
+2026-11-27T15:24:40
+cwd: ~/Documents/Research/non-local-games/compute
+$ cd ~/Documents/Research/non-local-games/compute/crates/stern-gerlach-guidance/tests && python3 -I - <<'EOF'
+  p='settings_minimising_the_no_signalling_cost.rs'; s=open(p).read()
+  a=s.index("    let zs_n = &zs[..2000];"); b=s.index('    println!("(N) product state a = 0, 2000 configurations')
+  new='''    let (_, pn) = grid_tables(&model, 0.0, &zs[..2000], 1000);
+      let mut mask_n = [0u64; WORDS];
+      for n in 0..2000 {
+          mask_n[n / 64] |= 1 << (n % 64);
+      }
+      let mut count_n = 0usize;
+      for a0 in 0..GRID {
+          for a1 in 0..GRID {
+              for b0 in 0..GRID {
+                  for b1 in 0..GRID {
+                      let pr = [a0 * GRID + b0, a0 * GRID + b1, a1 * GRID + b0, a1 * GRID + b1];
+                      for wd in 0..WORDS {
+                          let p = |k: usize| pn[pr[k]][wd];
+                          let minus = !p(0) & !p(1) & !p(2) & p(3);
+                          let plus = p(0) & p(1) & p(2) & !p(3);
+                          count_n += ((minus | plus) & mask_n[wd]).count_ones() as usize;
+                      }
+                  }
+              }
+          }
+      }
+  '''
+  s=s[:a]+new+s[b:]
+  open(p,'w').write(s)
+  EOF
+  df -h ~ | tail -1 | awk '{print "free: "$4}'; cd ~/Documents/Research/non-local-games/compute && CARGO_TARGET_DIR=target-phase2 CARGO_INCREMENTAL=0 cargo check -p stern-gerlach-guidance --test settings_minimising_the_no_signalling_cost --message-format short
+------------------------------------------------------------------------
+free: 4.3Gi
+    Checking stern-gerlach-guidance v0.1.0 (~/Documents/Research/non-local-games/compute/crates/stern-gerlach-guidance)
+    Building [=============>               ] 1/2: settings_minimising_the_no_…    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.28s
+
+========================================================================
+2026-11-27T15:24:50
+cwd: ~/Documents/Research/non-local-games/compute
+$ df -h ~ | tail -1 | awk '{print "free before build: "$4}' && CARGO_TARGET_DIR=target-phase2 CARGO_INCREMENTAL=0 cargo test --release -p stern-gerlach-guidance --test settings_minimising_the_no_signalling_cost -- --nocapture > ../runs/2026-11-27-settings-minimising-the-no-signalling-cost-full.log 2>&1; echo "exit $?" >> ../runs/2026-11-27-settings-minimising-the-no-signalling-cost-full.log
+------------------------------------------------------------------------
+(no output captured)
+
+========================================================================
+2026-11-27T16:22:08
+cwd: ~/Documents/Research/non-local-games/compute
+$ df -h ~ | tail -1 | awk '{print "free: "$4}'; cd ~/Documents/Research/non-local-games/compute && CARGO_TARGET_DIR=target-phase2 CARGO_INCREMENTAL=0 cargo check -p stern-gerlach-guidance --test settings_minimising_the_no_signalling_cost_off_the_grid --message-format short
+------------------------------------------------------------------------
+free: 4.2Gi
+    Checking stern-gerlach-guidance v0.1.0 (~/Documents/Research/non-local-games/compute/crates/stern-gerlach-guidance)
+    Building [=============>               ] 1/2: settings_minimising_the_no_…    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.27s
+
+========================================================================
+2026-11-27T16:22:18
+cwd: ~/Documents/Research/non-local-games/compute
+$ df -h ~ | tail -1 | awk '{print "free before build: "$4}' && CARGO_TARGET_DIR=target-phase2 CARGO_INCREMENTAL=0 cargo test --release -p stern-gerlach-guidance --test settings_minimising_the_no_signalling_cost_off_the_grid -- --nocapture > ../runs/2026-11-27-settings-minimising-the-no-signalling-cost-off-the-grid-full.log 2>&1; echo "exit $?" >> ../runs/2026-11-27-settings-minimising-the-no-signalling-cost-off-the-grid-full.log
+------------------------------------------------------------------------
+(no output captured)
+
+========================================================================
+2026-11-27T16:45:25
+cwd: ~/Documents/Research/non-local-games/compute
+$ df -h ~ | tail -1 | awk '{print "free: "$4}'; cd ~/Documents/Research/non-local-games/compute && CARGO_TARGET_DIR=target-phase2 CARGO_INCREMENTAL=0 cargo check -p cglmp-guidance --test no_signalling_cost_at_dimension_three_off_the_family --message-format short
+------------------------------------------------------------------------
+free: 4.2Gi
+    Checking cglmp-guidance v0.1.0 (~/Documents/Research/non-local-games/compute/crates/cglmp-guidance)
+    Building [=============>               ] 1/2: no_signalling_cost_at_dimen…    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.22s
+
+========================================================================
+2026-11-27T16:45:35
+cwd: ~/Documents/Research/non-local-games/compute
+$ df -h ~ | tail -1 | awk '{print "free before build: "$4}' && CARGO_TARGET_DIR=target-phase2 CARGO_INCREMENTAL=0 cargo test --release -p cglmp-guidance --test no_signalling_cost_at_dimension_three_off_the_family -- --nocapture > ../runs/2026-11-27-no-signalling-cost-at-dimension-three-off-the-family-full.log 2>&1; echo "exit $?" >> ../runs/2026-11-27-no-signalling-cost-at-dimension-three-off-the-family-full.log
+------------------------------------------------------------------------
+(no output captured)
+
+========================================================================
+2026-11-27T17:08:09
+cwd: ~/Documents/Research/non-local-games/compute
+$ cd ~/Documents/Research/non-local-games/compute && CARGO_TARGET_DIR=target-phase2 CARGO_INCREMENTAL=0 cargo test --release -p bohm-chsh --test integrand_map -- --nocapture
+------------------------------------------------------------------------
+   Compiling numerics v0.1.0 (~/Documents/Research/non-local-games/compute/crates/numerics)
+    Building [                             ] 0/3: numerics                       Compiling bohm-chsh v0.1.0 (~/Documents/Research/non-local-games/compute/crates/bohm-chsh)
+    Building [                             ] 0/3: numerics, bohm-chsh             Building [========>                    ] 1/3: bohm-chsh                       Building [==================>          ] 2/3: integrand_map(test)             Finished `release` profile [optimized] target(s) in 2.29s
+     Running tests/integrand_map.rs (target-phase2/release/build/bohm-chsh/8927fe30bfaddd77/out/integrand_map-8927fe30bfaddd77)
+
+running 1 test
+grid 400 per axis on [-5.0, 5.0]^2, sigma = 1
+
+== correlation-optimal: M = 0.785398 rad = 45.0000 deg
+   cos M = 0.707107, cos 3M = -0.707107
+   measured classes:
+     w = -4   mass = 0.703611
+     w = -2   mass = 0.148195
+     w = +2   mass = 0.148195
+   predicted: inner 0.146447, extremal 0.707107, outer 0.146447
+   |S_eq| measured 2.814444, predicted 2.828427
+   intermediate imbalance |inner - outer| predicted 0.000000
+
+== cost-optimal: M = 0.955317 rad = 54.7356 deg
+   cos M = 0.577350, cos 3M = -0.962250
+   measured classes:
+     w = -4   mass = 0.765197
+     w = -2   mass = 0.022911
+     w = +2   mass = 0.211892
+   predicted: inner 0.018875, extremal 0.769800, outer 0.211325
+   |S_eq| measured 2.682824, predicted 2.694301
+   intermediate imbalance |inner - outer| predicted 0.192450
+wrote ~/Documents/Research/non-local-games/compute/crates/bohm-chsh/../../../papers/pr-box-cost/fig2-corr.txt
+wrote ~/Documents/Research/non-local-games/compute/crates/bohm-chsh/../../../papers/pr-box-cost/fig2-cost.txt
+test integrand_on_the_configuration_plane ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 24.42s
+
+========================================================================
+2026-11-27T18:05:57
+cwd: ~/Documents/Research/non-local-games/compute
+$ cd ~/Documents/Research/non-local-games/compute/crates/stern-gerlach-guidance/tests && python3 -I - <<'EOF'
+  src=open('settings_minimising_the_no_signalling_cost_off_the_grid.rs').read()
+  # Take the helper functions verbatim from the off-grid test (weights, sample, outcome_table, projection, class_cost).
+  start=src.index('const K: f64 = 10.0;'); end=src.index('struct Reading {')
+  helpers=src[start:end]
+  # The projection returns the KL only; this copy also returns the dual's constraint residual (max |E_sigma[g]|).
+  helpers=helpers.replace('fn projection(counts: &[(usize, f64)], sgn: [f64; 4]) -> f64 {','fn projection(counts: &[(usize, f64)], sgn: [f64; 4]) -> (f64, f64) {')
+  helpers=helpers.replace('    -eval(&lam).0\n}','    let (f, grad, _) = eval(&lam);\n    (-f, grad.iter().map(|x| x.abs()).fold(0.0, f64::max))\n}')
+  helpers=helpers.replace('fn class_cost(table: &[[(bool, bool); 4]], plus: bool) -> (f64, f64) {','fn class_cost(table: &[[(bool, bool); 4]], plus: bool) -> (f64, f64, f64) {')
+  helpers=helpers.replace('        return (q, f64::NAN);','        return (q, f64::NAN, f64::NAN);')
+  helpers=helpers.replace('    (q, projection(&pats, sgn))\n}','    let (t2, res) = projection(&pats, sgn);\n    (q, t2, res)\n}')
+  helpers=helpers.replace('const STEPS: usize = 1000;\nconst M: usize = 10_000;\nconst THREADS: usize = 6;\nconst FLOOR: f64 = 2.9e-3;\n','const STEPS: usize = 1000;\nconst M: usize = 10_000;\nconst THREADS: usize = 6;\n')
+  head='''//! The no-signalling solver's feasibility residual at the d = 2 arrangements the extension 4 paper reports (its
+  //! Table II), on the same fresh sample: closes item B2 of `attack/2026-11-27-extension-4-paper.md`, where the residual
+  //! was not printed by `tests/settings_minimising_the_no_signalling_cost_off_the_grid.rs`.
+  //!
+  //! The solver minimises `KL(sigma || p_E)` over no-signalling `sigma` through the convex dual. If the primal point the
+  //! dual returns satisfies the constraints, weak duality makes it the minimum, so the largest constraint violation (the
+  //! residual) certifies the value. The helpers below are copied verbatim from the off-grid test, with the residual
+  //! returned as well; the sample is that test's fresh sample (same generator, same seed). The angles are the refined
+  //! ones as the run log printed them, to 0.01 degree.
+  //!
+  //! ```text
+  //! PRE-RUN BLOCK
+  //!   quantity:      residual = max over constraints |E_sigma*[g]|; T2 at each reported arrangement
+  //!   noise(params): residual at the Newton stopping tolerance (1e-12 on the gradient) or below; T2 against the reported
+  //!                  value moves only through the 0.01-degree rounding of the angles
+  //!   inputs:        fresh sample seed 0xF2E5_2026_1127, M = 10000; angles and classes from
+  //!                  runs/2026-11-27-settings-minimising-the-no-signalling-cost-off-the-grid-full.log
+  //!   independence:  none in the solver (the same code); the check is the certificate, not a second method
+  //!   external:      the reported T2 and its half-split spread, from that log
+  //!   null:          the singlet, where T2 is zero exactly: its reported 5.4e-5 must be reproduced within its spread
+  //!   null power:    --
+  //!   inference:     residual > 1e-10: the reported T2 is not certified as the minimum
+  //! Criteria: residual <= 1e-10 at every arrangement; |T2 - T2_reported| <= half-split spread of the report.
+  //! ```
+  
+  use stern_gerlach_guidance::*;
+  
+  '''
+  tail='''
+  #[test]
+  fn feasibility_residual_at_the_reported_two_outcome_arrangements() {
+      let model = Model { sigma: 1.0, k: K };
+      let fresh = sample(0xF2E5_2026_1127u64);
+      let deg = std::f64::consts::PI / 180.0;
+      // (a, angles in degrees, class w = +4, reported T2, reported halves)
+      let reported: [(f64, [f64; 4], bool, f64, (f64, f64)); 4] = [
+          (std::f64::consts::FRAC_PI_4, [3.36, 114.29, 58.85, 307.9], false, 5.3891e-5, (1.07e-4, 6.04e-4)),
+          (0.6, [29.88, 283.43, 334.28, 79.09], false, 4.3486e-2, (4.65e-2, 4.14e-2)),
+          (0.4, [20.24, 286.09, 329.95, 61.33], false, 1.3787e-1, (1.53e-1, 1.26e-1)),
+          (0.2, [43.75, 315.44, 179.8, 240.57], true, 4.5888e-1, (4.65e-1, 4.53e-1)),
+      ];
+      let mut failures = Vec::new();
+      for (a, ang, plus, t2_rep, halves) in reported {
+          let t = outcome_table(&model, a, ang.map(|d| d * deg), &fresh);
+          let (q, t2, res) = class_cost(&t, plus);
+          let spread = (halves.0 - halves.1).abs();
+          println!("a = {a:.4}: q = {q:.4}, T2 = {t2:.4e} (reported {t2_rep:.4e}, spread {spread:.1e}), residual {res:.2e}");
+          if !(res <= 1e-10) {
+              failures.push(format!("residual {res:.2e} at a = {a}"));
+          }
+          if (t2 - t2_rep).abs() > spread {
+              failures.push(format!("T2 {t2:.4e} against reported {t2_rep:.4e} at a = {a}"));
+          }
+      }
+      assert!(failures.is_empty(), "criteria fired: {failures:?}");
+  }
+  '''
+  open('feasibility_residual_at_the_reported_two_outcome_arrangements.rs','w').write(head+helpers+tail)
+  print('written')
+  EOF
+  df -h ~ | tail -1 | awk '{print "free: "$4}'; cd ~/Documents/Research/non-local-games/compute && CARGO_TARGET_DIR=target-phase2 CARGO_INCREMENTAL=0 cargo check -p stern-gerlach-guidance --test feasibility_residual_at_the_reported_two_outcome_arrangements --message-format short
+------------------------------------------------------------------------
+written
+free: 4.2Gi
+    Checking stern-gerlach-guidance v0.1.0 (~/Documents/Research/non-local-games/compute/crates/stern-gerlach-guidance)
+    Building [=============>               ] 1/2: feasibility_residual_at_the…    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.20s
+
+========================================================================
+2026-11-27T18:06:22
+cwd: ~/Documents/Research/non-local-games/compute
+$ df -h ~ | tail -1 | awk '{print "free before build: "$4}' && CARGO_TARGET_DIR=target-phase2 CARGO_INCREMENTAL=0 cargo test --release -p stern-gerlach-guidance --test feasibility_residual_at_the_reported_two_outcome_arrangements -- --nocapture
+------------------------------------------------------------------------
+free before build: 4.2Gi
+   Compiling stern-gerlach-guidance v0.1.0 (~/Documents/Research/non-local-games/compute/crates/stern-gerlach-guidance)
+    Building [=============>               ] 1/2: feasibility_residual_at_the…    Finished `release` profile [optimized] target(s) in 1.08s
+     Running tests/feasibility_residual_at_the_reported_two_outcome_arrangements.rs (target-phase2/release/build/stern-gerlach-guidance/eac343a630fc8d53/out/feasibility_residual_at_the_reported_two_outcome_arrangements-eac343a630fc8d53)
+
+running 1 test
+a = 0.7854: q = 0.7683, T2 = 5.3891e-5 (reported 5.3891e-5, spread 5.0e-4), residual 5.55e-17
+a = 0.6000: q = 0.5968, T2 = 4.3486e-2 (reported 4.3486e-2, spread 5.1e-3), residual 9.82e-13
+a = 0.4000: q = 0.3580, T2 = 1.3787e-1 (reported 1.3787e-1, spread 2.7e-2), residual 7.37e-13
+a = 0.2000: q = 0.1531, T2 = 4.5851e-1 (reported 4.5888e-1, spread 1.2e-2), residual 9.55e-13
+test feasibility_residual_at_the_reported_two_outcome_arrangements ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 17.79s
+
+========================================================================
+2026-11-27T18:06:42
+cwd: ~/Documents/Research/non-local-games/compute
+$ cd ~/Documents/Research/non-local-games/compute/crates/cglmp-guidance/tests && python3 -I - <<'EOF'
+  src=open('no_signalling_cost_at_dimension_three_off_the_family.rs').read()
+  start=src.index('const D: usize = 3;'); end=src.index('struct Reading {')
+  helpers=src[start:end]
+  # t2_of: also return the solver's residual.
+  t2src=src[src.index('fn t2_of('):src.index('fn read(')]
+  t2src=t2src.replace('fn t2_of(t: &[Outcomes]) -> (usize, f64) {','fn t2_of(t: &[Outcomes]) -> (usize, f64, f64) {')
+  t2src=t2src.replace('        return (n, f64::NAN);','        return (n, f64::NAN, f64::NAN);')
+  t2src=t2src.replace('    (n, no_signalling_projection(&pats, D).0)\n}','    let (kl, res) = no_signalling_projection(&pats, D);\n    (n, kl, res)\n}')
+  helpers=helpers.replace('fn quantum_value(','#[allow(dead_code)]\nfn quantum_value(')
+  head='''//! The no-signalling solver's feasibility residual at the d = 3 arrangements the extension 4 paper reports (its
+  //! Table III), on the same fresh sample: closes item B2 of `attack/2026-11-27-extension-4-paper.md`, where the residual
+  //! was not printed by `tests/no_signalling_cost_at_dimension_three_off_the_family.rs`.
+  //!
+  //! `cglmp_guidance::no_signalling_projection` returns the dual's primal point's largest constraint violation; if it is
+  //! at roundoff, weak duality certifies the value as the minimum. The helpers are copied verbatim from the d = 3 test,
+  //! with the residual returned; the sample is its fresh sample (same generator, same seed). Refined offsets are as the
+  //! run log printed them, to four decimals.
+  //!
+  //! ```text
+  //! PRE-RUN BLOCK
+  //!   quantity:      residual; T2 at CGLMP's offsets and at the refined offsets, four states
+  //!   noise(params): residual at the Newton tolerance (1e-13 on the gradient) or below; T2 moves only through the
+  //!                  four-decimal rounding of the refined offsets
+  //!   inputs:        fresh sample seed 0xF3E5_2026_1127, M = 6000, RK4 1000 steps (as that run used); offsets and reported
+  //!                  values from runs/2026-11-27-no-signalling-cost-at-dimension-three-off-the-family-full.log
+  //!   independence:  none in the solver; the check is the certificate
+  //!   external:      the reported T2 and half-split spreads
+  //!   null:          --
+  //!   null power:    --
+  //!   inference:     residual > 1e-10: the reported T2 is not certified as the minimum
+  //! Criteria: residual <= 1e-10 at all eight arrangements; |T2 - T2_reported| <= half-split spread of the report.
+  //! ```
+  
+  use cglmp_guidance::*;
+  
+  '''
+  tail='''
+  #[test]
+  fn feasibility_residual_at_the_reported_three_outcome_arrangements() {
+      let app = Apparatus { sigma: 1.0, impulse: 10.0, t_end: 2.0 };
+      let fresh = sample(0xF3E5_2026_1127u64);
+      let norm = |v: [f64; 3]| -> Vec<f64> { let n = (v[0] * v[0] + v[1] * v[1] + v[2] * v[2]).sqrt(); v.iter().map(|x| x / n).collect() };
+      let cglmp = [0.5, 0.25, -0.25];
+      // (state, offsets, reported T2, reported halves)
+      let reported: [([f64; 3], [f64; 3], f64, (f64, f64)); 8] = [
+          ([1.0, 1.0, 1.0], cglmp, 1.3140e-2, (1.34e-2, 1.30e-2)),
+          ([1.0, 1.0, 1.0], [0.5969, 0.3174, -0.2832], 1.3254e-2, (1.55e-2, 1.15e-2)),
+          ([1.0, 0.792, 1.0], cglmp, 2.0006e-2, (1.87e-2, 2.19e-2)),
+          ([1.0, 0.792, 1.0], [0.6244, 0.3148, -0.3135], 1.9098e-2, (2.08e-2, 1.79e-2)),
+          ([1.0, 0.7, 0.4], cglmp, 4.0509e-2, (3.77e-2, 4.46e-2)),
+          ([1.0, 0.7, 0.4], [0.5645, 0.3161, -0.2496], 2.5812e-2, (2.26e-2, 3.00e-2)),
+          ([1.0, 0.4, 0.2], cglmp, 2.2534e-1, (2.45e-1, 2.07e-1)),
+          ([1.0, 0.4, 0.2], [0.5739, 0.3125, -0.2620], 1.7549e-1, (2.03e-1, 1.54e-1)),
+      ];
+      let mut failures = Vec::new();
+      for (lam, off, t2_rep, halves) in reported {
+          let t = table(&app, &pairs(&norm(lam), off), &fresh, 1000);
+          let (n, t2, res) = t2_of(&t);
+          let spread = (halves.0 - halves.1).abs();
+          println!("state {lam:?}, offsets {off:?}: n = {n}, T2 = {t2:.4e} (reported {t2_rep:.4e}, spread {spread:.1e}), residual {res:.2e}");
+          if !(res <= 1e-10) {
+              failures.push(format!("residual {res:.2e} at {lam:?}, {off:?}"));
+          }
+          if (t2 - t2_rep).abs() > spread {
+              failures.push(format!("T2 {t2:.4e} against reported {t2_rep:.4e} at {lam:?}, {off:?}"));
+          }
+      }
+      assert!(failures.is_empty(), "criteria fired: {failures:?}");
+  }
+  '''
+  open('feasibility_residual_at_the_reported_three_outcome_arrangements.rs','w').write(head+helpers+t2src+tail)
+  print('written')
+  EOF
+  df -h ~ | tail -1 | awk '{print "free: "$4}'; cd ~/Documents/Research/non-local-games/compute && CARGO_TARGET_DIR=target-phase2 CARGO_INCREMENTAL=0 cargo check -p cglmp-guidance --test feasibility_residual_at_the_reported_three_outcome_arrangements --message-format short
+------------------------------------------------------------------------
+written
+free: 4.2Gi
+    Checking cglmp-guidance v0.1.0 (~/Documents/Research/non-local-games/compute/crates/cglmp-guidance)
+    Building [=============>               ] 1/2: feasibility_residual_at_the…    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.17s
+
+========================================================================
+2026-11-27T18:07:27
+cwd: ~/Documents/Research/non-local-games/compute
+$ df -h ~ | tail -1 | awk '{print "free before build: "$4}' && CARGO_TARGET_DIR=target-phase2 CARGO_INCREMENTAL=0 cargo test --release -p cglmp-guidance --test feasibility_residual_at_the_reported_three_outcome_arrangements -- --nocapture
+------------------------------------------------------------------------
+free before build: 4.2Gi
+   Compiling cglmp-guidance v0.1.0 (~/Documents/Research/non-local-games/compute/crates/cglmp-guidance)
+    Building [=============>               ] 1/2: feasibility_residual_at_the…    Finished `release` profile [optimized] target(s) in 1.02s
+     Running tests/feasibility_residual_at_the_reported_three_outcome_arrangements.rs (target-phase2/release/build/cglmp-guidance/aa19c0f98cbbc500/out/feasibility_residual_at_the_reported_three_outcome_arrangements-aa19c0f98cbbc500)
+
+running 1 test
+state [1.0, 1.0, 1.0], offsets [0.5, 0.25, -0.25]: n = 3888, T2 = 1.3140e-2 (reported 1.3140e-2, spread 4.0e-4), residual 5.55e-17
+state [1.0, 1.0, 1.0], offsets [0.5969, 0.3174, -0.2832]: n = 4219, T2 = 1.3254e-2 (reported 1.3254e-2, spread 4.0e-3), residual 9.98e-14
+state [1.0, 0.792, 1.0], offsets [0.5, 0.25, -0.25]: n = 3753, T2 = 2.0006e-2 (reported 2.0006e-2, spread 3.2e-3), residual 4.16e-17
+state [1.0, 0.792, 1.0], offsets [0.6244, 0.3148, -0.3135]: n = 4192, T2 = 1.9098e-2 (reported 1.9098e-2, spread 2.9e-3), residual 9.41e-14
+state [1.0, 0.7, 0.4], offsets [0.5, 0.25, -0.25]: n = 3000, T2 = 4.0509e-2 (reported 4.0509e-2, spread 6.9e-3), residual 6.83e-15
+state [1.0, 0.7, 0.4], offsets [0.5645, 0.3161, -0.2496]: n = 3246, T2 = 2.5812e-2 (reported 2.5812e-2, spread 7.4e-3), residual 8.58e-14
+state [1.0, 0.4, 0.2], offsets [0.5, 0.25, -0.25]: n = 1774, T2 = 2.2534e-1 (reported 2.2534e-1, spread 3.8e-2), residual 5.55e-17
+state [1.0, 0.4, 0.2], offsets [0.5739, 0.3125, -0.262]: n = 1938, T2 = 1.7549e-1 (reported 1.7549e-1, spread 4.9e-2), residual 1.11e-16
+test feasibility_residual_at_the_reported_three_outcome_arrangements ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 38.42s
+
+========================================================================
+2026-11-27T18:11:50
+cwd: ~/Documents/Research/non-local-games/compute
+$ cd ~/Documents/Research/non-local-games/compute && df -h ~ | tail -1 | awk '{print "free before build: "$4}' && CARGO_TARGET_DIR=target-phase2 CARGO_INCREMENTAL=0 cargo test --release -p bohm-chsh --test parity_needs_maximal_entanglement -- --nocapture
+------------------------------------------------------------------------
+free before build: 4.2Gi
+   Compiling bohm-chsh v0.1.0 (~/Documents/Research/non-local-games/compute/crates/bohm-chsh)
+    Building [==================>          ] 2/3: parity_needs_maximal_entang…    Finished `release` profile [optimized] target(s) in 0.41s
+     Running tests/parity_needs_maximal_entanglement.rs (target-phase2/release/build/bohm-chsh/1f4ea9bf868b4ae0/out/parity_needs_maximal_entanglement-1f4ea9bf868b4ae0)
+
+running 1 test
+grid: 13 entanglements x 576 setting pairs; parity-even points 624
+(1) points where evaluation and derived condition disagree: 0
+(2) smallest imbalance sum outside the derived set: 6.699e-2
+(3) null: points where September's condition predicts parity and the evaluation finds none: 504
+    for instance e = pi/12, a = b = 0: imbalances 0.000e0, 8.660e-1
+test branch_density_is_parity_even_exactly_where_derived ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

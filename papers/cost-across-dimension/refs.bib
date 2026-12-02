@@ -1,0 +1,367 @@
+% Bibliography for papers/cost-across-dimension.
+%
+% Read scope and resolution status are recorded as comments above each entry,
+% not in `note` fields: REVTeX typesets `note` into the printed reference list,
+% where an internal audit marker does not belong.
+%
+% Read scopes here are one of: full text; sections: <which>; abstract only;
+% second hand: via <source>. The last is weaker than abstract only and is not
+% adequate for a claim about what a source says -- a distinction this project
+% learned by making the mistake.
+
+% Read scope: bibliographic record, resolved against Crossref 2026-09-06.
+% Cited for provenance of the guidance equation.
+@article{BohmPhysRev1952,
+  author  = {Bohm, David},
+  title   = {A suggested interpretation of the quantum theory in terms of
+             ``hidden'' variables. {I}},
+  journal = {Physical Review},
+  volume  = {85},
+  pages   = {166--179},
+  year    = {1952},
+  doi     = {10.1103/PhysRev.85.166}
+}
+
+% Read scope: bibliographic record, resolved 2026-09-05; DOI confirmed.
+% Cited for the bound, whose value is written out in the text.
+@article{CirelsonLettMathPhys1980,
+  author  = {Cirel'son, B. S.},
+  title   = {Quantum generalizations of {B}ell's inequality},
+  journal = {Letters in Mathematical Physics},
+  volume  = {4},
+  pages   = {93--100},
+  year    = {1980},
+  doi     = {10.1007/BF00417500}
+}
+
+% Read scope: bibliographic record, resolved against Crossref 2026-09-06.
+% Cited for the correlation combination, which is written out in the text.
+@article{ClauserPhysRevLett1969,
+  author  = {Clauser, John F. and Horne, Michael A. and Shimony, Abner and
+             Holt, Richard A.},
+  title   = {Proposed Experiment to Test Local Hidden-Variable Theories},
+  journal = {Physical Review Letters},
+  volume  = {23},
+  pages   = {880--884},
+  year    = {1969},
+  doi     = {10.1103/PhysRevLett.23.880}
+}
+
+% Read scope: full text, 2026-09-07, from the arXiv PDF. The primary source for
+% I_d. Cited for the local bound of 2 at every d, the algebraic maximum of 4,
+% and the joint probabilities of Eq. (15) from which this model's amplitudes
+% are taken. Their d = 2 settings reproduce the setting family of
+% HeenanPRBox2026 with worst departure 0.000e0.
+%
+% NOTE for any future use: their Eq. (15) sums to 1/(2 sin^2 pi phi) and is a
+% probability distribution ONLY at phi = 1/4 or 3/4 modulo 1, which their
+% optimal settings satisfy. It is not a general formula and must not be summed
+% at arbitrary settings.
+@article{CollinsPRL2002,
+  author  = {Collins, Daniel and Gisin, Nicolas and Linden, Noah and
+             Massar, Serge and Popescu, Sandu},
+  title   = {Bell Inequalities for Arbitrarily High-Dimensional Systems},
+  journal = {Physical Review Letters},
+  volume  = {88},
+  number  = {4},
+  pages   = {040404},
+  year    = {2002},
+  doi     = {10.1103/PhysRevLett.88.040404},
+  note    = {arXiv:quant-ph/0106024v2; equation numbers are cited from this version}
+}
+
+% Read scope: sections read 2026-09-07 from the ar5iv rendering of
+% arXiv:quant-ph/0111143 -- abstract, introduction, the two-qutrit result and
+% the alternative-measures discussion. Cited for three things, each verified:
+% (i) the maximal violation 1 + sqrt(11/3) = 2.914854 at Schmidt coefficients
+% (1, gamma, 1) with gamma = (sqrt 11 - sqrt 3)/2, their Eqs. (8) and (9);
+% (ii) their own statement that "the resistance to noise is not a good measure
+% of non-locality", from the abstract; (iii) the two alternative measures they
+% introduce, one of which uses the relative entropy between density matrices to
+% locate the nearest separable state, and their finding that all three coincide.
+@article{AcinPRA2002,
+  author  = {Ac\'{i}n, Antonio and Durt, Thomas and Gisin, Nicolas and
+             Latorre, Jos\'{e} I.},
+  title   = {Quantum nonlocality in two three-level systems},
+  journal = {Physical Review A},
+  volume  = {65},
+  number  = {5},
+  pages   = {052325},
+  year    = {2002},
+  doi     = {10.1103/PhysRevA.65.052325}
+}
+
+% Read scope: sections read 2026-09-07 from the ar5iv rendering of
+% arXiv:1504.01601, whose preprint title differs from the published one --
+% "There is no anomaly in the nonlocality of two entangled qutrits". Abstract,
+% introduction and the quantification discussion. Cited for two things: the
+% volume-of-violation measure under which maximally entangled qutrits are
+% maximally nonlocal, and the argument in their introduction that nonlocality
+% cannot be graded within a hidden-variable model because "the quantum
+% potential does not react faster or slower, for different states".
+%
+% An erratum exists at Phys. Rev. A 93, 039904 (2016), doi:10.1103/
+% PhysRevA.93.039904, and is NOT read. The 2018 survey by the same lead authors
+% restates the conclusion two years later, so the erratum did not overturn it;
+% that is an inference from a later paper, not a reading of the erratum.
+@article{FonsecaPRA2015,
+  author  = {Fonseca, E. A. and Parisio, Fernando},
+  title   = {Measure of nonlocality which is maximal for maximally entangled
+             qutrits},
+  journal = {Physical Review A},
+  volume  = {92},
+  number  = {3},
+  pages   = {030101},
+  year    = {2015},
+  doi     = {10.1103/PhysRevA.92.030101}
+}
+
+% Read scope: sections read 2026-09-07 from the ar5iv rendering of
+% arXiv:1805.09451 -- abstract, introduction, and every passage containing
+% "anomal". Cited for the extension of the no-anomaly conclusion to d <= 7.
+% Checked directly: the extracted text contains no occurrence of "relative
+% entropy", "Kullback", "entropic" or "hidden variable".
+@article{FonsecaPRA2018,
+  author  = {Fonseca, A. and de Rosier, A. and V\'{e}rtesi, T. and
+             Laskowski, W. and Parisio, F.},
+  title   = {Survey on the {B}ell nonlocality of a pair of entangled qudits},
+  journal = {Physical Review A},
+  volume  = {98},
+  number  = {4},
+  pages   = {042105},
+  year    = {2018},
+  doi     = {10.1103/PhysRevA.98.042105}
+}
+
+% Read scope: sections read 2026-09-07 from the PDF -- part I, section 2.
+% Cited for the distinction between an effect fixed by the form of a guidance
+% field and one fixed by its magnitude. Locator: p. 326, "the effect of the
+% quantum potential is independent of the strength (i.e. the intensity) of the
+% quantum field but depends only on its form", and the contrast drawn there
+% with classical waves, which "always produce effects that are more or less
+% proportional to the strength of the wave".
+@article{BohmPhysRep1987,
+  author  = {Bohm, D. and Hiley, B. J. and Kaloyerou, P. N.},
+  title   = {An ontological basis for the quantum theory},
+  journal = {Physics Reports},
+  volume  = {144},
+  number  = {6},
+  pages   = {321--375},
+  year    = {1987},
+  doi     = {10.1016/0370-1573(87)90024-X}
+}
+
+% Read scope: not applicable; companion papers by the same author,
+% self-archived pending a repository deposit.
+@unpublished{HeenanPRBox2026,
+  author = {Heenan, Clifford James},
+  title  = {The relative-entropy cost of a {P}opescu--{R}ohrlich box in
+            pilot-wave theory},
+  note   = {Preprint, 2026. In the repository \url{https://github.com/cliffordjheenan/beyond-quantum-correlations}, release v1.0, \texttt{papers/pr-box-cost/paper.pdf}},
+  year   = {2026}
+}
+
+@unpublished{HeenanOrderStructure2026,
+  author = {Heenan, Clifford James},
+  title  = {The order structure of the two-particle guidance flow},
+  note   = {Preprint, 2026. In the repository \url{https://github.com/cliffordjheenan/beyond-quantum-correlations}, release v1.0, \texttt{papers/guidance-order-structure/paper.pdf}},
+  year   = {2026}
+}
+
+% ---------------------------------------------------------------------------
+% ADDED 2026-09-08. Four entries closing a citation gap: this paper puts a
+% relative entropy on nonlocality without citing the literature that already
+% measures nonlocality in information units. Every entry below was resolved the
+% same day against the Crossref REST API (https://api.crossref.org/works/<doi>)
+% and, where an eprint is given, against the arXiv abstract record, which
+% supplied the current version number and the journal reference the authors
+% registered. Where preprint and published titles disagree the published title
+% is used and the discrepancy is recorded on the entry. The distinctions these
+% entries are cited to draw are worked out in
+% prior-art/relative-entropy-of-nonlocality.md.
+% ---------------------------------------------------------------------------
+
+% Read scope: full text, 2026-09-06, from the arXiv PDF, 36 pages, text
+% extracted and searched. The primary source for a Kullback-Leibler measure of
+% nonlocality.
+% AUTHOR-ORDER NOTE: the published author order is van Dam, Gill, Grunwald and
+% is used above; the arXiv record for quant-ph/0307125 displays van Dam,
+% Grunwald, Gill. Neither record writes Grunwald with an umlaut, so none is
+% added. An earlier version of our library note carried the arXiv order and
+% recorded "no DOI registered on the arXiv record"; that was true of the arXiv
+% record, which registers only its own DataCite identifier, and false of the
+% paper. Corrected 2026-09-08.
+% Locator: their Eq. (6), the divergence D(Q || P) = sum_z Q(z) log(Q(z)/P(z))
+% in bits, on the joint space of settings and outcomes (X, Y, A, B), with P
+% induced by a local-realist theory and the whole quantity the value of a
+% minimax game. Cited for the existence and the form of that measure, and for
+% its operational reading as statistical evidence per trial. Checked directly:
+% the text contains no occurrence of Tsirelson, Cirel'son, Popescu-Rohrlich, PR
+% box, or superquantum, so it never considers correlations above the quantum
+% bound.
+@article{VanDamIEEETIT2005,
+  author  = {van Dam, Wim and Gill, Richard D. and Grunwald, Peter D.},
+  title   = {The statistical strength of nonlocality proofs},
+  journal = {IEEE Transactions on Information Theory},
+  volume  = {51},
+  pages   = {2812--2835},
+  year    = {2005},
+  doi     = {10.1109/TIT.2005.851738},
+  eprint  = {quant-ph/0307125v2},
+  archivePrefix = {arXiv}
+}
+
+% Read scope: full text, 2026-09-06, from the arXiv PDF, 9 pages, text
+% extracted and searched.
+% TITLE NOTE: the published title reads "nonlocal"; the preprint title reads
+% "non-local". The published form is used.
+% Locator: his Proposition 4, "C(p) = 1/2 B(p) - 1 bits of communication are
+% necessary and sufficient to simulate probabilities p that violate the CHSH
+% inequality and satisfy the no-signalling condition," and the worked value of
+% 0.4142 bits at the Tsirelson point. Cited for the lower bound on communication
+% set by the violation. Recorded because it matters: this is the same function
+% of the CHSH value as the lower half of the polytope window derived in this
+% directory on 2026-09-06, from the same linear program over the local polytope,
+% and that half is his result rather than ours.
+@article{PironioPhysRevA2003,
+  author  = {Pironio, Stefano},
+  title   = {Violations of {B}ell inequalities as lower bounds on the
+             communication cost of nonlocal correlations},
+  journal = {Physical Review A},
+  volume  = {68},
+  pages   = {062102},
+  year    = {2003},
+  doi     = {10.1103/PhysRevA.68.062102},
+  eprint  = {quant-ph/0304176v1},
+  archivePrefix = {arXiv}
+}
+
+% Read scope: abstract and search-result summary only, 2026-09-06. Not read in
+% full. Adequate for the provenance use it is put to here -- that a correlation
+% can be priced in classical communication -- and NOT adequate for any claim
+% about what their protocol achieves. Read in full before any artifact compares
+% a quantity of ours to a quantity of theirs.
+% TITLE NOTE: the arXiv record for quant-ph/0304076 titles this "The
+% Communication Cost of Simulating Bell Correlations"; the published article
+% drops the leading article. The published form is used.
+@article{TonerPhysRevLett2003,
+  author  = {Toner, B. F. and Bacon, D.},
+  title   = {Communication cost of simulating {B}ell correlations},
+  journal = {Physical Review Letters},
+  volume  = {91},
+  pages   = {187904},
+  year    = {2003},
+  doi     = {10.1103/PhysRevLett.91.187904},
+  eprint  = {quant-ph/0304076v3},
+  archivePrefix = {arXiv}
+}
+
+% Read scope: abstract only, 2026-09-06. Not read in full. Cited for one thing
+% only, which the abstract states: that non-maximally entangled states are
+% generally more non-local than maximally entangled ones under every measure
+% proposed to that date, the Kullback-Leibler distance among them. The paper
+% lists that measure rather than defining it, which is why van Dam, Gill and
+% Grunwald is the primary source above.
+% The arXiv record registers only its own DataCite identifier; the publisher
+% identifier below is from Crossref, which returns it lowercased. Digital object
+% identifiers are case-insensitive and the registrant's form is used.
+% NAME NOTE: neither the Crossref record nor the arXiv record for this paper
+% writes Methot with an acute accent, so none is added here; the same standard
+% is applied to Grunwald above. Resolved 2026-09-08.
+@article{MethotQIC2007,
+  author  = {Methot, A. A. and Scarani, V.},
+  title   = {An anomaly of non-locality},
+  journal = {Quantum Information and Computation},
+  volume  = {7},
+  pages   = {157--170},
+  year    = {2007},
+  doi     = {10.26421/QIC7.1-2-10},
+  eprint  = {quant-ph/0601210v1},
+  archivePrefix = {arXiv}
+}
+
+% Read scope: abstract only, 2026-09-09, from a third-party collection of the
+% author's abstracts at fourmilab.ch; the publisher's abstract page returned
+% HTTP 405 and the full text is not held. Bibliographic record resolved against
+% the Crossref REST API on 2026-09-09, which returned author, title, journal,
+% volume 156, issue 1-2, pages 5-11, year 1991.
+% Locator: the abstract, "The theorem is proved by constructing a subquantum
+% entropy which, when coarse-grained, increases with time, reaching a maximum
+% when P = |Psi|^2." That entropy is the functional this work minimises.
+@article{ValentiniPhysLettA1991a,
+  author  = {Valentini, Antony},
+  title   = {Signal-locality, uncertainty, and the subquantum {H}-theorem. {I}},
+  journal = {Physics Letters A},
+  volume  = {156},
+  number  = {1--2},
+  pages   = {5--11},
+  year    = {1991},
+  doi     = {10.1016/0375-9601(91)90116-P}
+}
+
+% Read scope: abstract only, 2026-09-09, same source and same limitation as the
+% companion paper above. Bibliographic record resolved against the Crossref REST
+% API on 2026-09-09: volume 158, issue 1-2, pages 1-8, year 1991.
+% Locator: the abstract, "signal-locality and the uncertainty principle are
+% shown to be valid only for the equilibrium distribution P=|Psi|^2 (which
+% arises from the subquantum H-theorem proved earlier)."
+@article{ValentiniPhysLettA1991b,
+  author  = {Valentini, Antony},
+  title   = {Signal-locality, uncertainty, and the subquantum {H}-theorem. {II}},
+  journal = {Physics Letters A},
+  volume  = {158},
+  number  = {1--2},
+  pages   = {1--8},
+  year    = {1991},
+  doi     = {10.1016/0375-9601(91)90330-B}
+}
+
+% Opened 2026-11-27: arXiv:2509.13856v1, full text, introduction and Section II (Eqs. 21-22) read.
+% The arXiv record's comment reads "Accepted for Publication in Physica Scripta"; no journal reference or DOI is
+% registered on the record as of 2026-11-27.
+@article{MousaviArXiv2025,
+  author  = {Mousavi, S. V.},
+  title   = {Trajectory-based Measure of Nonlocality in the Double {C}aldeira-{L}eggett Formalism},
+  journal = {Physica Scripta},
+  volume  = {100},
+  pages   = {105001},
+  year    = {2025},
+  doi     = {10.1088/1402-4896/ae098c},
+  note    = {arXiv:2509.13856v1; equation numbers are cited from this version}
+}
+
+% Added 2026-12-02 (literature pass). Read scope: abstract only (OpenAlex record): "a coarse-grained H-function (equal to
+% minus the relative entropy of rho with respect to |psi|^2)". Cited for the functional and its sign convention.
+@article{ValentiniWestman2005,
+  author  = {Valentini, Antony and Westman, Hans},
+  title   = {Dynamical origin of quantum probabilities},
+  journal = {Proceedings of the Royal Society A: Mathematical, Physical and Engineering Sciences},
+  volume  = {461},
+  pages   = {253--272},
+  year    = {2005},
+  doi     = {10.1098/rspa.2004.1394}
+}
+
+% Added 2026-12-02 (literature pass). Read scope: full text, 2026-09-16:
+% Eq. (2) restricts to separable models, Eq. (4) is the mutual information of settings and hidden variable, in bits.
+@article{HallBranciardPRA2020,
+  author  = {Hall, Michael J. W. and Branciard, Cyril},
+  title   = {Measurement-dependence cost for {B}ell nonlocality: Causal versus retrocausal models},
+  journal = {Physical Review A},
+  volume  = {102},
+  pages   = {052228},
+  year    = {2020},
+  doi     = {10.1103/PhysRevA.102.052228}
+}
+
+% Added 2026-12-02 (literature pass). Read scope: abstract only, the arXiv abstract page (v3): "a tight constraint on the
+% rate of local boxes that must be present in every quantum correlation is derived". Cited for that.
+@article{PitowskyPRA2008,
+  author  = {Pitowsky, Itamar},
+  title   = {Geometry of quantum correlations},
+  journal = {Physical Review A},
+  volume  = {77},
+  pages   = {062109},
+  year    = {2008},
+  doi     = {10.1103/PhysRevA.77.062109}
+}

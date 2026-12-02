@@ -1,0 +1,7 @@
+{
+  "title": "The order structure of the two-particle guidance flow",
+  "authors": [
+    "Clifford James Heenan"
+  ],
+  "abstract": "Whether de Broglie–Bohm trajectories are ordered or chaotic is settled in practice by integrating them and measuring a Lyapunov exponent. For two spin-half particles in a singlet, each confined to the deflection axis of its own Stern–Gerlach magnet, we give a structural answer instead. The two measurement settings enter the guidance field only through the single scalar τ = tan²(θ/2), and enter it Möbius-linearly, so the field at three settings determines it at every other. Differentiating in τ, all but one term cancels, and the response of each wing carries the sign of the other particle's coordinate. The same expansion applied to the off-diagonal entries of the Jacobian leaves both carrying the sign of −cos θ everywhere on the configuration plane: the Jacobian is Metzler, the flow satisfies the Kamke condition, and it is monotone. At θ = π/2 that factor vanishes and the flow decouples exactly into two independent one-particle flows, so the nonlocality is not a permanent feature of the dynamics but switches off at orthogonal settings. The nesting of the outcome level sets in the setting difference is derived, for magnets of equal strength, by a comparison theorem. The direction in which one wing responds to a setting is fixed by which side of the origin the distant particle occupies, and that is this model's nonlocality in closed form."
+}

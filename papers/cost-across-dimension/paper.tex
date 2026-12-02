@@ -1,0 +1,398 @@
+\documentclass[aps,pra,reprint,superscriptaddress,nofootinbib]{revtex4-2}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+% Loaded for \url in the licence footnote; hidelinks suppresses the coloured
+% borders hyperref otherwise draws around citations and URLs.
+\usepackage[hidelinks]{hyperref}
+% xurl lets the long file paths in a footnote break at any character, so they stay inside the column.
+\usepackage{xurl}
+
+% \ptitle{...} names a paragraph's topic in the source and prints nothing.
+\newcommand{\ptitle}[1]{}
+
+\begin{document}
+
+\title{The cost of a Popescu--Rohrlich box across dimension in pilot-wave
+theory}
+
+\author{Clifford James Heenan}
+\affiliation{Independent}
+
+\date{Draft}
+
+\thanks{\copyright{} 2026 Clifford James Heenan. This work is licensed under a
+Creative Commons Attribution 4.0 International License,
+\url{https://creativecommons.org/licenses/by/4.0/}.}
+
+\begin{abstract}
+In de Broglie--Bohm theory a Bell expression is bounded by its quantum value
+only while the hidden configurations follow the Born distribution, so the
+departure required to exceed that value can be priced as a relative entropy
+rather than asserted as a possibility. We build a pilot-wave model of the
+Collins--Gisin--Linden--Massar--Popescu measurement for $d$ outcomes per wing,
+in which $d$ orthogonal outcome states are carried into $d$ spatially separated
+wavepackets, and verify that its trajectories reproduce the published quantum
+values at $d = 2$, $3$ and $4$. The cost of attaining the algebraic maximum is
+finite at all three, which is not forced: the polytope argument that compels
+configurations into the extremal class at $d = 2$ is vacuous above it. With the
+outcomes sent to the packets in order, the cost rises with dimension at CGLMP's
+settings, from $0.346$ to $0.429$ to $0.466$ nats ($\pm 0.002$), while the
+polytope floor falls, so what the geometry permits and what the flow delivers
+move in opposite directions. That order matters at $d = 4$ and not below: of
+the four classes of placement there, two give costs whose rise above $d = 3$ is
+not resolved. Whether the maximally entangled state is the most
+nonlocal one has been contested since the anomaly was reported, with different
+measures giving different answers; this one gives a third. Its minimum is
+displaced from maximal entanglement at $d = 3$, and the displacement shrinks by
+a factor of four at $d = 4$ while the violation excess grows by a factor of
+two, so the cost does not track the violation. Across the same family the cost
+has an interior extremum while the nonlocal dependence of the guidance velocity
+is strictly monotone, and a quantity with an interior extremum is not a
+function of a monotone one: what is priced is the atypicality the initial
+conditions must carry, not the strength of the influence carrying them.
+\end{abstract}
+
+\maketitle
+
+\ptitle{Pilot-wave theory turns a possibility into a price}
+In de Broglie--Bohm theory \cite{BohmPhysRev1952} the particles have positions
+at all times and are carried by the wave function, and the statistical
+predictions of quantum mechanics are recovered when those positions are
+distributed as $|\psi|^2$. The Tsirelson bound \cite{CirelsonLettMathPhys1980}
+on the Clauser--Horne--Shimony--Holt correlation
+\cite{ClauserPhysRevLett1969} is a consequence of that distribution and not of
+the dynamics, so a distribution away from it can exceed the bound. The
+question is then not whether stronger correlation is available but how far from
+equilibrium one must go to obtain it, and that distance is a relative entropy.
+For two outcomes per wing the answer has a closed form \cite{HeenanPRBox2026}:
+reaching the algebraic maximum costs $(\ln 2)/2$ nats at the settings that
+maximise the quantum correlation.
+
+\ptitle{Whether that price says anything above two outcomes is open}
+Nothing in that construction carries over to higher dimension without checking. The Bell
+expression changes, the set of values it takes at a single configuration
+changes, and the local bound is attained differently. The companion result on
+the order structure of the two-particle flow \cite{HeenanOrderStructure2026}
+is explicitly confined to two outcomes per wing, since the two-amplitude-class
+structure it rests on does not survive. What is needed first is an expression
+whose meaning is fixed across dimension.
+
+\ptitle{CGLMP fix the object without fixing the model}
+Collins, Gisin, Linden, Massar and Popescu \cite{CollinsPRL2002} give a Bell
+expression $I_d$ whose local bound is $2$ and whose algebraic maximum is $4$ at
+every dimension. It is built from four relations between outcome differences of
+which a local assignment can satisfy at most three, which is what fixes the
+bound.
+The bound and the maximum are therefore the same numbers at every dimension and
+only the intervening value set changes, which is what makes a cost computed at
+one dimension comparable with a cost computed at another. Their joint
+probabilities, their Eq.~(15), fix the measurement; they do not fix the
+hidden-variable model that realises it.
+
+\ptitle{The model, and why the apparatus cannot be a Stern--Gerlach magnet}
+We build a pilot-wave model of their measurement in which $d$ orthogonal
+outcome states are carried into $d$ spatially separated wavepackets on one
+coordinate per wing. At $d = 2$ the CGLMP measurement coincides with spin
+projections along directions in a plane, and their settings reproduce the
+one-parameter family of \cite{HeenanPRBox2026} exactly; above $d = 2$ their
+measurement is a Fourier-type basis and a spin-$1$ magnet would implement a
+different observable. What a pilot-wave model requires is weaker than a magnet:
+an apparatus that carries $d$ orthogonal outcome states into $d$ spatially
+distinct wavepackets on one coordinate per wing. The amplitudes are CGLMP's;
+the packet centres are the apparatus, taken as an impulse giving outcome $k$ a
+mean momentum $(k - (d-1)/2)K$. Because the outcome states are orthogonal,
+$|\psi|^2 = \sum_{kl} |c_{kl}|^2 |G_{kl}|^2$ exactly, with no cross terms, so
+the phases of $c_{kl}$ leave both the density and the guidance velocity
+unchanged and real amplitudes $\sqrt{P_{kl}}$ are exact rather than
+approximate.
+
+\ptitle{The model reproduces the quantum values it must}
+Trajectories are integrated from a grid of initial configurations distributed
+as $|\psi|^2$ at $t = 0$, when every packet centre coincides and the density is
+one Gaussian independent of the settings. Each outcome is read as the nearest
+packet centre, which at $d = 2$ is the sign of the coordinate and carries no
+free parameter at any $d$. On a $400^2$ grid the trajectories give
+$I_3 = 2.872311$ against the published $4/(6\sqrt{3}-9) = 2.872934$, with the
+joint table matching Eq.~(15) entry by entry to $1.96\times 10^{-4}$; the
+expression evaluated directly returns $2\sqrt{2}$, $2.872934$ and
+$(2/3)(\sqrt{2}+\sqrt{10-\sqrt{2}})$ at $d = 2, 3, 4$ to between $0$ and
+$2.7\times10^{-15}$.
+
+\ptitle{The cost, and its exact decomposition}
+The cost splits exactly into the logarithmic cost of concentrating the
+distribution on the class where the maximum is attained and the cost of
+restoring no-signalling once it is there. Write $E$ for the set of
+configurations on which $I_d = 4$, $q$ for its Born measure, and $p_E$ for the
+Born distribution conditioned on it. Any distribution $\sigma$ attaining
+$\langle I_d\rangle = 4$ is supported on $E$,
+since $|I_d| \le 4$ pointwise, and for such $\sigma$ the chain rule gives
+\begin{equation}
+  \mathrm{KL}(\sigma\|p) = \mathrm{KL}(\sigma\|p_E) - \ln q ,
+  \label{eqn:decomp}
+\end{equation}
+\noindent in which $-\ln q$ is the cost of the concentration and
+$\mathrm{KL}(\sigma\|p_E)$, minimised over the no-signalling $\sigma$ supported
+on $E$, is the cost of restoring no-signalling. On $E$ the
+outcome relations pin each wing's result to the other's, so both terms are
+functions of one wing's four outcomes alone, of which there are at most $d^4$;
+the second term is therefore an exact minimisation over at most $81$ numbers at
+$d = 3$ rather than over the grid.\footnote{The extremal class is
+$I_d = +4$ and not $-4$. Enumerating all $d^4$ local assignments gives
+attainable values $\{-2,+2\}$ at $d = 2$ and $\{-4,-1,+2\}$ at $d = 3$: the
+maximum is $2$ at both, which is CGLMP's bound, but $-4$ is locally attainable
+at $d = 3$ and would price nothing.}
+
+\ptitle{This relative entropy is not the one already in this literature}
+Equation~(\ref{eqn:decomp}) is a relative entropy between distributions on a
+configuration space, measuring how far the hidden-variable distribution must
+sit from the Born distribution. As a functional that is the $H$-function of
+pilot-wave statistical mechanics
+\cite{ValentiniPhysLettA1991a,ValentiniPhysLettA1991b}, a subquantum entropy
+whose coarse-grained value increases to a maximum at equilibrium (its sign
+convention is set out in Ref.~\cite{ValentiniWestman2005}), and what
+differs is the question rather than the object. That line follows $H$ as
+equilibrium is approached and so explains how $\rho = |\psi|^2$ arises; here the
+same functional is minimised subject to a prescribed value of $I_d$, which
+prices a departure rather than explaining a return. Acín, Durt, Gisin and Latorre
+\cite{AcinPRA2002} also use a relative entropy, between density matrices, to
+locate the separable state nearest a given entangled one and so to define a
+resistance measure. The two share a name and are different objects: theirs is a
+distance on states, this one is a cost on the sub-quantum distribution from
+which a state's outcomes are drawn, and no conversion between them is written
+down here. Nearer still is the literature that measures nonlocality in
+information units. Toner and Bacon \cite{TonerPhysRevLett2003} price a
+correlation by the classical communication needed to simulate it, Pironio
+\cite{PironioPhysRevA2003} bounds that communication below by the violation, Hall
+and Branciard \cite{HallBranciardPRA2020} price it by the correlation between
+settings and hidden variable that a separable model needs, and van Dam, Gill and Grunwald \cite{VanDamIEEETIT2005} define a Kullback--Leibler
+measure of nonlocality in bits, taken from the quantum distribution of settings
+and outcomes to the distribution a local-realist theory induces and read as the
+statistical evidence a Bell test yields per trial. That divergence is on the
+space of settings and outcomes and its reference point is chosen by
+minimisation; Eq.~(\ref{eqn:decomp}) is on the space of hidden configurations
+and its reference point is the Born distribution, fixed by the dynamics. The
+local-realist theories they minimise over are the local polytope, on which no
+deterministic assignment attains the algebraic maximum at all, so the quantity
+priced here is infinite across the set on which theirs is finite. Methot and
+Scarani \cite{MethotQIC2007} record that the anomaly discussed below appears
+under that measure as under the others.
+
+\ptitle{The second term vanishes at $d = 2$ for a reason that fails above it}
+At $d = 2$ reflection of the configuration plane through the origin carries the
+branch centred at $(s_1Kt, s_2Kt)$ onto the branch $(-s_1,-s_2)$, so at
+maximal entanglement the density is parity-even, the extremal class is
+symmetric, and $p_E$ is already no-signalling: the second term is zero at every
+setting, and is measured as such. At $d = 3$ the centres are $-Kt$, $0$ and
+$+Kt$ and the middle branch is its own reflection, so the argument does not
+run. The term is then nonzero and grows: $0$, $9.2\times10^{-3}$ and
+$2.9\times10^{-2}$ nats at $d = 2, 3, 4$, from nothing to six per cent of the
+total. The vanishing at $d = 2$ is an accident of an even number of outcomes
+per wing.
+
+\ptitle{The cost is finite at every dimension, and that is not forced}
+From $\sum_w P(w) = 1$ and $\langle I_d\rangle = \sum_w w P(w)$ alone, mass is
+compelled into the extremal class only when the ensemble value exceeds the
+largest value below the maximum. At $d = 2$ the integrand skips odd values, that
+largest value is $2$, and $\langle I_2\rangle = 2.828427$ exceeds it. The
+resulting bound there, $q \ge (\langle I_2\rangle - 2)/2$, is Pironio's
+Proposition 4 \cite{PironioPhysRevA2003} in a different measure and is his
+result rather than ours: his statement, that $\tfrac{1}{2}B(p) - 1$ bits of
+communication are necessary and sufficient to simulate no-signalling
+probabilities violating the Clauser--Horne--Shimony--Holt inequality, is the
+same function of the violation, obtained from the same linear program over the
+local polytope, denominated in bits rather than in Born measure. Pitowsky
+\cite{PitowskyPRA2008} derives a constraint of the same kind, on the rate at which
+local boxes must occur in a quantum correlation. The companion
+bound $q \le (\langle I_d\rangle + 4)/8$, which is what
+Fig.~\ref{fig:dimension}(b) plots as the polytope floor, has no counterpart in
+that paper. At $d = 3$
+the value $3$ exists and at $d = 4$ the value $10/3$ does, and the ensemble
+values sit $0.127$ and $0.437$ below them, so nothing compels the extremal class
+to be occupied at all and an infinite cost is permitted. It does not occur: the
+class carries Born measure $0.657 \pm 0.001$ at $d = 3$ and $0.646 \pm 0.001$ at $d = 4$,
+estimated from $150{,}000$ configurations drawn from the Born distribution at
+each dimension.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{fig1.pdf}
+\caption{\label{fig:dimension}
+(a) The values of $I_d$ realised on the configuration plane at maximal
+entanglement and CGLMP's settings, one row per dimension, marker area
+proportional to Born measure and the extremal class filled. The right-hand
+count gives values realised of values attainable: three of five at $d = 2$,
+where the integrand takes only even values; eight of nine at $d = 3$; ten of
+thirteen at $d = 4$, where the values are multiples of $2/3$. The largest value
+below the maximum is $2$, $3$ and $10/3$, and only at $d = 2$ does the ensemble
+value exceed it.
+(b) The measured cost against dimension, with the first term $-\ln q$ shown
+separately and the polytope floor $-\ln[(\langle I_d\rangle+4)/8]$ beneath.
+The costs are from $150{,}000$ configurations drawn from the Born distribution
+at each dimension, as in the text. The two curves diverge.
+Panel (a) is computed on grids, $400^2$ at $d = 2, 3$ and $250^2$ at $d = 4$: a
+deterministic quadrature resolves values of small measure that sampling can
+miss.}
+\end{figure}
+
+\ptitle{The cost rises with dimension while the bound on it falls}
+The measured cost is $0.346$, $0.429$ and $0.466$ nats at $d = 2, 3$ and $4$,
+each $\pm 0.002$, from $150{,}000$ configurations drawn from the Born
+distribution at each dimension (Fig.~\ref{fig:dimension}). At $d = 2$ it lies
+$8\times10^{-4}$ from the exact value $(\ln 2)/2$ of \cite{HeenanPRBox2026}.
+A grid of cell centres, used for Fig.~\ref{fig:dimension}(a), biases these costs
+high by $3\times10^{-3}$ to $7\times10^{-3}$ nats; sampling has no such bias. The comparison is made within one model at one apparatus
+scale, with the outcome labels placed in order of position, and in one sign
+convention. The order matters at $d = 4$ and not below. Rotating the labels
+cyclically leaves the flow unchanged and shifts every outcome on both wings,
+which $I_d$ does not see; reversing the packet positions mirrors the flow,
+$v(-z) = -v(z)$, under a Born distribution that is even. Both therefore
+preserve the cost, and at $d = 3$ they reach all six placements. At $d = 4$
+they leave four classes, whose costs are $0.469$ (in order), $0.435$, $0.485$
+and $0.436$ nats, each with a sampling error near $0.002$ in $-\ln q$, from
+$120{,}000$ configurations on which
+the extremal measures differ pairwise by up to $10$ paired standard
+errors.\footnote{\url{compute/crates/cglmp-guidance/tests/apparatus_label_placement_paired_dimension_four.rs},
+run logs
+\url{runs/2026-12-02-apparatus-label-placement-paired-dimension-four-full.log}
+and \url{runs/2026-12-02-apparatus-label-placement-paired-dimension-four-with-T2-full.log}.}
+At two of the four, the rise from $d = 3$ is about two standard errors and
+not established. Over the same range the polytope floor,
+$-\ln[(\langle I_d\rangle + 4)/8]$, falls from $0.158347$ to $0.148465$. What
+the value set permits becomes cheaper with dimension and what the guidance flow
+delivers becomes more expensive.
+
+\ptitle{Control: the cost does not depend on the separator's scale}
+A cost defined through a basin of a flow invites the objection that it prices
+the apparatus rather than the state. For the apparatus's scale it does not.
+The packet width is not a free parameter: with $\hbar = m = 1$, rescaling
+lengths by $s$, times by $s^2$ and $K$ by $1/s$ maps the flow onto itself, and
+at $d = 3$ the outcomes agree configuration by configuration ($0$ of $40{,}000$
+differ). At fixed separation $K t_{\mathrm{end}} = 20\sigma$, varying $K$ from
+$5$ to $40$ (units $\sigma^{-1}$) changes the outcome of one configuration in
+$40{,}000$, and doubling $t_{\mathrm{end}}$ changes none. At
+$K\sigma = 3$, where the packets never separate by more than six widths, $q$
+is lower by $0.0066 \pm 0.0004$.\footnote{\url{compute/crates/cglmp-guidance/tests/extremal_measure_and_the_separator.rs},
+run log \url{runs/2026-12-02-extremal-measure-and-the-separator-full.log}.}
+Why $q$ does not move with $K$ above that is not derived here: the corrections
+of order $(K\sigma)^{-2}$ that the overlap stage suggests are not seen. Which
+packet the apparatus sends each outcome to is a different matter, treated
+above. The cost depends on the measurement settings, as the CGLMP value itself does.
+Every cost reported here is at CGLMP's own settings, a legitimate choice since
+they maximise the quantum value at maximal entanglement and make the comparison
+across dimension one of like settings; it is not the minimum over settings. On
+the one-parameter family $\alpha = (0, \tfrac12)$, $\beta = (t, -t)$, which
+passes through CGLMP's settings at $t = \tfrac14$, the cost is lowest at
+$t = \tfrac14$ at both $d = 2$ and $d = 3$. Over all settings it is not: at
+$d = 2$ the minimum is $\ln(3\sqrt{3}/4) \simeq 0.262$ nats
+\cite{HeenanPRBox2026}, below the $0.346$ at CGLMP's settings, and at $d = 3$
+offsets found by a local search lower the cost at maximal entanglement by
+$0.08$ nats.\footnote{Computed in this study:
+\url{compute/crates/cglmp-guidance/tests/no_signalling_cost_at_dimension_three_off_the_family.rs},
+run log
+\url{runs/2026-11-27-no-signalling-cost-at-dimension-three-off-the-family-full.log}.}
+Whether the cost minimised over settings also rises with dimension is open:
+the $d = 3$ value is an upper bound from a local search, and no lower bound is
+in hand.
+
+\ptitle{Whether the maximally entangled state is the most nonlocal is contested}
+Acín, Durt, Gisin and Latorre \cite{AcinPRA2002} reported that a partially
+entangled two-qutrit state violates $I_3$ more strongly than the maximally
+entangled one, reaching $1 + \sqrt{11/3} = 2.914854$ at Schmidt coefficients
+$(1,\gamma,1)$ with $\gamma = (\sqrt{11}-\sqrt{3})/2$, and in the same paper
+observed that resistance to noise is therefore not a good measure of
+nonlocality and offered two alternatives, finding that all three agree. Fonseca
+and Parisio \cite{FonsecaPRA2015} disagree with all three: under the volume of
+measurement settings that yield a violation, maximally entangled qutrits are
+maximally nonlocal, and a survey to $d \le 7$ \cite{FonsecaPRA2018} extends
+that conclusion. Whether these measures track one another is the open question,
+and a cost on the hidden-variable distribution is a fourth kind of answer to
+it.
+
+\ptitle{The cost does not track the violation}
+The cost gives a third answer, and the informative part is the direction in
+which it disagrees. At $d = 3$ the cost is minimised at $\gamma \simeq 0.89$, between
+maximal entanglement and the violation maximum at $0.792$ and reaching neither;
+the displacement survives a grid halving with a depth ratio of $1.216$ where a
+boundary artefact gives $2$, and a recomputation by Born sampling with
+independent code puts the cost at $\gamma = 0.89$ below its value at maximal
+entanglement by $0.0080 \pm 0.0005$ nats, and below its values at $0.79$ and
+$1.15$.\footnote{\url{compute/crates/cglmp-guidance/tests/cost_minimum_and_influence_over_the_schmidt_family.rs},
+run log \url{runs/2026-12-02-cost-minimum-and-influence-over-the-schmidt-family-full.log};
+the same test recomputes the influence of Fig.~\ref{fig:crux}(b).}
+At $d = 4$, where the violation excess over the
+maximally entangled value is larger by a factor of $1.82$, the displacement is
+\emph{smaller} by a factor of $4.05$ at matched resolution. A displacement that
+shrinks as the anomaly grows is not the cost partially following the violation.
+The two are different quantities, and their optima are measurably distinct
+states.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{fig2.pdf}
+\caption{\label{fig:crux}
+The cost and the nonlocal influence against the Schmidt parameter, in their own
+units and at true scale rather than normalised, since the turnover is
+$1.06\times10^{-2}$ nats deep on this grid ($0.0080 \pm 0.0005$ by Born
+sampling) in a range of $0.229$ and a normalised pair of
+axes would render it as a deep minimum.
+(a) The cost, with its minimum ringed. Inset: the turnover region on its own
+axis, in nats. The cost ranges over $0.4239$--$0.6524$ at $d = 3$ and
+$0.4672$--$0.6884$ at $d = 4$.
+(b) The dependence of one wing's guidance velocity on the other's coordinate,
+$\langle|\partial v_1/\partial z_2|\rangle$, which vanishes identically for a
+product state. It is strictly monotone at both dimensions, largest backward
+step $0$, ranging over $0.8256$--$0.9494$ at $d = 3$ and $1.5541$--$1.7667$ at
+$d = 4$. The cost turns over where the influence does not.}
+\end{figure}
+
+\ptitle{What is priced is atypicality, not the strength of the influence}
+It is natural to object that a cost defined through a basin boundary of the
+guidance flow must ultimately measure the nonlocal coupling that shapes that
+boundary, so that pricing it prices the influence under another name. The
+measurement separates them (Fig.~\ref{fig:crux}). Across the same family the
+nonlocal dependence of the guidance velocity,
+$\langle|\partial v_1/\partial z_2|\rangle$, the trajectory-based measure of
+nonlocality introduced by Mousavi \cite{MousaviArXiv2025}, Eqs.~(21)--(22),
+which vanishes identically for a product state, is strictly monotone in $\gamma$ at both $d = 3$ and $d = 4$,
+with largest backward step $0$; the cost has an interior extremum. A quantity
+with an interior extremum is not a function of a strictly monotone one. That an
+effect can be fixed by the form of a guidance field rather than by its magnitude
+is Bohm's distinction \cite{BohmPhysRep1987}, drawn there for the quantum
+potential under $\psi \to c\psi$; the present statement concerns variation with
+the state and is not an instance of that invariance.
+
+\ptitle{Scope}
+Three limits bound what is claimed. The model is one apparatus geometry and one
+family of states, and generality beyond it is open. The sweeps use a symmetric
+Schmidt family, which is not a restriction at the dimensions considered: at
+$d = 3$ the maximally violating state is symmetric in closed form
+\cite{AcinPRA2002}, and at $d = 4$ a coordinate ascent on all four Schmidt
+coefficients from two hundred random starts, with no symmetry imposed, returns
+$(1,\gamma,\gamma,1)$ with $\gamma = 0.7394$ to within $2.8\times10^{-6}$ and
+exceeds the family's maximum by $2.7\times10^{-7}$. The cost is operational rather than
+intrinsic: it is defined against a stated inequality at stated settings, and
+while it is independent of the separator's scale it is not a property of the
+state alone. And the displacement at $d = 3$ is reported without a mechanism. Two
+accounts were tested and refuted --- that the class below the maximum absorbs
+the ensemble value, refuted because the two contributions cancel to
+$5.7\times10^{-4}$, and that the cost partially follows the violation, refuted
+by the dimension comparison above. Quantifying nonlocality through a
+hidden-variable model was considered and argued against by Fonseca and Parisio
+\cite{FonsecaPRA2015}, on the ground that the influence in such a model is
+equally strong for all nonlocal states; the quantity here is not that influence,
+and the last paragraph is the evidence. The cost depends on which outcome the apparatus sends to which packet position
+at $d = 4$, and at $d = 2$ and $3$ it does not.
+
+\section*{Tool and computational resource disclosure}
+The computations, the derivations, the literature searches and the drafting of
+this paper were carried out with Claude (Anthropic), an AI model, under the
+author's direction, in Rust (cargo workspace \texttt{compute/}), with every
+cited run's full output kept in the repository. The repository is \url{https://github.com/cliffordjheenan/beyond-quantum-correlations}, release v1.0; every path given in this paper is relative to it. The checks added in December 2026 and cited with run logs dated 2026-12-02 were run with Claude Opus~5.5.
+The results were re-examined in a referee check run by the same assistant,
+recorded in the repository (\texttt{review/}). The author directed the work
+and delegated the acceptance of each claim's statement to the assistant.
+Responsibility for the correctness of the arguments and results, and for the
+completeness and accuracy of the citations, rests with the author. No automated
+system is credited as an author.
+
+\bibliography{refs}
+\end{document}

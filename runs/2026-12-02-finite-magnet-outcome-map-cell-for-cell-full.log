@@ -1,0 +1,14 @@
+     Running tests/finite_magnet_outcome_map_cell_for_cell.rs (target/release/build/bohm-chsh/b7643898c5c39c8d/out/finite_magnet_outcome_map_cell_for_cell-b7643898c5c39c8d)
+
+running 1 test
+grid 400^2; null (impulse rebuilt): 0 differing cells (exact 0)  [4 s]
+t_sg = 0.2: 0 cells differ (0 ties within 1e-6 of the boundary), Born measure 0.000e0  [8 s]
+t_sg = 1: 0 cells differ (0 ties within 1e-6 of the boundary), Born measure 0.000e0  [11 s]
+t_sg = 2: 0 cells differ (0 ties within 1e-6 of the boundary), Born measure 0.000e0  [14 s]
+test finite_magnet_outcome_map_cell_for_cell ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.61s
+
+   Compiling cglmp-guidance v0.1.0 (~/Documents/Research/beyond-quantum-correlations/compute/crates/cglmp-guidance)
+    Building [=============>               ] 1/2: extremal_measure_and_the_se…
+    Finished `release` profile [optimized] target(s) in 0.61s

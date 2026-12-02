@@ -1,0 +1,387 @@
+========================================================================
+2026-12-02T11:10:41
+cwd: ~/Documents/Research/beyond-quantum-correlations/compute
+$ cd ~/Documents/Research/beyond-quantum-correlations/compute/crates/cglmp-guidance/tests && python3 - <<'EOF'
+  f='apparatus_label_placement_paired_dimension_four.rs'
+  s=open(f).read()
+  s=s.replace("""    let mut ext: Vec<Vec<bool>> = Vec::new();
+      let mut known""","""    let mut ext: Vec<Vec<bool>> = Vec::new();
+      let mut tables: Vec<Vec<Outcomes>> = Vec::new();
+      let mut known""")
+  s=s.replace("""        ext.push(e);
+      }""","""        ext.push(e);
+          tables.push(t);
+      }""")
+  s=s.replace("""    let t_id = table(&app, &zs, &pm, d, &id);""","""    assert_eq!(id, vec![0, 1, 2, 3]);
+      let t_id = tables[0].clone();""")
+  open(f,'w').write(s)
+  EOF
+  cd ../../.. && BQC_PLACEMENT_M=600 cargo test --release -p cglmp-guidance --test apparatus_label_placement_paired_dimension_four -- --nocapture
+------------------------------------------------------------------------
+   Compiling cglmp-guidance v0.1.0 (~/Documents/Research/beyond-quantum-correlations/compute/crates/cglmp-guidance)
+    Building [=============>               ] 1/2: apparatus_label_placement_p…    Finished `release` profile [optimized] target(s) in 2.13s
+     Running tests/apparatus_label_placement_paired_dimension_four.rs (target/release/build/cglmp-guidance/e5ab18c339ea7058/out/apparatus_label_placement_paired_dimension_four-e5ab18c339ea7058)
+
+running 1 test
+d = 3: 6 placements, 1 orbit(s) under label rotation and position reversal
+  orbit of size 6: [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]]
+d = 4: 24 placements, 4 orbit(s) under label rotation and position reversal
+  orbit of size 8: [[0, 1, 2, 3], [0, 3, 2, 1], [1, 0, 3, 2], [1, 2, 3, 0], [2, 1, 0, 3], [2, 3, 0, 1], [3, 0, 1, 2], [3, 2, 1, 0]]
+  orbit of size 4: [[0, 2, 3, 1], [1, 0, 2, 3], [2, 3, 1, 0], [3, 1, 0, 2]]
+  orbit of size 8: [[0, 2, 1, 3], [0, 3, 1, 2], [1, 2, 0, 3], [1, 3, 0, 2], [2, 0, 3, 1], [2, 1, 3, 0], [3, 0, 2, 1], [3, 1, 2, 0]]
+  orbit of size 4: [[0, 1, 3, 2], [1, 3, 2, 0], [2, 0, 1, 3], [3, 2, 0, 1]]
+unpaired test's placement [0, 1, 2, 3] lies in the orbit of [0, 1, 2, 3]
+unpaired test's placement [0, 2, 1, 3] lies in the orbit of [0, 2, 1, 3]
+unpaired test's placement [1, 0, 2, 3] lies in the orbit of [0, 2, 3, 1]
+unpaired test's placement [0, 1, 3, 2] lies in the orbit of [0, 1, 3, 2]
+M = 600, seed 0x5EED_A9A9; quantum <I_4> = 2.8962
+orbit of [0, 1, 2, 3]: q = 0.6383 +/- 0.0196 (unpaired), -ln q = 0.4489; <I_4> = 2.9144 +/- 0.0690  [1 s]
+orbit of [0, 2, 3, 1]: q = 0.6733 +/- 0.0191 (unpaired), -ln q = 0.3955; <I_4> = 2.9356 +/- 0.0724  [2 s]
+orbit of [0, 2, 1, 3]: q = 0.6367 +/- 0.0196 (unpaired), -ln q = 0.4515; <I_4> = 2.8911 +/- 0.0721  [3 s]
+orbit of [0, 1, 3, 2]: q = 0.6717 +/- 0.0192 (unpaired), -ln q = 0.3980; <I_4> = 2.9500 +/- 0.0717  [4 s]
+(a) rotation [1, 2, 3, 0] at z: 0 configurations differ in extremal membership (exact 0)
+(a) reversal [3, 2, 1, 0] at -z: 0 configurations differ in their outcome table (exact 0)  [5 s]
+(c) null, identity vs [3, 2, 1, 0] at the same z: n10 = 75, n01 = 84, Delta q = -0.0150 +/- 0.0210, z = -0.71
+(b) [0, 1, 2, 3] vs [0, 2, 3, 1]: n10 = 65, n01 = 86, Delta q = -0.0350 +/- 0.0204 (paired), z = -1.71, Delta(-ln q) = -0.0534; criterion |z| >= 4: does not fire
+(b) [0, 1, 2, 3] vs [0, 2, 1, 3]: n10 = 70, n01 = 69, Delta q = +0.0017 +/- 0.0196 (paired), z = +0.08, Delta(-ln q) = +0.0026; criterion |z| >= 4: does not fire
+(b) [0, 1, 2, 3] vs [0, 1, 3, 2]: n10 = 64, n01 = 84, Delta q = -0.0333 +/- 0.0202 (paired), z = -1.64, Delta(-ln q) = -0.0509; criterion |z| >= 4: does not fire
+(b) [0, 2, 3, 1] vs [0, 2, 1, 3]: n10 = 86, n01 = 64, Delta q = +0.0367 +/- 0.0204 (paired), z = +1.80, Delta(-ln q) = +0.0560; criterion |z| >= 4: does not fire
+(b) [0, 2, 3, 1] vs [0, 1, 3, 2]: n10 = 54, n01 = 53, Delta q = +0.0017 +/- 0.0172 (paired), z = +0.10, Delta(-ln q) = +0.0025; criterion |z| >= 4: does not fire
+(b) [0, 2, 1, 3] vs [0, 1, 3, 2]: n10 = 69, n01 = 90, Delta q = -0.0350 +/- 0.0210 (paired), z = -1.67, Delta(-ln q) = -0.0535; criterion |z| >= 4: does not fire
+finished in 6 s
+test apparatus_label_placement_paired_dimension_four ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.35s
+
+========================================================================
+2026-12-02T11:11:01
+cwd: ~/Documents/Research/beyond-quantum-correlations/compute/crates/cglmp-guidance/tests
+BACKGROUND: started in the background; its output is not in this entry. Run it again in the foreground, or in the background with its output teed whole into a file under runs/ (2>&1 | tee runs/<date>-<label>.out), before citing any result from it.
+$ cd ~/Documents/Research/beyond-quantum-correlations/compute && cargo test --release -p cglmp-guidance --test apparatus_label_placement_paired_dimension_four -- --nocapture
+------------------------------------------------------------------------
+(no output captured)
+
+========================================================================
+2026-12-02T11:16:43
+cwd: ~/Documents/Research/beyond-quantum-correlations/compute
+$ cd ~/Documents/Research/beyond-quantum-correlations/compute && CARGO_TARGET_DIR=/private/tmp/claude-501/-Users-home-Documents-Research-beyond-quantum-correlations/90d1b91a-4069-4d49-8a70-348d291d8585/scratchpad/target cargo test --release --no-run -p cglmp-guidance -p bohm-chsh
+------------------------------------------------------------------------
+   Compiling numerics v0.1.0 (~/Documents/Research/beyond-quantum-correlations/compute/crates/numerics)
+   Compiling cglmp-guidance v0.1.0 (~/Documents/Research/beyond-quantum-correlations/compute/crates/cglmp-guidance)
+    Building [                            ] 0/32: numerics, cglmp_guidance(te…   Compiling bohm-chsh v0.1.0 (~/Documents/Research/beyond-quantum-correlations/compute/crates/bohm-chsh)
+    Building [                            ] 0/32: numerics, bohm-chsh, cglmp-…    Building [                            ] 1/32: bohm-chsh, cglmp-guidance, …    Building [>                           ] 2/32: bohm-chsh, cglmp-guidance, …    Building [=>                          ] 3/32: bohm-chsh, cglmp-guidance       Building [===>                        ] 5/32: finite_magnet_outcome_map_c…warning: unused variable: `pi`
+   --> crates/bohm-chsh/tests/mobius_in_tau.rs:114:9
+    |
+114 |     let pi = std::f64::consts::PI;
+    |         ^^ help: if this is intentional, prefix it with an underscore: `_pi`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+    Building [====>                       ] 6/32: finite_magnet_outcome_map_c…warning: `bohm-chsh` (test "mobius_in_tau") generated 1 warning (run `cargo fix --test "mobius_in_tau" -p bohm-chsh` to apply 1 suggestion)
+    Building [=====>                      ] 7/32: finite_magnet_outcome_map_c…    Building [======>                     ] 8/32: finite_magnet_outcome_map_c…    Building [======>                     ] 9/32: finite_magnet_outcome_map_c…    Building [=======>                   ] 10/32: finite_magnet_outcome_map_c…    Building [========>                  ] 11/32: finite_magnet_outcome_map_c…    Building [=========>                 ] 12/32: finite_magnet_outcome_map_c…    Building [=========>                 ] 13/32: finite_magnet_outcome_map_c…    Building [==========>                ] 14/32: finite_magnet_outcome_map_c…    Building [===========>               ] 15/32: finite_magnet_outcome_map_c…    Building [============>              ] 16/32: finite_magnet_outcome_map_c…    Building [=============>             ] 17/32: finite_magnet_outcome_map_c…    Building [===============>           ] 19/32: extremal_measure_and_the_se…    Building [===============>           ] 20/32: extremal_measure_and_the_se…    Building [================>          ] 21/32: extremal_measure_and_the_se…    Building [=================>         ] 22/32: extremal_measure_and_the_se…    Building [==================>        ] 23/32: extremal_measure_and_the_se…    Building [===================>       ] 24/32: extremal_measure_and_the_se…    Building [====================>      ] 25/32: extremal_measure_and_the_se…    Building [====================>      ] 26/32: apparatus_label_placement_p…    Building [=====================>     ] 27/32: apparatus_label_placement_p…    Building [======================>    ] 28/32: apparatus_label_placement_p…    Building [=======================>   ] 29/32: no_signalling_cost_at_dimen…    Building [========================>  ] 30/32: no_signalling_cost_at_dimen…    Building [=========================> ] 31/32: no_signalling_cost_away_fro…    Finished `release` profile [optimized] target(s) in 7.70s
+  Executable unittests src/lib.rs (/private/tmp/claude-501/-Users-home-Documents-Research-beyond-quantum-correlations/90d1b91a-4069-4d49-8a70-348d291d8585/scratchpad/target/release/build/bohm-chsh/35f820257d3d3e65/out/bohm_chsh-35f820257d3d3e65)
+  Executable tests/equilibrium.rs (/private/tmp/claude-501/-Users-home-Documents-Research-beyond-quantum-correlations/90d1b91a-4069-4d49-8a70-348d291d8585/scratchpad/target/release/build/bohm-chsh/2b29547edf2f05ab/out/equilibrium-2b29547edf2f05ab)
+  Executable tests/equivariance.rs (/private/tmp/claude-501/-Users-home-Documents-Research-beyond-quantum-correlations/90d1b91a-4069-4d49-8a70-348d291d8585/scratchpad/target/release/build/bohm-chsh/30ad162207acdd4f/out/equivariance-30ad162207acdd4f)
+  Executable tests/family_sweep.rs (/private/tmp/claude-501/-Users-home-Documents-Research-beyond-quantum-correlations/90d1b91a-4069-4d49-8a70-348d291d8585/scratchpad/target/release/build/bohm-chsh/31eb121a6a3e2d7f/out/family_sweep-31eb121a6a3e2d7f)
+  Executable tests/finite_magnet.rs (/private/tmp/claude-501/-Users-home-Documents-Research-beyond-quantum-correlations/90d1b91a-4069-4d49-8a70-348d291d8585/scratchpad/target/release/build/bohm-chsh/df0d586135942a42/out/finite_magnet-df0d586135942a42)
+  Executable tests/finite_magnet_outcome_map_cell_for_cell.rs (/private/tmp/claude-501/-Users-home-Documents-Research-beyond-quantum-correlations/90d1b91a-4069-4d49-8a70-348d291d8585/scratchpad/target/release/build/bohm-chsh/b7643898c5c39c8d/out/finite_magnet_outcome_map_cell_for_cell-b7643898c5c39c8d)
+  Executable tests/integrand_map.rs (/private/tmp/claude-501/-Users-home-Documents-Research-beyond-quantum-correlations/90d1b91a-4069-4d49-8a70-348d291d8585/scratchpad/target/release/build/bohm-chsh/8927fe30bfaddd77/out/integrand_map-8927fe30bfaddd77)
+  Executable tests/mobius_in_tau.rs (/private/tmp/claude-501/-Users-home-Documents-Research-beyond-quantum-correlations/90d1b91a-4069-4d49-8a70-348d291d8585/scratchpad/target/release/build/bohm-chsh/72c4c2cf4a226a25/out/mobius_in_tau-72c4c2cf4a226a25)
+  Executable tests/offdiagonal_jacobian.rs (/private/tmp/claude-501/-Users-home-Documents-Research-beyond-quantum-correlations/90d1b91a-4069-4d49-8a70-348d291d8585/scratchpad/target/release/build/bohm-chsh/d7f031b7024b6b15/out/offdiagonal_jacobian-d7f031b7024b6b15)
+  Executable tests/parity_needs_maximal_entanglement.rs (/private/tmp/claude-501/-Users-home-Documents-Research-beyond-quantum-correlations/90d1b91a-4069-4d49-8a70-348d291d8585/scratchpad/target/release/build/bohm-chsh/1f4ea9bf868b4ae0/out/parity_needs_maximal_entanglement-1f4ea9bf868b4ae0)
+  Executable tests/pattern_structure.rs (/private/tmp/claude-501/-Users-home-Documents-Research-beyond-quantum-correlations/90d1b91a-4069-4d49-8a70-348d291d8585/scratchpad/target/release/build/bohm-chsh/ae346f0fd52148c1/out/pattern_structure-ae346f0fd52148c1)
+  Executable tests/polytope_window.rs (/private/tmp/claude-501/-Users-home-Documents-Research-beyond-quantum-correlations/90d1b91a-4069-4d49-8a70-348d291d8585/scratchpad/target/release/build/bohm-chsh/56001d278e2056a1/out/polytope_window-56001d278e2056a1)
+  Executable tests/polytope_window_qutrit.rs (/private/tmp/claude-501/-Users-home-Documents-Research-beyond-quantum-correlations/90d1b91a-4069-4d49-8a70-348d291d8585/scratchpad/target/release/build/bohm-chsh/bc2158b272619d67/out/polytope_window_qutrit-bc2158b272619d67)
+  Executable tests/product_depends_on_difference.rs (/private/tmp/claude-501/-Users-home-Documents-Research-beyond-quantum-correlations/90d1b91a-4069-4d49-8a70-348d291d8585/scratchpad/target/release/build/bohm-chsh/69651a88cde08258/out/product_depends_on_difference-69651a88cde08258)
+  Executable tests/sign_structure_figure.rs (/private/tmp/claude-501/-Users-home-Documents-Research-beyond-quantum-correlations/90d1b91a-4069-4d49-8a70-348d291d8585/scratchpad/target/release/build/bohm-chsh/d06ac8779aec2120/out/sign_structure_figure-d06ac8779aec2120)
+  Executable tests/tau_derivative_sign.rs (/private/tmp/claude-501/-Users-home-Documents-Research-beyond-quantum-correlations/90d1b91a-4069-4d49-8a70-348d291d8585/scratchpad/target/release/build/bohm-chsh/91c807bc8209dd9a/out/tau_derivative_sign-91c807bc8209dd9a)
+  Executable unittests src/lib.rs (/private/tmp/claude-501/-Users-home-Documents-Research-beyond-quantum-correlations/90d1b91a-4069-4d49-8a70-348d291d8585/scratchpad/target/release/build/cglmp-guidance/cf0335ecf4b4024d/out/cglmp_guidance-cf0335ecf4b4024d)
+  Executable tests/apparatus_label_placement.rs (/private/tmp/claude-501/-Users-home-Documents-Research-beyond-quantum-correlations/90d1b91a-4069-4d49-8a70-348d291d8585/scratchpad/target/release/build/cglmp-guidance/1eee3ab46bae0fff/out/apparatus_label_placement-1eee3ab46bae0fff)
+  Executable tests/apparatus_label_placement_dimension_four.rs (/private/tmp/claude-501/-Users-home-Documents-Research-beyond-quantum-correlations/90d1b91a-4069-4d49-8a70-348d291d8585/scratchpad/target/release/build/cglmp-guidance/571b39002c1e5db9/out/apparatus_label_placement_dimension_four-571b39002c1e5db9)
+  Executable tests/apparatus_label_placement_paired_dimension_four.rs (/private/tmp/claude-501/-Users-home-Documents-Research-beyond-quantum-correlations/90d1b91a-4069-4d49-8a70-348d291d8585/scratchpad/target/release/build/cglmp-guidance/e5ab18c339ea7058/out/apparatus_label_placement_paired_dimension_four-e5ab18c339ea7058)
+  Executable tests/cost_minimum_and_influence_over_the_schmidt_family.rs (/private/tmp/claude-501/-Users-home-Documents-Research-beyond-quantum-correlations/90d1b91a-4069-4d49-8a70-348d291d8585/scratchpad/target/release/build/cglmp-guidance/8005cd8d00125418/out/cost_minimum_and_influence_over_the_schmidt_family-8005cd8d00125418)
+  Executable tests/cost_of_the_algebraic_maximum_across_dimension.rs (/private/tmp/claude-501/-Users-home-Documents-Research-beyond-quantum-correlations/90d1b91a-4069-4d49-8a70-348d291d8585/scratchpad/target/release/build/cglmp-guidance/6e8aae6df4be3f0c/out/cost_of_the_algebraic_maximum_across_dimension-6e8aae6df4be3f0c)
+  Executable tests/coupling_sign_circulant_and_totally_positive_kernel.rs (/private/tmp/claude-501/-Users-home-Documents-Research-beyond-quantum-correlations/90d1b91a-4069-4d49-8a70-348d291d8585/scratchpad/target/release/build/cglmp-guidance/a98acd63a0da7453/out/coupling_sign_circulant_and_totally_positive_kernel-a98acd63a0da7453)
+  Executable tests/extremal_measure_and_the_separator.rs (/private/tmp/claude-501/-Users-home-Documents-Research-beyond-quantum-correlations/90d1b91a-4069-4d49-8a70-348d291d8585/scratchpad/target/release/build/cglmp-guidance/3a5b9f2e6abd9bea/out/extremal_measure_and_the_separator-3a5b9f2e6abd9bea)
+  Executable tests/feasibility_residual_at_the_reported_three_outcome_arrangements.rs (/private/tmp/claude-501/-Users-home-Documents-Research-beyond-quantum-correlations/90d1b91a-4069-4d49-8a70-348d291d8585/scratchpad/target/release/build/cglmp-guidance/aa19c0f98cbbc500/out/feasibility_residual_at_the_reported_three_outcome_arrangements-aa19c0f98cbbc500)
+  Executable tests/no_signalling_cost_at_dimension_three_off_the_family.rs (/private/tmp/claude-501/-Users-home-Documents-Research-beyond-quantum-correlations/90d1b91a-4069-4d49-8a70-348d291d8585/scratchpad/target/release/build/cglmp-guidance/be96fbbc1ab8cbf9/out/no_signalling_cost_at_dimension_three_off_the_family-be96fbbc1ab8cbf9)
+  Executable tests/no_signalling_cost_away_from_maximal_entanglement.rs (/private/tmp/claude-501/-Users-home-Documents-Research-beyond-quantum-correlations/90d1b91a-4069-4d49-8a70-348d291d8585/scratchpad/target/release/build/cglmp-guidance/9d777469900e8bf0/out/no_signalling_cost_away_from_maximal_entanglement-9d777469900e8bf0)
+
+========================================================================
+2026-12-02T11:31:24
+cwd: ~/Documents/Research/beyond-quantum-correlations/compute
+$ cd ~/Documents/Research/beyond-quantum-correlations/compute/crates/cglmp-guidance/tests && python3 - <<'EOF'
+  f='apparatus_label_placement_paired_dimension_four.rs'
+  s=open(f).read()
+  old="""        let e = extremal(&t, d);
+          let q = e.iter().filter(|x| **x).count() as f64 / m as f64;
+          println!(
+              "orbit of {rep:?}: q = {q:.4} +/- {:.4} (unpaired), -ln q = {:.4}; <I_4> = {mean:.4} +/- {:.4}  [{:.0} s]",
+              (q * (1.0 - q) / m as f64).sqrt(),
+              -q.ln(),"""
+  new="""        let e = extremal(&t, d);
+          let q = e.iter().filter(|x| **x).count() as f64 / m as f64;
+          let t2 = no_signalling_term(&t, d);
+          println!(
+              "orbit of {rep:?}: q = {q:.4} +/- {:.4} (unpaired), -ln q = {:.4}, T2 = {t2:.4}, cost = {:.4}; <I_4> = {mean:.4} +/- {:.4}  [{:.0} s]",
+              (q * (1.0 - q) / m as f64).sqrt(),
+              -q.ln(),
+              -q.ln() + t2,"""
+  assert old in s
+  s=s.replace(old,new)
+  old2="""/// (n10, n01, z, difference of q, its paired SE)."""
+  new2="""/// `T2`: the relative-entropy cost of restoring no-signalling on the extremal class (`no_signalling_projection`;
+  /// `papers/cost-across-dimension` Eq. 1), from the patterns of Alice's four outcomes on the extremal configurations.
+  fn no_signalling_term(t: &[Outcomes], d: usize) -> f64 {
+      let mut counts: std::collections::BTreeMap<[usize; 4], f64> = Default::default();
+      for o in t.iter().filter(|o| (bell_value(o, d) - 4.0).abs() < 1e-9) {
+          *counts.entry([o[0][0].0, o[0][1].0, o[1][0].0, o[1][1].0]).or_insert(0.0) += 1.0;
+      }
+      let pats: Vec<([usize; 4], f64)> = counts.into_iter().collect();
+      no_signalling_projection(&pats, d).0
+  }
+  
+  /// (n10, n01, z, difference of q, its paired SE)."""
+  s=s.replace(old2,new2)
+  old3="""//! `<I_4>` at each representative must match the quantum value within 4 SE (known data, as in the unpaired test)."""
+  new3="""//! `<I_4>` at each representative must match the quantum value within 4 SE (known data, as in the unpaired test).
+  //!
+  //! Added after the first full run, which found placement dependence (outcome below): `T2` and the total cost
+  //! `-ln q + T2` at each orbit's representative, so that the comparison across dimension (C12) can be read at every
+  //! placement. The sample is unchanged, so the second run reproduces the first run's `q` values exactly."""
+  s=s.replace(old3,new3)
+  open(f,'w').write(s)
+  EOF
+  cd ~/Documents/Research/beyond-quantum-correlations/compute && cargo test --release -p cglmp-guidance --test coupling_sign_circulant_and_totally_positive_kernel -- --nocapture
+------------------------------------------------------------------------
+   Compiling cglmp-guidance v0.1.0 (~/Documents/Research/beyond-quantum-correlations/compute/crates/cglmp-guidance)
+    Building [=============>               ] 1/2: coupling_sign_circulant_and…    Finished `release` profile [optimized] target(s) in 0.52s
+     Running tests/coupling_sign_circulant_and_totally_positive_kernel.rs (target/release/build/cglmp-guidance/a98acd63a0da7453/out/coupling_sign_circulant_and_totally_positive_kernel-a98acd63a0da7453)
+
+running 1 test
+d = 3 witnesses: c(-0.100, +0.100) = +3.2011 (paper +3.2011); c(+2.369, -2.369) = -0.5211 (paper -0.5211)
+d = 2, CGLMP, phase 1/4 (control): worst minor +1.768e-1; max +1.7590 at z = (+0.000, +0.000), t = 0.10; min +0.0087 at z = (-3.504, -3.504), t = 0.10; floor 1.1e-7
+d = 3, CGLMP, phase 1/4 (C30): worst minor -9.845e-3; max +3.2011 at z = (-0.100, +0.100), t = 0.10; min -0.5212 at z = (+2.336, -2.369), t = 0.10; floor 2.5e-7
+d = 4, CGLMP, phase 1/4 (C30): worst minor -5.104e-3; max +3.9986 at z = (-0.075, +0.075), t = 0.10; min -2.2244 at z = (+1.801, -1.839), t = 0.10; floor 7.5e-7
+d = 3, kernel exp[-(k-l)^2/2] (C31): worst minor +2.325e-1; max +1.9168 at z = (+0.000, +0.000), t = 0.10; min +0.0056 at z = (-4.004, -4.004), t = 0.10; floor 1.0e-7
+d = 3, product state (null): worst minor +0.000e0; max +0.0000 at z = (-3.120, -3.040), t = 0.02; min -0.0000 at z = (-3.770, -3.804), t = 0.10; floor 1.3e-8
+test coupling_sign_circulant_and_totally_positive_kernel ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.39s
+
+========================================================================
+2026-12-02T11:31:40
+cwd: ~/Documents/Research/beyond-quantum-correlations/compute
+$ BQC_FINITE_MAGNET_N=40 cargo test --release -p bohm-chsh --test finite_magnet_outcome_map_cell_for_cell -- --nocapture && BQC_SEPARATOR_M=600 cargo test --release -p cglmp-guidance --test extremal_measure_and_the_separator -- --nocapture && BQC_SCHMIDT_M=600 cargo test --release -p cglmp-guidance --test cost_minimum_and_influence_over_the_schmidt_family -- --nocapture
+------------------------------------------------------------------------
+   Compiling bohm-chsh v0.1.0 (~/Documents/Research/beyond-quantum-correlations/compute/crates/bohm-chsh)
+    Building [==================>          ] 2/3: finite_magnet_outcome_map_c…    Finished `release` profile [optimized] target(s) in 0.50s
+     Running tests/finite_magnet_outcome_map_cell_for_cell.rs (target/release/build/bohm-chsh/b7643898c5c39c8d/out/finite_magnet_outcome_map_cell_for_cell-b7643898c5c39c8d)
+
+running 1 test
+grid 40^2; null (impulse rebuilt): 0 differing cells (exact 0)  [0 s]
+t_sg = 0.2: 0 cells differ (0 ties within 1e-6 of the boundary), Born measure 0.000e0  [0 s]
+t_sg = 1: 0 cells differ (0 ties within 1e-6 of the boundary), Born measure 0.000e0  [0 s]
+t_sg = 2: 0 cells differ (0 ties within 1e-6 of the boundary), Born measure 0.000e0  [0 s]
+test finite_magnet_outcome_map_cell_for_cell ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+   Compiling cglmp-guidance v0.1.0 (~/Documents/Research/beyond-quantum-correlations/compute/crates/cglmp-guidance)
+    Building [=============>               ] 1/2: extremal_measure_and_the_se…    Finished `release` profile [optimized] target(s) in 0.57s
+     Running tests/extremal_measure_and_the_separator.rs (target/release/build/cglmp-guidance/3a5b9f2e6abd9bea/out/extremal_measure_and_the_separator-3a5b9f2e6abd9bea)
+
+running 1 test
+d = 3, M = 600, seed 0x5EED_A19A
+(1, 10, 2): q = 0.6733 +/- 0.0191, -ln q = 0.3955  [0 s]
+(S) (2, 5, 8) at 2z against (1, 10, 2) at z: 0 outcome tables differ (exact 0)  [1 s]
+(T) t_end 2 against 4: 0 outcome tables differ; n10 = 0, n01 = 0, Delta q = +0.00000 +/- 0.00000, z = +0.00  [1 s]
+(K) K =    5, t_end = 4.00: q = 0.6733, -ln q = 0.3955  [2 s]
+(K) K =   10, t_end = 2.00: q = 0.6733, -ln q = 0.3955  [2 s]
+(K) K =   20, t_end = 1.00: q = 0.6733, -ln q = 0.3955  [2 s]
+(K) K =   40, t_end = 0.50: q = 0.6733, -ln q = 0.3955  [3 s]
+(K) K = 5 -> 10: n10 = 0, n01 = 0, Delta q = +0.00000 +/- 0.00000 (paired), z = +0.00; criterion |z| >= 4: does not fire
+(K) K = 10 -> 20: n10 = 0, n01 = 0, Delta q = +0.00000 +/- 0.00000 (paired), z = +0.00; criterion |z| >= 4: does not fire
+(K) K = 20 -> 40: n10 = 0, n01 = 0, Delta q = +0.00000 +/- 0.00000 (paired), z = +0.00; criterion |z| >= 4: does not fire
+(K) ratios of successive differences: NaN, NaN (prediction ~4 if resolved)
+finished in 3 s
+test extremal_measure_and_the_separator ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.68s
+
+   Compiling cglmp-guidance v0.1.0 (~/Documents/Research/beyond-quantum-correlations/compute/crates/cglmp-guidance)
+    Building [=============>               ] 1/2: cost_minimum_and_influence_…    Finished `release` profile [optimized] target(s) in 0.67s
+     Running tests/cost_minimum_and_influence_over_the_schmidt_family.rs (target/release/build/cglmp-guidance/8005cd8d00125418/out/cost_minimum_and_influence_over_the_schmidt_family-8005cd8d00125418)
+
+running 1 test
+(C17) d = 3, gamma 0.60: influence 0.825581 (60^2: 0.825579)
+(C17) d = 3, gamma 0.70: influence 0.870550 (60^2: 0.870548)
+(C17) d = 3, gamma 0.79: influence 0.901276 (60^2: 0.901275)
+(C17) d = 3, gamma 0.87: influence 0.921498 (60^2: 0.921497)
+(C17) d = 3, gamma 0.91: influence 0.929315 (60^2: 0.929314)
+(C17) d = 3, gamma 1.00: influence 0.941852 (60^2: 0.941851)
+(C17) d = 3, gamma 1.15: influence 0.949428 (60^2: 0.949426)
+(C17) d = 3: successive differences ["+4.50e-2", "+3.07e-2", "+2.02e-2", "+7.82e-3", "+1.25e-2", "+7.58e-3"]; largest quadrature difference 1.4e-6; strictly monotone: yes
+(C17) d = 4, gamma 0.65: influence 1.554142 (60^2: 1.554139)
+(C17) d = 4, gamma 0.77: influence 1.652692 (60^2: 1.652688)
+(C17) d = 4, gamma 0.83: influence 1.688999 (60^2: 1.688996)
+(C17) d = 4, gamma 0.87: influence 1.709011 (60^2: 1.709007)
+(C17) d = 4, gamma 0.91: influence 1.725976 (60^2: 1.725972)
+(C17) d = 4, gamma 1.00: influence 1.754316 (60^2: 1.754313)
+(C17) d = 4, gamma 1.06: influence 1.766699 (60^2: 1.766695)
+(C17) d = 4: successive differences ["+9.85e-2", "+3.63e-2", "+2.00e-2", "+1.70e-2", "+2.83e-2", "+1.24e-2"]; largest quadrature difference 3.9e-6; strictly monotone: yes
+[0 s]
+(C16) d = 3, M = 600, seed 0x5EED_A20A, 8 blocks
+(C16) gamma 0.79: cost 0.50904 = -ln q 0.50253 + T2 0.00651  [1 s]
+(C16) gamma 0.89: cost 0.45417 = -ln q 0.44889 + T2 0.00527  [1 s]
+(C16) gamma 1.00: cost 0.48859 = -ln q 0.48343 + T2 0.00517  [1 s]
+(C16) gamma 1.15: cost 0.50160 = -ln q 0.49703 + T2 0.00457  [2 s]
+(C16) cost(1.00) - cost(0.89) = +0.03443 +/- 0.01106 (blocks), +3.11 SE
+(C16) cost(0.79) - cost(0.89) = +0.05487 +/- 0.01918 (blocks), +2.86 SE
+(C16) cost(1.15) - cost(1.00) = +0.01301 +/- 0.01244 (blocks), +1.05 SE
+finished in 2 s
+test cost_minimum_and_influence_over_the_schmidt_family ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.96s
+
+========================================================================
+2026-12-02T11:32:13
+cwd: ~/Documents/Research/beyond-quantum-correlations/compute/crates/cglmp-guidance/tests
+BACKGROUND: started in the background; its output is not in this entry. Run it again in the foreground, or in the background with its output teed whole into a file under runs/ (2>&1 | tee runs/<date>-<label>.out), before citing any result from it.
+$ cd ~/Documents/Research/beyond-quantum-correlations/compute && cargo test --release -p bohm-chsh --test finite_magnet_outcome_map_cell_for_cell -- --nocapture; cargo test --release -p cglmp-guidance --test extremal_measure_and_the_separator -- --nocapture; cargo test --release -p cglmp-guidance --test cost_minimum_and_influence_over_the_schmidt_family -- --nocapture; cargo test --release -p cglmp-guidance --test apparatus_label_placement_paired_dimension_four -- --nocapture
+------------------------------------------------------------------------
+(no output captured)
+
+========================================================================
+2026-12-02T12:07:23
+cwd: ~/Documents/Research/beyond-quantum-correlations/compute
+$ cd ~/Documents/Research/beyond-quantum-correlations/compute/crates/cglmp-guidance/tests && python3 - <<'EOF'
+  f='coupling_sign_circulant_and_totally_positive_kernel.rs'
+  s=open(f).read()
+  s=s.replace("""//! - Control d = 2: one sign (`+0.0087` to `+1.7590`), the minor's. Null: the product state's coupling is 0 to the
+  //!   floor.""","""//! - Control d = 2: one sign (`+0.0087` to `+1.7590`), the minor's. Null: the product state's coupling is 0 to the
+  //!   floor.
+  //!
+  //! # The apparatus scale (second test, `coupling_sign_across_the_apparatus_scale`)
+  //!
+  //! `papers/flow-structure-above-two` says the sign structure survives `K` from 1 to 100 and `sigma` from 0.25 to 4.
+  //! What Eq. (2) fixes: for a TP2 kernel the coupling is non-negative at every `K`, `sigma`, `t` (C27), so the kernel
+  //! must keep one sign at all four corners; that is the prediction, and its failure would contradict a derivation.
+  //! For CGLMP's circulant nothing derived fixes the sign pattern at other scales: whether both signs persist is a
+  //! measurement, reported without a prediction. Same search, floor and criteria as above, at
+  //! `(K, sigma) = (1, 1), (100, 1), (10, 0.25), (10, 4)`; the populated region scales with `sigma` and `K t`.""")
+  s+='''
+  #[test]
+  fn coupling_sign_across_the_apparatus_scale() {
+      let mut fails: Vec<String> = Vec::new();
+      let kernel: Vec<f64> = (0..9).map(|i| (-(((i / 3) as f64 - (i % 3) as f64).powi(2)) / 2.0).exp()).collect();
+      for (k, sigma) in [(1.0f64, 1.0f64), (100.0, 1.0), (10.0, 0.25), (10.0, 4.0)] {
+          let app = Apparatus { sigma, impulse: k, t_end: 2.0 };
+          for (name, d, p, tp2) in [
+              ("d = 3, CGLMP", 3usize, joint_probabilities(3, 0, 0), false),
+              ("d = 4, CGLMP", 4, joint_probabilities(4, 0, 0), false),
+              ("d = 3, kernel exp[-(k-l)^2/2]", 3, kernel.clone(), true),
+          ] {
+              let (hi, _, lo, _, noise) = search(&app, &p, d);
+              let floor = 100.0 * noise;
+              let both = hi > floor && lo < -floor;
+              println!("K = {k}, sigma = {sigma}, {name}: max {hi:+.4e}, min {lo:+.4e}, floor {floor:.1e}: {}", if both { "both signs" } else { "one sign" });
+              if tp2 && lo < -floor {
+                  fails.push(format!("K = {k}, sigma = {sigma}: TP2 kernel negative above the floor (contradicts C27)"));
+              }
+          }
+      }
+      assert!(fails.is_empty(), "{}", fails.join("; "));
+  }
+  '''
+  open(f,'w').write(s)
+  EOF
+  cd ~/Documents/Research/beyond-quantum-correlations/compute && cargo test --release -p cglmp-guidance --test coupling_sign_circulant_and_totally_positive_kernel -- --nocapture
+------------------------------------------------------------------------
+   Compiling cglmp-guidance v0.1.0 (~/Documents/Research/beyond-quantum-correlations/compute/crates/cglmp-guidance)
+    Building [=============>               ] 1/2: coupling_sign_circulant_and…    Finished `release` profile [optimized] target(s) in 0.56s
+     Running tests/coupling_sign_circulant_and_totally_positive_kernel.rs (target/release/build/cglmp-guidance/a98acd63a0da7453/out/coupling_sign_circulant_and_totally_positive_kernel-a98acd63a0da7453)
+
+running 2 tests
+d = 3 witnesses: c(-0.100, +0.100) = +3.2011 (paper +3.2011); c(+2.369, -2.369) = -0.5211 (paper -0.5211)
+d = 2, CGLMP, phase 1/4 (control): worst minor +1.768e-1; max +1.7590 at z = (+0.000, +0.000), t = 0.10; min +0.0087 at z = (-3.504, -3.504), t = 0.10; floor 1.1e-7
+K = 1, sigma = 1, d = 3, CGLMP: max +4.9364e-2, min +9.8572e-3, floor 1.4e-9: one sign
+d = 3, CGLMP, phase 1/4 (C30): worst minor -9.845e-3; max +3.2011 at z = (-0.100, +0.100), t = 0.10; min -0.5212 at z = (+2.336, -2.369), t = 0.10; floor 2.5e-7
+K = 1, sigma = 1, d = 4, CGLMP: max +9.5845e-2, min +1.9098e-2, floor 2.0e-9: one sign
+d = 4, CGLMP, phase 1/4 (C30): worst minor -5.104e-3; max +3.9986 at z = (-0.075, +0.075), t = 0.10; min -2.2244 at z = (+1.801, -1.839), t = 0.10; floor 7.5e-7
+K = 1, sigma = 1, d = 3, kernel exp[-(k-l)^2/2]: max +3.0088e-2, min +6.0391e-3, floor 1.1e-9: one sign
+d = 3, kernel exp[-(k-l)^2/2] (C31): worst minor +2.325e-1; max +1.9168 at z = (+0.000, +0.000), t = 0.10; min +0.0056 at z = (-4.004, -4.004), t = 0.10; floor 1.0e-7
+K = 100, sigma = 1, d = 3, CGLMP: max +1.9836e2, min -1.6636e2, floor 1.2e-3: both signs
+d = 3, product state (null): worst minor +0.000e0; max +0.0000 at z = (-3.120, -3.040), t = 0.02; min -0.0000 at z = (-3.770, -3.804), t = 0.10; floor 1.3e-8
+test coupling_sign_circulant_and_totally_positive_kernel ... ok
+K = 100, sigma = 1, d = 4, CGLMP: max +2.0826e2, min -1.3672e2, floor 1.3e-3: both signs
+K = 100, sigma = 1, d = 3, kernel exp[-(k-l)^2/2]: max +6.0809e1, min -4.6185e-10, floor 3.8e-4: one sign
+K = 10, sigma = 0.25, d = 3, CGLMP: max +1.2206e1, min -9.9903e0, floor 7.3e-5: both signs
+K = 10, sigma = 0.25, d = 4, CGLMP: max +1.6975e1, min -8.4320e0, floor 7.5e-5: both signs
+K = 10, sigma = 0.25, d = 3, kernel exp[-(k-l)^2/2]: max +7.0603e0, min +8.8818e-12, floor 2.2e-5: one sign
+K = 10, sigma = 4, d = 3, CGLMP: max +3.0456e-1, min +5.9628e-2, floor 1.4e-8: one sign
+K = 10, sigma = 4, d = 4, CGLMP: max +5.7735e-1, min +1.1277e-1, floor 2.1e-8: one sign
+K = 10, sigma = 4, d = 3, kernel exp[-(k-l)^2/2]: max +1.8512e-1, min +3.6736e-2, floor 9.8e-9: one sign
+test coupling_sign_across_the_apparatus_scale ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.27s
+
+========================================================================
+2026-12-02T12:07:50
+cwd: ~/Documents/Research/beyond-quantum-correlations/compute
+$ cd ~/Documents/Research/beyond-quantum-correlations/compute/crates/cglmp-guidance/tests && python3 - <<'EOF'
+  f='coupling_sign_circulant_and_totally_positive_kernel.rs'
+  s=open(f).read()
+  old="""//! `(K, sigma) = (1, 1), (100, 1), (10, 0.25), (10, 4)`; the populated region scales with `sigma` and `K t`."""
+  new="""//! `(K, sigma) = (1, 1), (100, 1), (10, 0.25), (10, 4)`; the populated region scales with `sigma` and `K t`.
+  //!
+  //! **Corrected once, before its result was used.** The first version searched at the fixed times `t = 0.02, 0.10`
+  //! and reported one sign for CGLMP at `(1, 1)` and `(10, 4)` (`runs/2026-12-02.log`). That criterion was ill-formed:
+  //! those times were chosen for `K = 10, sigma = 1`, where the branches are part-separated at `t = 0.1`
+  //! (`K t / sigma = 1`); at `(1, 1)` and `(10, 4)` they fall before any separation (`K t / sigma = 0.1` and `0.006`),
+  //! where every branch overlaps and the window, not the flow, fixes the answer. The corrected version searches at
+  //! the same stage of separation at every scale, `t = tau sigma / K` with `tau = 0.2, 1` (the original times at
+  //! `K = 10, sigma = 1`). By the scaling of the free flow (`tests/extremal_measure_and_the_separator.rs`), only
+  //! `K sigma` then matters: `1, 100, 2.5, 40`."""
+  assert old in s; s=s.replace(old,new)
+  # make search take times
+  s=s.replace("fn search(app: &Apparatus, p: &[f64], d: usize) -> (f64, [f64; 3], f64, [f64; 3], f64) {","fn search(app: &Apparatus, p: &[f64], d: usize) -> (f64, [f64; 3], f64, [f64; 3], f64) {\n    search_at(app, p, d, &[0.02, 0.10])\n}\n\nfn search_at(app: &Apparatus, p: &[f64], d: usize, times: &[f64]) -> (f64, [f64; 3], f64, [f64; 3], f64) {")
+  s=s.replace("    for t in [0.02, 0.10] {\n        let dd","    for &t in times {\n        let dd")
+  s=s.replace("""            let (hi, _, lo, _, noise) = search(&app, &p, d);
+              let floor = 100.0 * noise;
+              let both = hi > floor && lo < -floor;
+              println!("K = {k}, sigma = {sigma}, {name}""","""            let times = [0.2 * sigma / k, sigma / k];
+              let (hi, _, lo, _, noise) = search_at(&app, &p, d, &times);
+              let floor = 100.0 * noise;
+              let both = hi > floor && lo < -floor;
+              println!("K = {k}, sigma = {sigma}, t = {:.4} and {:.4}, {name}""".replace('{name}','{name}'))
+  s=s.replace('''println!("K = {k}, sigma = {sigma}, t = {:.4} and {:.4}, {name}: max {hi:+.4e}, min {lo:+.4e}, floor {floor:.1e}: {}", if both''','''println!("K = {k}, sigma = {sigma}, t = {:.4} and {:.4}, {name}: max {hi:+.4e}, min {lo:+.4e}, floor {floor:.1e}: {}", times[0], times[1], if both''')
+  open(f,'w').write(s)
+  EOF
+  grep -n "search_at\|times\[0\]" coupling_sign_circulant_and_totally_positive_kernel.rs; cd ~/Documents/Research/beyond-quantum-correlations/compute && cargo test --release -p cglmp-guidance --test coupling_sign_circulant_and_totally_positive_kernel coupling_sign_across_the_apparatus_scale -- --nocapture
+------------------------------------------------------------------------
+79:    search_at(app, p, d, &[0.02, 0.10])
+82:fn search_at(app: &Apparatus, p: &[f64], d: usize, times: &[f64]) -> (f64, [f64; 3], f64, [f64; 3], f64) {
+198:            let (hi, _, lo, _, noise) = search_at(&app, &p, d, &times);
+201:            println!("K = {k}, sigma = {sigma}, t = {:.4} and {:.4}, {name}: max {hi:+.4e}, min {lo:+.4e}, floor {floor:.1e}: {}", times[0], times[1], if both { "both signs" } else { "one sign" });
+   Compiling cglmp-guidance v0.1.0 (~/Documents/Research/beyond-quantum-correlations/compute/crates/cglmp-guidance)
+    Building [=============>               ] 1/2: coupling_sign_circulant_and…    Finished `release` profile [optimized] target(s) in 0.59s
+     Running tests/coupling_sign_circulant_and_totally_positive_kernel.rs (target/release/build/cglmp-guidance/a98acd63a0da7453/out/coupling_sign_circulant_and_totally_positive_kernel-a98acd63a0da7453)
+
+running 1 test
+K = 1, sigma = 1, t = 0.2000 and 1.0000, d = 3, CGLMP: max +2.2831e-1, min -2.7961e-2, floor 1.1e-8: both signs
+K = 1, sigma = 1, t = 0.2000 and 1.0000, d = 4, CGLMP: max +3.0417e-1, min -1.2930e-1, floor 3.3e-8: both signs
+K = 1, sigma = 1, t = 0.2000 and 1.0000, d = 3, kernel exp[-(k-l)^2/2]: max +1.3638e-1, min +8.1282e-4, floor 5.6e-9: one sign
+K = 100, sigma = 1, t = 0.0020 and 0.0100, d = 3, CGLMP: max +3.2127e1, min -5.2486e0, floor 2.5e-6: both signs
+K = 100, sigma = 1, t = 0.0020 and 0.0100, d = 4, CGLMP: max +4.0104e1, min -2.2377e1, floor 7.6e-6: both signs
+K = 100, sigma = 1, t = 0.0020 and 0.0100, d = 3, kernel exp[-(k-l)^2/2]: max +1.9238e1, min +5.5567e-2, floor 1.0e-6: one sign
+K = 10, sigma = 0.25, t = 0.0050 and 0.0250, d = 3, CGLMP: max +1.2132e1, min -1.8770e0, floor 1.4e-5: both signs
+K = 10, sigma = 0.25, t = 0.0050 and 0.0250, d = 4, CGLMP: max +1.5303e1, min -8.1389e0, floor 4.2e-5: both signs
+K = 10, sigma = 0.25, t = 0.0050 and 0.0250, d = 3, kernel exp[-(k-l)^2/2]: max +7.2591e0, min +2.3959e-2, floor 5.9e-6: one sign
+K = 10, sigma = 4, t = 0.0800 and 0.4000, d = 3, CGLMP: max +8.0301e-1, min -1.3117e-1, floor 1.2e-8: both signs
+K = 10, sigma = 4, t = 0.0800 and 0.4000, d = 4, CGLMP: max +1.0024e0, min -5.5926e-1, floor 2.4e-8: both signs
+K = 10, sigma = 4, t = 0.0800 and 0.4000, d = 3, kernel exp[-(k-l)^2/2]: max +4.8085e-1, min +1.3895e-3, floor 1.1e-8: one sign
+test coupling_sign_across_the_apparatus_scale ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 1.13s
+

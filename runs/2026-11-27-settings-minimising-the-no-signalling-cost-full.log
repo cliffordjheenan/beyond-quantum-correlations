@@ -1,0 +1,73 @@
+   Compiling stern-gerlach-guidance v0.1.0 (~/Documents/Research/non-local-games/compute/crates/stern-gerlach-guidance)
+    Building [=============>               ] 1/2: settings_minimising_the_no_…    Finished `release` profile [optimized] target(s) in 1.57s
+     Running tests/settings_minimising_the_no_signalling_cost.rs (target-phase2/release/build/stern-gerlach-guidance/554b7445d098e351/out/settings_minimising_the_no_signalling_cost-554b7445d098e351)
+
+running 1 test
+test settings_minimising_the_no_signalling_cost has been running for over 60 seconds
+a = 0.7854: integrator mismatch 1000 vs 2000 steps 0.00e0; using 1000 steps
+  fixed settings (0, 90; 45, 315): q = 0.7074, -ln q = 0.3462, T2 = 3.9313e-5 (halves 1.77e-4, 1.33e-4); second step q = 0.708063, T2 = 9.1360e-7
+  lowest total cost (degrees a0, a1; b0, b1; class):
+    [0.0, 120.0, 60.0, 300.0] w=-4  q = 0.7530  -ln q = 0.2837  T2 = 2.0794e-5  cost = 0.2837  T2 share 0.0%
+    [0.0, 240.0, 300.0, 60.0] w=-4  q = 0.7530  -ln q = 0.2837  T2 = 2.0794e-5  cost = 0.2837  T2 share 0.0%
+    [15.0, 135.0, 75.0, 315.0] w=-4  q = 0.7530  -ln q = 0.2837  T2 = 2.0794e-5  cost = 0.2837  T2 share 0.0%
+    [15.0, 255.0, 315.0, 75.0] w=-4  q = 0.7530  -ln q = 0.2837  T2 = 2.0794e-5  cost = 0.2837  T2 share 0.0%
+    [30.0, 150.0, 90.0, 330.0] w=-4  q = 0.7530  -ln q = 0.2837  T2 = 2.0794e-5  cost = 0.2837  T2 share 0.0%
+  lowest T2 among classes with >= 500 configurations:
+    [0.0, 60.0, 0.0, 300.0] w=-4  q = 0.5006  T2 = 7.8865e-7  cost = 0.6919
+    [0.0, 60.0, 15.0, 300.0] w=-4  q = 0.5006  T2 = 7.8865e-7  cost = 0.6919
+    [0.0, 60.0, 30.0, 300.0] w=-4  q = 0.5006  T2 = 7.8865e-7  cost = 0.6919
+    [0.0, 60.0, 45.0, 300.0] w=-4  q = 0.5006  T2 = 7.8865e-7  cost = 0.6919
+    [0.0, 60.0, 60.0, 300.0] w=-4  q = 0.5006  T2 = 7.8865e-7  cost = 0.6919
+  (Z) floor F = max T2 over eligible singlet arrangements = 2.895e-3
+  (K1) grid minimum 0.28371 against ln(4/3) = 0.28768, 4 SE + F = 0.02599
+a = 0.6000: integrator mismatch 1000 vs 2000 steps 0.00e0; using 1000 steps
+  fixed settings (0, 90; 45, 315): q = 0.5870, -ln q = 0.5327, T2 = 6.6370e-2 (halves 7.29e-2, 6.03e-2); second step q = 0.582512, T2 = 7.6320e-2
+  lowest total cost (degrees a0, a1; b0, b1; class):
+    [30.0, 285.0, 330.0, 75.0] w=-4  q = 0.6007  -ln q = 0.5097  T2 = 4.0462e-2  cost = 0.5501  T2 share 7.4%
+    [330.0, 75.0, 30.0, 285.0] w=-4  q = 0.6007  -ln q = 0.5097  T2 = 4.0462e-2  cost = 0.5501  T2 share 7.4%
+    [60.0, 300.0, 0.0, 105.0] w=-4  q = 0.6288  -ln q = 0.4639  T2 = 8.7834e-2  cost = 0.5518  T2 share 15.9%
+    [300.0, 60.0, 0.0, 255.0] w=-4  q = 0.6288  -ln q = 0.4639  T2 = 8.7834e-2  cost = 0.5518  T2 share 15.9%
+    [15.0, 270.0, 315.0, 75.0] w=-4  q = 0.6053  -ln q = 0.5020  T2 = 5.0863e-2  cost = 0.5529  T2 share 9.2%
+  lowest T2 among classes with >= 500 configurations:
+    [180.0, 165.0, 255.0, 300.0] w=-4  q = 0.0951  T2 = 2.8431e-5  cost = 2.3529
+    [180.0, 195.0, 105.0, 60.0] w=-4  q = 0.0951  T2 = 2.8431e-5  cost = 2.3529
+    [60.0, 120.0, 0.0, 345.0] w=-4  q = 0.0970  T2 = 5.5588e-5  cost = 2.3331
+    [300.0, 240.0, 0.0, 15.0] w=-4  q = 0.0970  T2 = 5.5588e-5  cost = 2.3331
+    [60.0, 240.0, 0.0, 15.0] w=-4  q = 0.0979  T2 = 6.3954e-5  cost = 2.3239
+  (Q) min T2 = 2.843e-5 against F = 2.895e-3: within F: settings remove the cost on the grid
+a = 0.4000: integrator mismatch 1000 vs 2000 steps 0.00e0; using 1000 steps
+  fixed settings (0, 90; 45, 315): q = 0.3932, -ln q = 0.9334, T2 = 2.1906e-1 (halves 2.24e-1, 2.14e-1); second step q = 0.38525, T2 = 2.3910e-1
+  lowest total cost (degrees a0, a1; b0, b1; class):
+    [15.0, 285.0, 330.0, 60.0] w=-4  q = 0.3563  -ln q = 1.0320  T2 = 1.0488e-1  cost = 1.1369  T2 share 9.2%
+    [345.0, 75.0, 30.0, 300.0] w=-4  q = 0.3563  -ln q = 1.0320  T2 = 1.0488e-1  cost = 1.1369  T2 share 9.2%
+    [150.0, 240.0, 195.0, 105.0] w=-4  q = 0.3552  -ln q = 1.0351  T2 = 1.1290e-1  cost = 1.1480  T2 share 9.8%
+    [210.0, 120.0, 165.0, 255.0] w=-4  q = 0.3552  -ln q = 1.0351  T2 = 1.1290e-1  cost = 1.1480  T2 share 9.8%
+    [30.0, 285.0, 345.0, 60.0] w=-4  q = 0.3531  -ln q = 1.0410  T2 = 1.0767e-1  cost = 1.1487  T2 share 9.4%
+  lowest T2 among classes with >= 500 configurations:
+    [0.0, 15.0, 105.0, 255.0] w=-4  q = 0.0909  T2 = 2.0742e-3  cost = 2.4001
+    [0.0, 345.0, 255.0, 105.0] w=-4  q = 0.0909  T2 = 2.0742e-3  cost = 2.4001
+    [0.0, 15.0, 90.0, 255.0] w=-4  q = 0.0910  T2 = 3.6261e-3  cost = 2.4005
+    [0.0, 345.0, 270.0, 105.0] w=-4  q = 0.0910  T2 = 3.6261e-3  cost = 2.4005
+    [120.0, 240.0, 0.0, 15.0] w=-4  q = 0.0774  T2 = 3.9193e-3  cost = 2.5627
+  (Q) min T2 = 2.074e-3 against F = 2.895e-3: within F: settings remove the cost on the grid
+a = 0.2000: integrator mismatch 1000 vs 2000 steps 0.00e0; using 1000 steps
+  fixed settings (0, 90; 45, 315): q = 0.1641, -ln q = 1.8073, T2 = 9.5080e-1 (halves 9.63e-1, 9.40e-1); second step q = 0.1662, T2 = 1.0070e0
+  lowest total cost (degrees a0, a1; b0, b1; class):
+    [45.0, 315.0, 180.0, 240.0] w=+4  q = 0.1570  -ln q = 1.8515  T2 = 4.2167e-1  cost = 2.2732  T2 share 18.5%
+    [315.0, 45.0, 180.0, 120.0] w=+4  q = 0.1570  -ln q = 1.8515  T2 = 4.2167e-1  cost = 2.2732  T2 share 18.5%
+    [15.0, 315.0, 330.0, 60.0] w=-4  q = 0.1346  -ln q = 2.0054  T2 = 2.7434e-1  cost = 2.2798  T2 share 12.0%
+    [345.0, 45.0, 30.0, 300.0] w=-4  q = 0.1346  -ln q = 2.0054  T2 = 2.7434e-1  cost = 2.2798  T2 share 12.0%
+    [45.0, 315.0, 180.0, 225.0] w=+4  q = 0.1354  -ln q = 1.9995  T2 = 2.8475e-1  cost = 2.2843  T2 share 12.5%
+  lowest T2 among classes with >= 500 configurations:
+    [105.0, 270.0, 180.0, 165.0] w=-4  q = 0.0519  T2 = 5.8486e-2  cost = 3.0169
+    [255.0, 90.0, 180.0, 195.0] w=-4  q = 0.0519  T2 = 5.8486e-2  cost = 3.0169
+    [180.0, 165.0, 105.0, 255.0] w=-4  q = 0.0554  T2 = 6.4474e-2  cost = 2.9576
+    [180.0, 195.0, 255.0, 105.0] w=-4  q = 0.0554  T2 = 6.4474e-2  cost = 2.9576
+    [90.0, 270.0, 180.0, 165.0] w=-4  q = 0.0523  T2 = 6.8041e-2  cost = 3.0188
+  (Q) min T2 = 5.849e-2 against F = 2.895e-3: above 10 F: settings do not remove it
+(N) product state a = 0, 2000 configurations, all arrangements: |w| = 4 occurs 0 times
+test settings_minimising_the_no_signalling_cost ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2923.20s
+
+exit 0

@@ -1,0 +1,16 @@
+# The study's Rust: one cargo workspace. Each test states in its docstring what it checks, the criterion declared before
+# its run, and the control that must fail.
+[workspace]
+resolver = "3"
+members = [
+    "crates/numerics",
+    "crates/bohm-chsh",
+    "crates/bohm-cglmp",
+    "crates/stern-gerlach-guidance",
+    "crates/cglmp-guidance",
+]
+
+[workspace.package]
+# 2021: the edition the crates were first verified under, kept so their numbers reproduce exactly.
+edition = "2021"
+license = "MIT"

@@ -1,0 +1,30 @@
+# Full output of the run whose invocation is logged in runs/2026-11-27.log (line 62: CARGO_TARGET_DIR=target-phase2 cargo test --release -p cglmp-guidance --test cost_of_the_algebraic_maximum_across_dimension -- --nocapture).
+# The harness moved it to the background at its 600 s limit, so the run logger kept only the start; this file is the harness's capture of the same process's complete stdout and stderr, copied unedited on 2026-11-27.
+   Compiling cglmp-guidance v0.1.0 (~/Documents/Research/non-local-games/compute/crates/cglmp-guidance)
+    Building [                             ] 0/2: cglmp-guidance                  Building [=============>               ] 1/2: cost_of_the_algebraic_maxim…    Finished `release` profile [optimized] target(s) in 2.24s
+     Running tests/cost_of_the_algebraic_maximum_across_dimension.rs (target-phase2/release/build/cglmp-guidance/6e8aae6df4be3f0c/out/cost_of_the_algebraic_maximum_across_dimension-6e8aae6df4be3f0c)
+
+running 1 test
+d = 2: (K) max |sum P - 1| = 1.11e-16; <I_d>_QM from Eq. 15 = 2.828427124746191 against published 2.828427124746190 (diff 4.44e-16)
+test cost_of_the_algebraic_maximum_across_dimension has been running for over 60 seconds
+d = 2: (Q) <I_d>_trajectories = 2.832440 +/- 0.005459 against 2.828427; diff 0.74 SE
+d = 2: classes (I_d * (d-1) -> count) {-2: 21861, 2: 21984, 4: 106155}
+d = 2: q = 0.707700 (paper 0.703611); -ln q = 0.345735 +/- 0.001659; T2 = 0.00000 (halves 0.00000, 0.00001; paper 0.0e0; residual 2.8e-17; 4 patterns); cost = 0.345738 (paper 0.351530); integrator: f_int = 0.00e0
+d = 2: cost - (ln 2)/2 = -8.35e-4, tolerance 6.64e-3; paper - (ln 2)/2 = 4.956e-3
+d = 3: (K) max |sum P - 1| = 3.33e-16; <I_d>_QM from Eq. 15 = 2.872934051172336 against published 2.872934051172335 (diff 1.33e-15)
+d = 3: (Q) <I_d>_trajectories = 2.876840 +/- 0.004718 against 2.872934; diff 0.83 SE
+d = 3: classes (I_d * (d-1) -> count) {-6: 92, -4: 4591, -2: 11322, 0: 9460, 2: 196, 4: 19476, 6: 6294, 8: 98569}
+d = 3: q = 0.657127 (paper 0.654885); -ln q = 0.419878 +/- 0.001865; T2 = 0.00919 (halves 0.00919, 0.00921; paper 8.6e-3; residual 9.2e-14; 8 patterns); cost = 0.429068 (paper 0.431909); integrator: f_int = 0.00e0
+d = 3: cost - paper = -2.84e-3, tolerance 1.24e-2
+d = 4: (K) max |sum P - 1| = 4.44e-16; <I_d>_QM from Eq. 15 = 2.896243218458708 against published 2.896243218458708 (diff 0.00e0)
+d = 4: (Q) <I_d>_trajectories = 2.900831 +/- 0.004464 against 2.896243; diff 1.03 SE
+d = 4: classes (I_d * (d-1) -> count) {-6: 1379, -4: 3990, -2: 10583, 0: 5881, 2: 5157, 4: 318, 6: 18537, 8: 3674, 10: 3599, 12: 96882}
+d = 4: q = 0.645880 (paper 0.641081); -ln q = 0.437142 +/- 0.001912; T2 = 0.02868 (halves 0.02846, 0.02891; paper 2.9e-2; residual 9.7e-14; 10 patterns); cost = 0.465819 (paper 0.473237); integrator: f_int = 0.00e0
+d = 4: cost - paper = -7.42e-3, tolerance 1.26e-2
+(N) product state, d = 3, 30000 configurations: extremal count 0, max I_d 2.0000 (local bound 2)
+test cost_of_the_algebraic_maximum_across_dimension ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 793.34s
+
+
+[exited with code 0]

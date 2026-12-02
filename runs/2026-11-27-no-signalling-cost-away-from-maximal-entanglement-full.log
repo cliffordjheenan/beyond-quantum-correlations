@@ -1,0 +1,39 @@
+    Finished `release` profile [optimized] target(s) in 0.37s
+     Running tests/no_signalling_cost_away_from_maximal_entanglement.rs (target-phase2/release/build/cglmp-guidance/9d777469900e8bf0/out/no_signalling_cost_away_from_maximal_entanglement-9d777469900e8bf0)
+
+running 1 test
+d = 2, M = 80000
+  param       q        SE(q)    -ln q     T2        T2 halves           signal   cost      <I>_traj  SE      <I>_P
+test no_signalling_cost_away_from_maximal_entanglement has been running for over 60 seconds
+  0.7854    0.707725 0.001608 0.345700 1.296e-5 (3.33e-6, 3.25e-5) 0.0033   0.345713  2.8331    0.0075  2.8284   (residual 2.8e-17)
+  0.7000    0.697137 0.001625 0.360773 1.059e-5 (3.65e-6, 2.27e-5) 0.0031   0.360783  2.7904    0.0076  2.7873   (residual 0.0e0)
+  0.6000    0.660075 0.001675 0.415402 1.216e-5 (3.14e-6, 2.69e-5) 0.0032   0.415414  2.6434    0.0079  2.6362   (residual 0.0e0)
+  0.5000    0.594950 0.001736 0.519278 1.809e-5 (8.68e-6, 3.23e-5) 0.0042   0.519296  2.3822    0.0083  2.3800   (residual 5.6e-17)
+  0.4000    0.508275 0.001768 0.676733 1.939e-5 (2.55e-5, 1.75e-5) 0.0034   0.676752  2.0316    0.0086  2.0290   (residual 2.8e-17)
+  0.3000    0.399962 0.001732 0.916384 6.144e-6 (2.85e-5, 7.64e-7) 0.0023   0.916391  1.6006    0.0088  1.5971   (residual 2.8e-17)
+  0.2000    0.277250 0.001583 1.282836 7.677e-6 (1.49e-5, 2.25e-5) 0.0028   1.282843  1.1132    0.0087  1.1014   (residual 5.6e-17)
+  floor F = 2.921e-5
+  (N) product state: extremal count 0 of 20000, max I_d 2.0000
+d = 3, M = 40000
+  param       q        SE(q)    -ln q     T2        T2 halves           signal   cost      <I>_traj  SE      <I>_P
+  1.0000    0.657450 0.002373 0.419387 7.723e-3 (8.70e-3, 6.95e-3) 0.0464   0.427109  2.8708    0.0092  2.8729   (residual 8.9e-14)
+  0.9000    0.662800 0.002364 0.411282 8.264e-3 (9.49e-3, 7.25e-3) 0.0447   0.419546  2.8964    0.0090  2.9028   (residual 5.6e-17)
+  0.7920    0.637075 0.002404 0.450868 1.210e-2 (1.39e-2, 1.06e-2) 0.0559   0.462964  2.9087    0.0087  2.9149   (residual 2.8e-17)
+  0.6000    0.542350 0.002491 0.611844 3.253e-2 (3.54e-2, 3.00e-2) 0.1013   0.644378  2.8651    0.0080  2.8692   (residual 5.3e-16)
+  0.4000    0.414175 0.002463 0.881467 1.079e-1 (1.15e-1, 1.01e-1) 0.1696   0.989324  2.7000    0.0074  2.7072   (residual 6.9e-17)
+  (N) product state: extremal count 0 of 20000, max I_d 2.0000
+
+thread 'no_signalling_cost_away_from_maximal_entanglement' (4351311) panicked at crates/cglmp-guidance/tests/no_signalling_cost_away_from_maximal_entanglement.rs:246:5:
+criteria fired: ["(P) T2 within the floor at a = 0.7: 1.059e-5 against 2.921e-5", "(P) T2 within the floor at a = 0.6: 1.216e-5 against 2.921e-5", "(P) T2 within the floor at a = 0.5: 1.809e-5 against 2.921e-5", "(P) T2 within the floor at a = 0.4: 1.939e-5 against 2.921e-5", "(P) T2 within the floor at a = 0.3: 6.144e-6 against 2.921e-5", "(P) T2 within the floor at a = 0.2: 7.677e-6 against 2.921e-5"]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test no_signalling_cost_away_from_maximal_entanglement ... FAILED
+
+failures:
+
+failures:
+    no_signalling_cost_away_from_maximal_entanglement
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 964.76s
+
+error: test failed, to rerun pass `-p cglmp-guidance --test no_signalling_cost_away_from_maximal_entanglement`
+exit 101

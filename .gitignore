@@ -1,0 +1,10 @@
+target
+.lake/
+_build/
+__pycache__/
+.venv/
+.DS_Store
+.env
+.env.*
+!.env.example
+data/private/

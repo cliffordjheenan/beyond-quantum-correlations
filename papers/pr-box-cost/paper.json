@@ -1,0 +1,7 @@
+{
+  "title": "The relative-entropy cost of a Popescu–Rohrlich box in pilot-wave theory",
+  "authors": [
+    "Clifford James Heenan"
+  ],
+  "abstract": "In de Broglie–Bohm theory the Clauser–Horne–Shimony–Holt correlation is bounded by 2√2 only while the distribution of hidden configurations is the Born distribution. We compute, in closed form, the relative entropy that distribution must carry in order to reach the algebraic maximum of 4 with both marginals fixed at one half. For a singlet measured by Stern–Gerlach magnets the outcome product depends on the settings through the magnitude of their difference alone, and its level sets are nested in that difference; the measure of the extremal class is therefore a gap between two marginals, and the cost is minus its logarithm. At the settings that maximise the quantum correlation the cost is (1/2) ln 2, one half of a bit. Its minimum over all setting arrangements is ln(3√3/4) ≈ 0.2616 nats, and it falls not at those settings but at an arrangement whose equilibrium correlation is 14√3/9 ≈ 2.694. The arrangement that makes quantum mechanics strongest is not the arrangement from which leaving it is cheapest."
+}

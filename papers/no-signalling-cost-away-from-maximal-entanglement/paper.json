@@ -1,0 +1,7 @@
+{
+  "title": "The relative-entropy cost of staying non-signalling at the algebraic maximum away from maximal entanglement in pilot-wave theory",
+  "authors": [
+    "Clifford James Heenan"
+  ],
+  "abstract": "In pilot-wave models of Bell experiments, a distribution of hidden configurations that attains the algebraic maximum of a Bell expression has a relative entropy from the Born distribution that splits into two terms: the cost of concentrating on the extremal class, and the cost of making the concentrated ensemble non-signalling. At the singlet the second term is zero, because a reflection of the configuration plane preserves the Born density and negates each outcome. We compute it away from the singlet. For spin measured along directions in a plane, it is positive at every partially entangled state examined (a from 0.7 to 0.2). At the settings that maximise the singlet's quantum value it rises from 0.028 to 1.007 nats as the state moves from a = 0.7 to a = 0.2. At settings refined to minimise the total cost it remains, at 0.0435, 0.138 and 0.459 nats for a = 0.6, 0.4 and 0.2. For the measurement of Collins, Gisin, Linden, Massar and Popescu (CGLMP) at two outcomes the parity holds at every entanglement and the term vanishes. At three outcomes their relations break the parity at every state, and the term is measured present even at maximal entanglement."
+}

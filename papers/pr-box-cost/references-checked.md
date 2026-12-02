@@ -1,0 +1,38 @@
+# References checked: `papers/pr-box-cost`
+
+Every entry the paper cites, resolved on 2026-12-02 against its record: a DOI through the Crossref REST API
+(`https://api.crossref.org/works/<doi>`), an arXiv preprint through its abstract page at the cited version
+(`https://arxiv.org/abs/<id>v<n>`). Authors (family names and initials), title, venue, volume, pages or article
+number and year were compared with the record and the entry corrected to it. The read scope is how much of the
+source was read at the place the paper uses it.
+
+| Key | Resolved at | Corrected | Read scope at the cited place |
+|---|---|---|---|
+| `BohmPhysRev1952` | https://doi.org/10.1103/PhysRev.85.166 | none | bibliographic record, resolved against Crossref 2026-09-06, returning this title, this author, volume 85, pages 166-179, 1952. Cited for provenance of the guidance equation, which is written out |
+| `CirelsonLettMathPhys1980` | https://doi.org/10.1007/BF00417500 | none | bibliographic record, resolved 2026-09-05; DOI confirmed against Crossref 2026-09-06. Locator: the bound 2 sqrt 2 on the Clauser-Horne-Shimony-Holt combination |
+| `ClauserPhysRevLett1969` | https://doi.org/10.1103/PhysRevLett.23.880 | none | bibliographic record, resolved against Crossref 2026-09-06, returning this title, these four authors, volume 23, pages 880-884, 1969. Cited only for the correlation combination, which is written out in the text |
+| `CsiszarAnnProb1975` | https://doi.org/10.1214/aop/1176996454 | none | abstract only (OpenAlex record): the minimum discrimination information problem as projection of a distribution onto a convex set, with characterisations of the minimiser. The form used is derived in the text |
+| `DartoisArXiv2026` | https://arxiv.org/abs/2603.23065v3 | none | abstract and targeted full-text query, 2026-09-06. arXiv version resolved 2026-09-06: v3, dated 2026-05-11, is current and carries the title used above |
+| `DewdneyJPhysA1987` | https://doi.org/10.1088/0305-4470/20/14/016 | none | abstract only (OpenAlex record), which states a causal interpretation of a double Stern-Gerlach experiment with particle trajectories for an initial singlet state. Cited for that |
+| `DieguezArXiv2026` | https://arxiv.org/abs/2611.26340v1 | none | abstract only, the arXiv abstract page, v1 of 19 Nov 2026. |
+| `EfthymiopoulosJPhysA2007` | https://doi.org/10.1088/1751-8113/40/43/008 | none | abstract, arXiv:0709.2038v1, read 2026-12-02 (https://arxiv.org/abs/0709.2038v1): "We demonstrate the existence of a saddle point (called X-point) in the vicinity of the nodal point which plays a key role in the manifestation of exponential sensitivity of the orbits ... We finally demonstrate the mechanism by which this complex generates chaos." Carries the sentence. (Earlier: bibliographic record and a secondary summary only.) |
+| `FonsecaPRA2015` | https://doi.org/10.1103/PhysRevA.92.030101 | none | sections read 2026-09-07 from the ar5iv rendering of arXiv:1504.01601, whose preprint title differs from the published one -- "There is no anomaly in the nonlocality of two entangled qutrits" |
+| `GhirardiPhysRevA2012` | https://doi.org/10.1103/PhysRevA.86.022116 | none | full text via ar5iv, 2026-09-06. DOI and arXiv version resolved 2026-09-06 |
+| `HallBranciardPRA2020` | https://doi.org/10.1103/PhysRevA.102.052228 | none | full text, 2026-09-16: Eq. (2) restricts to separable models, Eq |
+| `HeenanOrderStructure2026` | companion paper: `papers/guidance-order-structure/` in this repository | none | not applicable; this is the companion paper by the same author, self-archived at the author's site pending a repository deposit. Cited for the derivation of level-set nesting, which discharges a limitation this paper stated in its first release |
+| `LandauPhysLettA1987` | https://doi.org/10.1016/0375-9601(87)90075-2 | none | record only; the article is not open and was not read. Cited only for the name the identity carries; the identity is derived in the text |
+| `MethotQIC2007` | https://doi.org/10.26421/QIC7.1-2-10 | none | abstract, arXiv:quant-ph/0601210v1, read 2026-12-02: non-maximally entangled states are more non-local "for all the measures of non-locality proposed to date: Bell inequalities, the Kullback-Leibler distance, ...". Carries the sentence |
+| `PironioPhysRevA2003` | https://doi.org/10.1103/PhysRevA.68.062102 | none | Proposition 4: verbatim in the study's notes, full text read 2026-09-06 |
+| `PopescuFoundPhys1994` | https://doi.org/10.1007/BF02058098 | none | bibliographic record, resolved 2026-09-05; DOI confirmed against Crossref 2026-09-06. Locator: the non-signalling correlation attaining the algebraic maximum 4 |
+| `SenProcRSocA2020a` | https://doi.org/10.1098/rspa.2020.0212 | journal written in full | abstract only, 2026-09-06. DOI and arXiv version resolved 2026-09-06 |
+| `SenProcRSocA2020b` | https://doi.org/10.1098/rspa.2020.0214 | journal written in full | abstract only, 2026-09-06. DOI and arXiv version resolved 2026-09-06 |
+| `TonerPhysRevLett2003` | https://doi.org/10.1103/PhysRevLett.91.187904 | none | abstract and search-result summary only, 2026-09-06. Not read in full |
+| `TowlerProcRSocA2012` | https://doi.org/10.1098/rspa.2011.0598 | journal written in full | abstract only, 2026-09-06. DOI and arXiv version resolved 2026-09-06 |
+| `UnderwoodJPhysA2018` | https://doi.org/10.1088/1751-8121/aa9e97 | none | abstract, arXiv:1705.06757v2, read 2026-12-02: states found "which do not feature this mechanism, so that relaxation may be severely delayed", identified "in terms of the properties of the nodes of the state". Carries the sentence |
+| `ValentiniArXiv2026` | https://arxiv.org/abs/2607.06938v1 | none | epsilon < 0.042 at 95%, Bhabha scattering at sqrt(s) = 29 GeV, twice the bin width: abstract of v1, verbatim in the study's notes |
+| `ValentiniPhysLettA1991a` | https://doi.org/10.1016/0375-9601(91)90116-P | none | abstract only, 2026-09-09, from a third-party collection of the author's abstracts at fourmilab.ch; the publisher's abstract page returned HTTP 405 and the full text is not held |
+| `ValentiniPhysLettA1991b` | https://doi.org/10.1016/0375-9601(91)90330-B | none | abstract only, 2026-09-09, same source and same limitation as the companion paper above. Bibliographic record resolved against the Crossref REST API on 2026-09-09: volume 158, issue 1-2, pages 1-8, year 1991 |
+| `ValentiniPhysLettA2002` | https://doi.org/10.1016/S0375-9601(02)00438-3 | none | abstract, arXiv:quant-ph/0106098v2, read 2026-12-02: deterministic hidden-variables theories reproducing quantum theory in equilibrium "predict the existence of instantaneous signals at the statistical level for hypothetical nonequilibrium ensembles". The sentence had added "with exceptions for special distributions", which the abstract does not carry; reworded 2026-12-02 so that the exception rests on the paper's own result at the singlet |
+| `ValentiniPhysRevD2025` | https://doi.org/10.1103/4llk-pt1j | title corrected from "Towards" to "Toward" | abstract only, 2026-09-06. DOI and arXiv version resolved 2026-09-06; the arXiv record registers this journal reference and DOI |
+| `ValentiniWestman2005` | https://doi.org/10.1098/rspa.2004.1394 | journal written in full | abstract only (OpenAlex record): "a coarse-grained H-function (equal to minus the relative entropy of rho with respect to /psi/^2)". Cited for the functional and its sign convention |
+| `VanDamIEEETIT2005` | https://doi.org/10.1109/TIT.2005.851738 | none | full text, 2026-09-06, from the arXiv PDF, 36 pages, text extracted and searched. The primary source for a Kullback-Leibler measure of nonlocality |

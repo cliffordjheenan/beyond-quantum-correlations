@@ -1,0 +1,392 @@
+\documentclass[aps,pra,reprint,superscriptaddress,nofootinbib]{revtex4-2}
+\usepackage{amsmath,amssymb,graphicx}
+% \ptitle{...} names a paragraph's topic in the source and prints nothing.
+\newcommand{\ptitle}[1]{}
+
+% Loaded for \url in the licence footnote. This class configuration does not
+% pull hyperref in on its own, so it is loaded here; `hidelinks` suppresses
+% the coloured borders it would otherwise draw around every citation and URL,
+% which print as boxes on the page.
+\usepackage[hidelinks]{hyperref}
+% xurl lets long file paths in a footnote break at any character, so they stay inside the column.
+\usepackage{xurl}
+
+\begin{document}
+
+\title{The relative-entropy cost of a Popescu--Rohrlich box in pilot-wave
+theory}
+
+\author{Clifford James Heenan}
+\affiliation{Independent}
+
+\date{Draft}
+
+\thanks{\copyright{} 2026 Clifford James Heenan. This work is licensed under a
+Creative Commons Attribution 4.0 International License,
+\url{https://creativecommons.org/licenses/by/4.0/}.}
+
+\begin{abstract}
+In de Broglie--Bohm theory the Clauser--Horne--Shimony--Holt correlation is
+bounded by $2\sqrt{2}$ only while the distribution of hidden configurations is
+the Born distribution. We compute, in closed form, the relative entropy that
+distribution must carry in order to reach the algebraic maximum of $4$ with
+both marginals fixed at one half. For a singlet measured by Stern--Gerlach
+magnets the outcome product depends on the settings through the magnitude of
+their difference alone, and its level sets are nested in that difference; the
+measure of the extremal class is therefore a gap between two marginals, and the
+cost is minus its logarithm. At the settings that maximise the quantum
+correlation the cost is $\tfrac{1}{2}\ln 2$, one half of a bit. Its minimum
+over all setting arrangements is $\ln(3\sqrt{3}/4) \simeq 0.2616$ nats, and it
+falls not at those settings but at an arrangement whose equilibrium
+correlation is $14\sqrt{3}/9 \simeq 2.694$. The arrangement that makes quantum
+mechanics strongest is not the arrangement from which leaving it is cheapest.
+\end{abstract}
+
+\maketitle
+
+\ptitle{Tsirelson's bound is a theorem about operators}
+The bound $|S| \le 2\sqrt{2}$ \cite{CirelsonLettMathPhys1980} on the
+Clauser--Horne--Shimony--Holt correlation \cite{ClauserPhysRevLett1969}
+follows from three properties of the operators used to write it, and from
+nothing else. Let $A_0, A_1$ and $B_0, B_1$ be the observables of the two
+wings and set $C = A_0(B_0 + B_1) + A_1(B_0 - B_1)$. If each observable is Hermitian with spectrum in $\{-1,+1\}$,
+and if every $A_x$ commutes with every $B_y$, then, by an identity usually
+credited to Landau \cite{LandauPhysLettA1987},
+\begin{equation}
+  C^2 = 4 - [A_0,A_1][B_0,B_1],
+  \label{eqn:square}
+\end{equation}
+because the anticommutators of the $B$ operators cancel between the two squared
+terms. Each commutator has norm at most $2$, so $\|C^2\| \le 8$ and, $C$ being
+Hermitian, $\|C\| \le 2\sqrt{2}$. The third property is that the observed
+correlation is $\langle C\rangle$ for a state acting as a positive linear
+functional. Nothing in this argument refers to dynamics, to causal order, or to
+a background spacetime. The correlation reaching the algebraic maximum
+$|S| = 4$ with both marginals at one half is the box of Popescu and Rohrlich
+\cite{PopescuFoundPhys1994}, which no operator assignment satisfying those
+three properties produces.
+
+\ptitle{Out of equilibrium the third property fails}
+The third property fails in de Broglie--Bohm theory whenever the distribution
+$\rho$ of hidden configurations differs from $|\psi|^2$, because the observed
+correlation is then an average of deterministic outcomes against $\rho$ rather
+than an expectation value in a state. At $\rho = |\psi|^2$ the theory yields the
+same predictions as quantum mechanics \cite{BohmPhysRev1952}, and the bound of
+the previous paragraph applies. Valentini
+\cite{ValentiniPhysLettA2002} established that this freedom carries a
+consequence for signalling: in any deterministic hidden-variables theory
+reproducing quantum statistics at equilibrium, non-equilibrium ensembles
+generically produce instantaneous signals at the statistical level. That paper
+also records the exception, that ``the signal may vanish for some special
+$\rho_0 \neq |\psi_0|^2$, but not in general.'' It does not ask what
+correlation such an ensemble carries.
+
+\ptitle{What is known and what is missing}
+Correlations stronger than quantum with faster-than-light communication
+forbidden have already been obtained from hidden variables, but no measure has
+been attached to the departure from equilibrium they require. Ghirardi and
+Romano \cite{GhirardiPhysRevA2012} give such a model, its single hidden
+variable a unit vector decomposed into two hierarchically ordered angular
+components: averaging
+over both gives the quantum correlations of the singlet, and averaging over the
+lower level alone gives stronger ones. Their supremum is the algebraic maximum,
+$\sup|F| = 4$, which they report is approached only asymptotically. Separately,
+Dartois, Seidelin and Drezet \cite{DartoisArXiv2026} have simulated Bell
+experiments in configuration space within pilot-wave theory, obtaining the Bell
+function $M(\theta) = 3\cos(\theta/2) - \cos(3\theta/2)$ and values
+approaching $2\sqrt{2}$ with marginals held at one half, and name
+non-equilibrium as a direction their formalism could be taken. Neither line
+attaches a measure to the departure such correlations require, and the
+algebraic maximum is in neither case attained.
+
+\ptitle{Here we compute that distance}
+We compute the minimum relative entropy of a configuration distribution with
+respect to the Born distribution, subject to that distribution attaining a
+prescribed correlation, and we minimise the result over measurement settings.
+The quantity is a Kullback--Leibler divergence in nats. As a functional it is
+the $H$-function of pilot-wave statistical mechanics, introduced by Valentini
+\cite{ValentiniPhysLettA1991a,ValentiniPhysLettA1991b} as a subquantum entropy
+which, coarse-grained, increases to a maximum at $P = |\Psi|^2$; Valentini and
+Westman \cite{ValentiniWestman2005} describe it as minus the relative entropy of
+$\rho$ with respect to $|\psi|^2$, their relative entropy being the negative of
+the divergence used here. The question
+asked of it here is the converse of the one it was built for: that line explains
+how $\rho = |\psi|^2$ is reached, and this one prices a specified departure from
+it, minimised under a constraint on the correlation. In the model considered
+here the algebraic maximum is attained rather than approached, and at finite
+cost, because the set of configurations giving the extremal outcome pattern
+carries Born measure $1/\sqrt{2}$ at the optimal settings. Attainment at finite
+cost is therefore a property of the level-set geometry: were the extremal set
+of vanishing measure, $-\ln q$ would diverge. Whether that formula transfers to
+a construction on a different hidden-variable space is not addressed here. Sen and Valentini
+\cite{SenProcRSocA2020a,SenProcRSocA2020b} have used an entropy-like measure to
+quantify fine-tuning in superdeterministic models; the measure here plays a
+similar role for a different question.
+
+\ptitle{Nonlocality has been measured in information units before}
+Measuring nonlocality in information units is an established programme, and the
+quantity computed here is not one of its measures. Toner and Bacon
+\cite{TonerPhysRevLett2003} price a correlation by the classical communication
+needed to simulate it, and Pironio \cite{PironioPhysRevA2003} bounds that
+communication below by the violation itself. Hall and Branciard
+\cite{HallBranciardPRA2020} price it by the correlation between the settings and
+the hidden variable that a separable model needs; here the configurations are
+independent of the settings, so that correlation is zero, and what is priced is
+the departure from the Born distribution. A minimum relative entropy at a
+prescribed performance, attained on Gibbs states, has also been found for quantum
+random access codes \cite{DieguezArXiv2026}, where the divergence is between
+quantum states. Closest in form, van Dam, Gill and
+Grunwald \cite{VanDamIEEETIT2005} define a Kullback--Leibler measure of
+nonlocality: the divergence, in bits, from the quantum distribution of settings
+and outcomes to the distribution a local-realist theory induces, minimised over
+those theories and maximised over experimental implementations, and read as the
+statistical evidence a Bell test yields per trial. Methot and Scarani
+\cite{MethotQIC2007} list it among the measures under which non-maximally
+entangled states appear more nonlocal than maximally entangled ones. The
+divergence computed below sits on a different space and against a different
+reference: on distributions over hidden configurations rather than over settings
+and outcomes, and to the Born distribution, which the dynamics fixes, rather
+than to a nearest local behaviour, which is chosen. The two do not overlap in
+domain, and the reason is exact. Their local-realist theories are mixtures of
+the sixteen deterministic local strategies, and reweighting any one of those
+strategies cannot reach the algebraic maximum at any cost: for outcomes of the
+form $A(x)B(y)$ the four products entering $S$ multiply to $+1$, while $|S| = 4$
+requires an odd number of them to be $-1$. The set over which their measure is
+taken is the set on which the cost computed here is infinite. Quantifying
+nonlocality through a hidden-variable model at all was argued against by Fonseca
+and Parisio \cite{FonsecaPRA2015}, on the ground that the influence in such a
+model is equally strong for every nonlocal state; what is priced here is not
+that influence but the atypicality the initial conditions must carry.
+
+\ptitle{The model}
+Two spin-half particles are each confined to one spatial coordinate, the
+deflection axis of the particle's own Stern--Gerlach magnet, so the
+configuration space is the plane $(z_1,z_2)$ and the wave function is a
+four-component spinor field on it. Trajectories for a singlet in a double
+Stern--Gerlach experiment were computed in this interpretation by Dewdney, Holland
+and Kyprianidis \cite{DewdneyJPhysA1987}. The spin state is the singlet. Alice's
+magnet measures along a direction at angle $a$ and Bob's at angle $b$, both in a
+plane; expanding the singlet in the product eigenbasis of those directions gives
+four real amplitudes $c_{s_1 s_2}$. The magnet is idealised as an impulse
+giving the branch with local spin eigenvalue $s$ a mean momentum $sk$, after
+which each branch is a freely spreading Gaussian packet. Configurations are
+guided by
+$v_j = \operatorname{Im}(\psi^{\dagger}\partial_j \psi)/(\psi^{\dagger}\psi)$
+with $\hbar = m = 1$, and the outcome of each wing is the sign of its final
+coordinate. Those outcomes depend on both coordinates and on both settings;
+they are not of the form $A(z_1,a)B(z_2,b)$, which would bound $|S|$ by $2$ for
+every distribution.
+
+\ptitle{The correlation is an average of an integer field}
+The correlation of any distribution over configurations is the average of a
+single integer field, fixed by the settings and independent of the
+distribution. Write $p_{xy} = A_{xy} B_{xy}$ for the product of the two
+outcomes at settings $(x,y)$, and
+\begin{equation}
+  w = p_{00} + p_{01} + p_{10} - p_{11}.
+  \label{eqn:integrand}
+\end{equation}
+Each product is $\pm 1$, so $w$ takes values in $\{-4,-2,0,2,4\}$, and for any
+distribution $\rho$ over initial configurations the correlation is
+$S = \int \rho\, w$. Two consequences follow at once. The supremum of $S$ over
+all distributions is the maximum of $w$, requiring no optimisation over
+distributions. And the distribution of minimum relative entropy attaining a
+prescribed $S$ lies on the exponential family $\rho_\lambda = |\psi|^2
+e^{\lambda w}/Z$, as for any minimum-divergence problem under a linear constraint
+\cite{CsiszarAnnProb1975}: every $\sigma$ with the same $S$ has
+$\mathrm{KL}(\sigma\|\,|\psi|^2) = \mathrm{KL}(\sigma\|\rho_\lambda) + \lambda S
+- \ln Z$, which is least at $\sigma = \rho_\lambda$. The extreme point of that
+family is the Born distribution conditioned on the level set where $w$ is
+extremal.
+
+\ptitle{The outcome product depends only on the setting difference}
+The branch amplitudes satisfy $|c_{++}|^2 = |c_{--}|^2 = \sin^2(\theta/2)/2$
+and $|c_{+-}|^2 = |c_{-+}|^2 = \cos^2(\theta/2)/2$ with $\theta = a-b$, so the
+settings enter the guidance field through $\theta$ alone; the branch centres,
+at $\pm k\tau$, carry no setting dependence. The trajectories, and hence the
+outcomes, are therefore functions of $\theta$, and since $\sin^2(-\theta/2) =
+\sin^2(\theta/2)$ the dependence is on $|\theta|$. Measured on a grid of
+$400^2$ configurations, setting pairs with equal difference, and pairs with
+equal magnitude and opposite sign, give outcome products differing on zero
+cells; an unrelated pair differs on $0.7036$ of the Born measure. Magnets
+differing between the wings by factors of $2.5$ and $6.25$ leave the
+disagreement at zero, so what the property requires is that no gradient depend
+on the orientation of its own setting, not that the wings be alike.
+
+\ptitle{The level sets are nested}
+The sets $\{p_\theta = +1\}$ are nested in $|\theta|$. Over a nine-point ladder
+in $\theta$ and all thirty-six ordered pairs, the largest Born measure on which
+nesting fails is $1.99\times 10^{-4}$, carried by two cells of $160{,}000$,
+both at $\theta = 0$ where the set is empty and the grid assigns it
+$7.05\times 10^{-3}$. The corresponding figure for level sets that were
+independent rather than nested would be $2.14\times 10^{-2}$. The marginals
+follow $(1-\cos\theta)/2$ across the ladder to better than $2\times 10^{-3}$.
+Nesting also holds in a state carrying nodes, the feature behind the
+transition to chaos in Bohmian trajectories \cite{EfthymiopoulosJPhysA2007}
+and behind states that retard relaxation \cite{UnderwoodJPhysA2018}: taking the
+pre-measurement state to be a sixteen-mode superposition three time units into
+chaotic relaxation raises the largest violation to $6.31\times 10^{-3}$, a
+factor of $32$, which remains below the independent-sets figure by a factor of
+$3.4$.
+
+\begin{figure}[t]
+  \includegraphics[width=\columnwidth]{fig1.pdf}
+  \caption{Two functionals on the one-parameter family of setting arrangements
+    with three equal differences $M$ and a fourth equal to $3M$, the family
+    containing the optimum of Eq.~(\ref{eqn:gap}). Upper curve: the
+    equilibrium correlation $3\cos M - \cos 3M$, maximal at $M = 45^\circ$
+    with value $2\sqrt{2} = 2.828427$; this is the Bell function of
+    Ref.~\cite{DartoisArXiv2026} at $M = \theta/2$. Lower curve: the
+    relative-entropy cost $-\ln\{[\cos M - \cos 3M]/2\}$ of attaining the
+    algebraic maximum $|S| = 4$, minimal at $\cos M = 1/\sqrt{3}$, that is
+    $M = 54.74^\circ$, with value $\ln(3\sqrt{3}/4) = 0.261624$ nats. Vertical
+    markers give the two optima. Points are measured on a grid of $400^2$
+    initial configurations integrated with an adaptive Dormand--Prince $5(4)$
+    scheme at relative tolerance $10^{-10}$ and absolute tolerance $10^{-12}$,
+    with the outcome map constructed to be equivariant under reflection through
+    the origin. Error bars are the first-order quadrature error of the grid,
+    obtained from the worst correlator deviation of $7.364\times 10^{-3}$
+    measured against the closed-form equilibrium prediction.}
+  \label{fig:displacement}
+\end{figure}
+
+\ptitle{The cost in closed form}
+Under nesting, populating the extremal class requires lying outside all three
+of the smaller sets, which is lying outside the largest of the three, and
+inside the fourth. The Born measure of that class is therefore a gap between
+two marginals,
+\begin{equation}
+  q = \tfrac{1}{2}\left[\cos\theta_{\max(3)} - \cos\theta_4\right],
+  \label{eqn:gap}
+\end{equation}
+\noindent where $\theta_{\max(3)}$ is the largest of the three smaller setting
+differences and $\theta_4$ the remaining one. Conditioning a distribution on an
+event of probability $q$ costs $-\ln q$ nats, so that is the minimum relative
+entropy at which the algebraic maximum is attained. Both marginals remain at
+one half throughout, because $w$ is even under reflection of the configuration
+through the origin while the two outcomes are each odd; the correlation is
+therefore super-quantum and non-signalling together, at no additional cost.
+
+\ptitle{Two values}
+At the settings maximising the quantum correlation the three smaller
+differences are all $\pi/4$ and the fourth is $3\pi/4$, so $q = \cos(\pi/4) =
+1/\sqrt{2}$ and the cost is
+\begin{equation}
+  -\ln\frac{1}{\sqrt{2}} = \frac{\ln 2}{2} \simeq 0.346574 \ \text{nats},
+  \label{eqn:halfbit}
+\end{equation}
+\noindent one half of a bit. Minimising over arrangements is a two-line
+calculation. The four signed differences satisfy $x_1 - x_2 - x_3 + x_4 = 0$
+identically, and since only the largest of the three smaller differences enters
+Eq.~(\ref{eqn:gap}), the optimum has all three at a common magnitude $M$ and
+the fourth at $3M$. Maximising $q(M) = [\cos M - \cos 3M]/2$ gives $\sin^2 M =
+2/3$, hence $\cos M = 1/\sqrt{3}$, $q = 4\sqrt{3}/9$, and a cost of
+$\ln(3\sqrt{3}/4) \simeq 0.261624$ nats. Figure~\ref{fig:integrand} shows
+the three regions at both arrangements: the intermediate classes carry equal
+measure at the first and not at the second, which is what makes
+$|S_\mathrm{eq}| = 4q$ hold at the Tsirelson-optimal settings alone.
+
+\ptitle{The two optima are displaced}
+On that one-parameter family the equilibrium correlation is $3\cos M - \cos
+3M$, which is the Bell function of Ref.~\cite{DartoisArXiv2026} with $M =
+\theta/2$; it is maximal at $M = \pi/4$ with value $2\sqrt{2}$. The cost is
+minimal at $M = \arccos(1/\sqrt{3}) \simeq 54.74^\circ$, where the equilibrium
+correlation is only $14\sqrt{3}/9 \simeq 2.694$. Figure~\ref{fig:displacement}
+shows both curves. The arrangement from which the algebraic maximum is cheapest
+to reach is not the arrangement at which quantum mechanics performs best, and
+the separation between the two optima is
+$\arccos(1/\sqrt{3}) - \pi/4 \simeq 9.74^\circ$. Measured at
+$400$ grid points per axis, the cost-optimal arrangement gives $q = 0.765197$
+against $4\sqrt{3}/9 = 0.769800$, a cost of $0.267622$ against $0.261624$, and
+an equilibrium correlation of $2.682824$ against $2.694301$.
+
+\begin{figure}[t]
+  \includegraphics[width=\columnwidth]{fig2.pdf}
+  \caption{The per-configuration integrand $w$ of Eq.~(\ref{eqn:integrand}) on
+  the configuration plane $(z_1,z_2)$, at the two arrangements marked in
+  Fig.~\ref{fig:displacement}. Panel (a) is the correlation-optimal
+  arrangement $M = 45^\circ$ and panel (b) the cost-optimal one
+  $M = 54.74^\circ$. Only three of the five possible classes are populated at
+  either arrangement, and the extremal class $w = -4$ is the region whose Born
+  measure is $q$. Legend entries give each class mass at (a) and at (b) in
+  that order. The two intermediate classes carry equal measure at (a),
+  $0.148$ and $0.148$, so they cancel in the equilibrium average and
+  $|S_\mathrm{eq}| = 4q$ holds there: $4q = 2.814$ against a measured
+  $|S_\mathrm{eq}| = 2.814$. At (b) they do not, $0.023$ against $0.212$, and
+  the identity fails: $4q = 3.061$ against $|S_\mathrm{eq}| = 2.683$. That
+  failure is why the two optima are displaced. Dashed and dotted circles are
+  the one- and two-standard-deviation contours of the Born density, drawn so
+  the reader can see where the measure sits, and the axes are cropped to
+  $|z| \le 3$. Computed at $400$ grid points per axis with an adaptive
+  Dormand--Prince 5(4) scheme at relative tolerance $10^{-10}$ and absolute
+  tolerance $10^{-12}$, with the outcome map constructed to be equivariant
+  under reflection through the origin. A one-cell filament of intermediate
+  class runs along $z_1 = z_2$ near the origin, where the outcome sign flips:
+  at (a) it occupies $44$ cells of $160{,}000$ carrying Born measure
+  $0.0042$, comparable to the $0.0035$ by which the measured extremal mass
+  falls short of $\cos(\pi/4)$. It converges away as a boundary effect should:
+  over $N = 100$, $200$, $400$ its measure falls by factors of $1.96$ and
+  $2.15$, against the $2$ expected for a one-dimensional locus.}
+  \label{fig:integrand}
+\end{figure}
+
+\ptitle{What the dynamics contributes}
+Any deterministic model whose outcomes depend on both settings attains the
+algebraic maximum under free reweighting, so the maximum by itself carries
+little information; the content is its price. Replacing the integrated
+trajectories with independent random signs on the same grid, holding the Born
+weights and the setting pairs fixed, also reaches $w = -4$, at a cost of
+$2.763742$ nats against the value $\ln 16 = 2.772589$ that independent signs
+give by derivation. The guidance dynamics supplies a level set eleven times
+larger in Born measure, and supplies the parity that fixes the marginals; the
+random control violates parity on $116{,}806$ cells of $160{,}000$ and would
+have to purchase its no-signalling rather than receiving it. The closed form is
+also insensitive to the magnet model: replacing the impulse with a
+finite-duration linear potential, at three durations, leaves the outcome map
+identical cell for cell.\footnote{All $4\times160{,}000$ cells of the $400^2$
+grid, on both wings:
+\url{compute/crates/bohm-chsh/tests/finite_magnet_outcome_map_cell_for_cell.rs},
+run log \url{runs/2026-12-02-finite-magnet-outcome-map-cell-for-cell-full.log}.}
+
+\ptitle{Scope}
+The cost computed here is a property of a model, not a measurement of nature.
+Every experiment performed to date is consistent with the Born distribution.
+The tightest published constraint on departures from it at collider energies
+bounds an angular smearing parameter by $\varepsilon < 0.042$ at $95\%$
+confidence, from large-angle Bhabha scattering at $\sqrt{s} = 29$~GeV
+\cite{ValentiniArXiv2026,ValentiniPhysRevD2025}, which corresponds to a smearing over twice the
+experimental bin width and so leaves a wide range of non-equilibrium
+distributions unexcluded. Three limitations bound the result as stated. The parity that fixes the marginals holds at maximal entanglement and,
+at the settings used here, fails away from it, with the signalling capacity
+rising to $0.366$ at intermediate entanglement. Off maximal entanglement it
+survives only when both magnets lie along the axis perpendicular to the
+state's quantisation axis, where the quantum value is at most $2$
+\cite{HeenanOrderStructure2026}. The nesting of the
+level sets was measured rather than derived when this paper was first released;
+it is now derived in the companion paper \cite{HeenanOrderStructure2026}, by a
+comparison theorem, for magnets of equal strength on the two wings. For magnets
+of unequal strength it remains measured only, and its generality beyond the
+branch geometries tested remains open. And the ensembles considered are imposed at
+one instant: whether any dynamics produces them is a separate question, and in a
+state that mixes they relax, the correlation returning to $2\sqrt{2}$ within
+four periods of that state. Relaxation timescales have been computed
+numerically for a different pilot-wave system, a single particle in a
+two-dimensional box, where they vary inversely with the number of
+superposed modes \cite{TowlerProcRSocA2012}; no comparison with the present
+model is made here.
+
+
+\section*{Tool and computational resource disclosure}
+The computations, the derivations, the literature searches and the drafting of
+this paper were carried out with Claude (Anthropic), an AI model, under the
+author's direction, in Rust (cargo workspace \texttt{compute/}), with every
+cited run's full output kept in the repository. The repository is \url{https://github.com/cliffordjheenan/beyond-quantum-correlations}, release v1.0; every path given in this paper is relative to it. The check added in December 2026 and cited with a run log dated 2026-12-02 was run with Claude Opus~5.5. The proofs stated as such are checked in Lean~4 (v4.36.0) with Mathlib (tag v4.36.0, commit \texttt{fc4f59e}) (\texttt{compute/lean/}, files \texttt{CheapestSettings.lean} and \texttt{Parity.lean}).
+The results were re-examined in a referee check run by the same assistant,
+recorded in the repository (\texttt{review/}). The author directed the work
+and delegated the acceptance of each claim's statement to the assistant.
+Responsibility for the correctness of the arguments and results, and for the
+completeness and accuracy of the citations, rests with the author. No automated
+system is credited as an author.
+
+\bibliography{refs}
+\end{document}

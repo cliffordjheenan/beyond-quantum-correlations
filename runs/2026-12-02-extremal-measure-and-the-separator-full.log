@@ -1,0 +1,24 @@
+     Running tests/extremal_measure_and_the_separator.rs (target/release/build/cglmp-guidance/3a5b9f2e6abd9bea/out/extremal_measure_and_the_separator-3a5b9f2e6abd9bea)
+
+running 1 test
+d = 3, M = 40000, seed 0x5EED_A19A
+(1, 10, 2): q = 0.6566 +/- 0.0024, -ln q = 0.4207  [31 s]
+test extremal_measure_and_the_separator has been running for over 60 seconds
+(S) (2, 5, 8) at 2z against (1, 10, 2) at z: 0 outcome tables differ (exact 0)  [62 s]
+(T) t_end 2 against 4: 0 outcome tables differ; n10 = 0, n01 = 0, Delta q = +0.00000 +/- 0.00000, z = +0.00  [95 s]
+(K) K =    3, t_end = 6.67: q = 0.6500, -ln q = 0.4308  [127 s]
+(K) K =    5, t_end = 4.00: q = 0.6565, -ln q = 0.4208  [159 s]
+(K) K =   10, t_end = 2.00: q = 0.6566, -ln q = 0.4207  [159 s]
+(K) K =   20, t_end = 1.00: q = 0.6566, -ln q = 0.4207  [192 s]
+(K) K =   40, t_end = 0.50: q = 0.6566, -ln q = 0.4207  [225 s]
+(K) K = 3 -> 5: n10 = 0, n01 = 263, Delta q = -0.00658 +/- 0.00040 (paired), z = -16.22; criterion |z| >= 4: fires (q depends on K)
+(K) K = 5 -> 10: n10 = 0, n01 = 1, Delta q = -0.00003 +/- 0.00002 (paired), z = -1.00; criterion |z| >= 4: does not fire
+(K) K = 10 -> 20: n10 = 0, n01 = 0, Delta q = +0.00000 +/- 0.00000 (paired), z = +0.00; criterion |z| >= 4: does not fire
+(K) K = 20 -> 40: n10 = 0, n01 = 0, Delta q = +0.00000 +/- 0.00000 (paired), z = +0.00; criterion |z| >= 4: does not fire
+(K) successive differences ["-0.00658", "-0.00003", "+0.00000", "+0.00000"] (prediction: falling, roughly as K^-2)
+finished in 225 s
+test extremal_measure_and_the_separator ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 225.34s
+
+    Finished `release` profile [optimized] target(s) in 0.01s
