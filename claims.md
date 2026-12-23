@@ -462,3 +462,9 @@ the fresh-sample values directly.)
 - Notes: consequence for C12: the rise from d = 3 (`0.429`) to d = 4 holds at the natural order, and at two of the four
   classes it is about 2 SE, not established.
 
+## C37 -- The cost of |S| = 4 depends on the guidance law: a law with the same quantum predictions gives ln(4 - 2 sqrt 2) = 0.158 nats at the settings maximising the quantum value, against (ln 2)/2 under the standard law
+
+- Status: derived (2026-12-23): a quarter turn of the (z_1, z_2) plane keeps the round Born density and, at the fourth setting pair, carries {p = -1} onto the set where the other three products are +1, so the extremal class has measure (2 + sqrt 2)/4, the bound set by the marginals
+- Rests on: C2, C5 and the symmetry between setting differences theta and pi - theta under the turn
+- Evidence: `papers/pr-box-cost/paper.tex`, Scope; `compute/checks/other_law_turn.py`, `runs/2026-12-23-other-law-turn.log` (0.8530, 0.1590 on 60,000 samples)
+- Statement accepted: not yet

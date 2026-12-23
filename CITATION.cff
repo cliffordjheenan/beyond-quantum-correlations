@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 title: "The cost of beyond-quantum correlations in pilot-wave theory"
 type: software
-version: "1.1"
+version: "1.2"
 repository-code: "https://github.com/cliffordjheenan/beyond-quantum-correlations"
 authors:
   - family-names: Heenan

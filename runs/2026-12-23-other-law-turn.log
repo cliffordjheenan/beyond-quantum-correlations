@@ -1,0 +1,4 @@
+turn    0 deg: E -0.7061, +0.7093 (quantum -0.7071, +0.7071); extremal class 0.7077; cost of |S| = 4: 0.3458 nats
+turn 22.5 deg: E -0.7061, +0.7063 (quantum -0.7071, +0.7071); extremal class 0.7062; cost of |S| = 4: 0.3479 nats
+turn   45 deg: E -0.7061, +0.7076 (quantum -0.7071, +0.7071); extremal class 0.7106; cost of |S| = 4: 0.3417 nats
+turn   90 deg: E -0.7061, +0.7061 (quantum -0.7071, +0.7071); extremal class 0.8530; cost of |S| = 4: 0.1590 nats

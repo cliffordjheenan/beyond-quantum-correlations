@@ -46,7 +46,7 @@ theory}
 
 \author{Clifford James Heenan{\normalfont\textsuperscript{*}}\\[0.2\baselineskip]{\normalfont\small Independent}}
 
-\date{2 December 2026\\[0.6\baselineskip]
+\date{2 December 2026; revised 23 December 2026\\[0.6\baselineskip]
 \textit{A reading edition, set after Macmillan's mathematical books of the 1870s;
 the paper of record is the APS version.}}
 
@@ -67,7 +67,7 @@ correlation the cost is $\tfrac{1}{2}\ln 2$, one half of a bit. Its minimum
 over all setting arrangements is $\ln(3\sqrt{3}/4) \simeq 0.2616$ nats, and it
 falls not at those settings but at an arrangement whose equilibrium
 correlation is $14\sqrt{3}/9 \simeq 2.694$. The arrangement that makes quantum
-mechanics strongest is not the arrangement from which leaving it is cheapest.
+mechanics strongest is not the arrangement from which leaving it is cheapest. These values are those of the standard guidance law; other laws with the same quantum predictions can give others.
 \end{abstract}
 
 
@@ -402,12 +402,29 @@ two-dimensional box, where they vary inversely with the number of
 superposed modes \cite{TowlerProcRSocA2012}; no comparison with the present
 model is made here.
 
+The price also belongs to the guidance law, and not to the quantum predictions
+alone. Infinitely many laws reproduce those predictions with other trajectories
+\cite{DeottoFoundPhys1998}, and the class of extremal configurations changes with
+the trajectories. An example: the initial Born distribution here is
+unchanged by a turn of the $(z_1,z_2)$ plane, so a law that first turns the
+plane by an angle depending on the setting difference, and then follows the
+standard one, keeps every quantum value. With a quarter turn at the fourth
+setting pair and none at the other three, the set where the fourth product is
+$-1$ falls on the set where the others are $+1$. The extremal class then has
+Born measure $(2+\sqrt{2})/4$, the most the marginals allow, and the cost at the
+settings that maximise the quantum value falls from $\tfrac12\ln 2 \approx 0.347$
+to $\ln(4-2\sqrt{2}) \approx 0.158$ nats; a run on $60{,}000$ sampled
+configurations gives $0.159$.\footnote{\url{compute/checks/other_law_turn.py}, run log
+\url{runs/2026-12-23-other-law-turn.log}, added to the repository after release v1.0.}
+The values in this paper are those of the standard guidance law.
+
+
 
 \section*{Tool and computational resource disclosure}
 The computations, the derivations, the literature searches and the drafting of
 this paper were carried out with Claude (Anthropic), an AI model, under the
 author's direction, in Rust (cargo workspace \texttt{compute/}), with every
-cited run's full output kept in the repository. The repository is \url{https://github.com/cliffordjheenan/beyond-quantum-correlations}, release v1.0; every path given in this paper is relative to it. The check added in December 2026 and cited with a run log dated 2026-12-02 was run with Claude Opus~5.5. The proofs stated as such are checked in Lean~4 (v4.36.0) with Mathlib (tag v4.36.0, commit \texttt{fc4f59e}) (\texttt{compute/lean/}, files \texttt{CheapestSettings.lean} and \texttt{Parity.lean}).
+cited run's full output kept in the repository. The repository is \url{https://github.com/cliffordjheenan/beyond-quantum-correlations}, release v1.0; every path given in this paper is relative to it. The check added in December 2026 and cited with a run log dated 2026-12-02 was run with Claude Opus~5.5. The paragraph on other guidance laws, and its check, were added on 23 December 2026 with Claude Opus~5.6. The proofs stated as such are checked in Lean~4 (v4.36.0) with Mathlib (tag v4.36.0, commit \texttt{fc4f59e}) (\texttt{compute/lean/}, files \texttt{CheapestSettings.lean} and \texttt{Parity.lean}).
 The results were re-examined in a referee check run by the same assistant,
 recorded in the repository (\texttt{review/}). The author directed the work
 and delegated the acceptance of each claim's statement to the assistant.

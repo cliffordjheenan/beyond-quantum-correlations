@@ -1,4 +1,4 @@
-# Zenodo record for "The relative-entropy cost of a Popescu–Rohrlich box in pilot-wave theory": draft text, not deposited
+# Zenodo record for "The relative-entropy cost of a Popescu–Rohrlich box in pilot-wave theory": the text of its record
 
 One record per paper, with its own concept DOI (the author's plan). Depositing is the
 author's. The fields follow Zenodo's policy on AI for depositors
@@ -10,8 +10,7 @@ author's. The fields follow Zenodo's policy on AI for depositors
 - **Title:** The relative-entropy cost of a Popescu–Rohrlich box in pilot-wave theory
 - **Creators:** Heenan, Clifford James. Affiliation: Independent. ORCID: 0009-0002-6449-3302. No AI system is listed
   as a creator or contributor; Zenodo's policy does not allow it.
-- **Publication date:** the date of deposit. The PDF's dateline reads 2 December 2026, the date the paper was
-  posted on the author's site; the record's DOI is pending until deposit.
+- **Publication date:** 2026-12-23, the date of the revision. The first version was posted on the author's site on 2 December 2026.
 - **Version:** 1
 - **Language:** English
 - **Licence:** Creative Commons Attribution 4.0 International (CC BY 4.0) for the paper. The code in the linked
@@ -19,18 +18,17 @@ author's. The fields follow Zenodo's policy on AI for depositors
 - **Keywords:** pilot-wave theory; de Broglie-Bohm theory; quantum non-equilibrium; Popescu-Rohrlich box; CHSH inequality; relative entropy; Stern-Gerlach
 - **Description:** the abstract from `paper.json` (beside this file), then the AI-use paragraph below.
 - **Related identifiers:**
-  - the public repository, https://github.com/cliffordjheenan/beyond-quantum-correlations, release v1.0, "is supplemented by";
-  Add these once the repository, the release and the other records exist.
-- **Access:** files embargoed until 2027-02-28; the record's metadata public from deposit. The embargo leaves time for
-  the notice to the authors this paper builds on: Antony Valentini's work on quantum non-equilibrium and signal-locality. A notice to them is drafted, for the author to send.
+  - the public repository, https://github.com/cliffordjheenan/beyond-quantum-correlations, release v1.2, "is supplemented by".
+- **Access:** files public, no embargo.
 
 ## AI-use paragraph for the description
 
-> This work was done with Claude (Anthropic), an AI system, under the author's direction; the checks added in
-> December 2026 were run with the model Claude Opus 5.5. It wrote and ran the code and tests, carried out the
+> This work was done with Claude (Anthropic), an AI system, under the author's direction; the checks added on
+> 2 December 2026 were run with Claude Opus 5.5, and the paragraph on other guidance laws, with its check, was added on
+> 23 December 2026 with Claude Opus 5.6. Claude wrote and ran the code and tests, carried out the
 > derivations and the Lean proofs, searched and read the literature, made the figures from the computed data, and
 > drafted the paper. The author delegated the acceptance of each claim's statement to the same system, and every
-> referee check was made by it, so none is an independent review. The author is responsible for the arguments, the
+> referee check was made by it, so none is an independent review. The paper has not been peer reviewed. The author is responsible for the arguments, the
 > results and the citations. Details are in the paper's section "Tool and computational resource disclosure" and in
 > the repository's `AI-DISCLOSURE.md`.
 
