@@ -1,0 +1,323 @@
+% paper-macmillan.tex -- a reading edition of paper.tex, set after Macmillan's
+% mathematical books of the 1870s with the clifford package (clifford.sty,
+% paper-ground.jpg and paper-grain.png beside it; the researcher plugin's
+% macmillan skill). The text, numbers, date and references are those of
+% paper.tex; only the setting differs. The paper of record is paper.pdf, the
+% APS (REVTeX) version.
+% The figures (fig1-macmillan.pdf and so on) are the paper's own figure scripts run
+% unchanged with a transparent ground, so that they sit on the paper texture.
+% Build: tectonic -X compile paper-macmillan.tex
+\documentclass[10pt]{article}
+\usepackage{amsmath}
+\usepackage{clifford}
+\setrunninghead{Total positivity and the flow}
+\usepackage[numbers,sort]{natbib}
+% The measure is narrow and lines shrink; TeX's default \medmuskip may shrink
+% to nothing. Half of it is kept.
+\medmuskip=4mu plus 2mu minus 2mu
+% \ptitle{...} names a paragraph's topic in the source and prints nothing.
+\newcommand{\ptitle}[1]{}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+% The licence note, set as the title footnote with a symbol rather than a number.
+\newcommand{\licencenote}{\copyright{} 2026 Clifford James Heenan. This work is licensed under a
+Creative Commons Attribution 4.0 International License,
+\url{https://creativecommons.org/licenses/by/4.0/}.}
+
+\begin{document}
+
+\title{Total positivity decides whether a two-particle guidance flow is
+monotone}
+
+\author{Clifford James Heenan{\normalfont\textsuperscript{*}}\\[0.2\baselineskip]{\normalfont\small Independent}}
+
+\date{2 December 2026\\[0.6\baselineskip]
+\textit{A reading edition, set after Macmillan's mathematical books of the 1870s;
+the paper of record is the APS version.}}
+
+\maketitle
+{\renewcommand{\thefootnote}{*}\footnotetext{\licencenote}}
+
+\begin{abstract}
+Whether de Broglie--Bohm trajectories are ordered or chaotic is normally
+settled by integrating them and measuring an exponent. For two particles
+measured in a Bell experiment, with one spatial coordinate per wing, the
+question has a structural answer instead. We obtain that the off-diagonal entry
+of the guidance flow's Jacobian is exactly a local covariance between the two
+wings' branch momenta, times a positive factor carrying the apparatus; the two
+off-diagonal entries are therefore the same number and the flow is curl-free.
+Because one wing's branch momentum is increasing in its outcome index by
+construction, the sign of that covariance is fixed everywhere on the
+configuration plane whenever the matrix of squared branch amplitudes is totally
+positive of order two, which makes the Jacobian Metzler and the flow monotone.
+At two outcomes per wing the criterion is a single two-by-two minor, and its
+sign predicts the flow's behaviour at every measurement setting, crossing zero
+at one setting where the coupling vanishes identically; this recovers a
+previous result obtained by a different route. Above two outcomes the criterion
+cannot be met by the Collins--Gisin--Linden--Massar--Popescu measurement, for a
+reason that is arithmetic rather than numerical: its joint probabilities depend
+only on the difference of the outcomes modulo the dimension, and a circulant
+matrix of unequal entries has no totally positive ordering. The coupling is
+then measured taking both signs at three and four outcomes per wing, so no
+reversal of one coordinate makes the Jacobian Metzler. Holding the number of
+branches at three while replacing the circulant by a totally positive kernel
+restores a single sign, which locates the obstruction in the cyclic structure
+of the outcome relations rather than in the number of outcomes.
+\end{abstract}
+
+
+\ptitle{Order or chaos in these trajectories is normally a numerical question}
+In de Broglie--Bohm theory \cite{BohmPhysRev1952} the particles have positions
+at all times and are carried by the wave function through a first-order
+guidance equation. Whether the resulting trajectories are ordered or chaotic is
+a question about a dynamical system, and it is normally answered by integrating
+an ensemble and measuring a Lyapunov exponent. That answer is specific to the
+initial conditions, the integration window and the state, and it does not say
+what feature of the wave function produced it.
+
+\ptitle{A structural answer exists at two outcomes and was confined there}
+For two spin-half particles measured along directions in a plane, the flow on
+the configuration plane admits a structural answer \cite{HeenanOrderStructure2026}:
+the off-diagonal entries of its Jacobian carry a single sign over the whole
+plane, so the Jacobian is Metzler up to a reversal of one coordinate, and the
+flow is monotone in the sense of the standard theory
+\cite{HirschSmithHandbook2005,SootlaArXiv2015}. That result was obtained through a reduction specific to two
+outcomes per wing, where the squared amplitudes take only two distinct values,
+and it was stated as confined there.
+
+\ptitle{Above two outcomes the question is still well posed}
+Nothing about the question requires two outcomes. An apparatus carrying $d$
+orthogonal outcome states into $d$ spatially separated wavepackets on one
+coordinate per wing leaves the configuration space a plane at every $d$, so the
+Jacobian remains $2\times2$ and monotonicity remains a property it either has
+or does not. What is missing above $d = 2$ is not the question but the
+reduction that answered it.
+
+\ptitle{The model, stated once}
+We take the model of \cite{HeenanCostDimension2026}: branch $(k,l)$ carries
+squared amplitude $w_{kl}$ and a Gaussian packet of initial width $\sigma$ whose
+centre moves at the mean momentum $p_k = (k - (d-1)/2)K$ assigned by an impulse,
+so that at time $t$ the packet for outcome $k$ is centred at $p_k t$ with
+spreading variance $D = \sigma^2 + t^2/4\sigma^2$. Because the outcome states
+are orthogonal the density has no cross terms, and because a Gaussian
+factorises the $(k,l)$ branch contributes $w_{kl}A_k(z_1)B_l(z_2)$ with
+$A_k = \exp[-(z_1 - p_kt)^2/2D]$ and $B_l = \exp[-(z_2 - p_lt)^2/2D]$. Write
+$\pi_{kl}$ for the normalised product $w_{kl}A_kB_l$, the local weight on the
+joint branch index, and $\langle\cdot\rangle$ for averages under it.
+
+\begin{cliffordfigure}
+\includegraphics[width=\columnwidth]{fig1-macmillan.pdf}
+\label{fig:coupling}
+\caption{The off-diagonal Jacobian entry $\partial v_1/\partial z_2$ of the guidance
+flow on the configuration plane at $t = 0.10$, $\sigma = 1$, $K = 10$ and
+CGLMP's first setting phase, from Eq.~(\ref{eqn:identity}) with nothing
+differentiated numerically. The colour scale is symmetric about zero and shared
+across the three panels, and it is symmetric-logarithmic with a linear region
+of half-width $0.05$. That is load-bearing rather than cosmetic: panel (b)'s
+positive peak is six times its negative excursion, so on a linear scale the
+negative region, which is the panel's entire content, renders as a faintly
+tinted corner. The black curve in (b) is the zero contour; (a) and (c) have
+none.
+(a) $d = 2$ with CGLMP amplitudes: one sign, range $+0.0090$ to $+1.7589$,
+single minor $+0.1768$.
+(b) $d = 3$ with CGLMP amplitudes: both signs, range $-0.5213$ to $+3.2010$,
+worst minor $-9.84\times10^{-3}$.
+(c) $d = 3$ with the non-circulant kernel $\exp[-(k-l)^2/2]$, which is totally
+positive: one sign again, range $+0.0058$ to $+1.9166$, worst minor
+$+7.17\times10^{-3}$. Panel (c) holds the number of branches at three and
+removes only the cyclic structure, which is why the figure has three panels.}
+\end{cliffordfigure}
+
+\ptitle{The nonlocal part of the flow is a local covariance}
+Both velocity components are affine in a local mean momentum,
+$v_1 = (1-at)\langle p_k\rangle + az_1$ and
+$v_2 = (1-at)\langle p_l\rangle + az_2$, where $a = t/4\sigma^2D$ is the
+spreading drift. Since $\partial\ln A_k/\partial z_1 = (tp_k - z_1)/D$ and
+$\partial\ln B_l/\partial z_2 = (tp_l - z_2)/D$, differentiating gives
+\begin{equation}
+  \frac{\partial v_1}{\partial z_2} = \frac{\partial v_2}{\partial z_1}
+  = \frac{(1-at)\,t}{D}\,\mathrm{Cov}_\pi(p_k, p_l),
+  \label{eqn:identity}
+\end{equation}
+\noindent and $1 - at = 4\sigma^4/(4\sigma^4 + t^2) > 0$, so the prefactor is
+strictly positive at every time. The apparatus enters only through that
+prefactor. Evaluated as a finite sum with nothing differentiated numerically,
+Eq.~(\ref{eqn:identity}) agrees with a central difference of the integrator's
+own velocity function to a relative $2.6\times10^{-8}$ over $864$ points at
+$d = 2, 3, 4$.
+
+\ptitle{The flow is curl-free, and monotonicity is one condition}
+A covariance is symmetric in its arguments, so the two off-diagonal entries in
+Eq.~(\ref{eqn:identity}) are not merely equal in sign but equal: the flow is
+curl-free. Measured against central differences of the two velocity components
+in the two coordinates, the curl is $2\times10^{-9}$ against a residual of
+$9.7\times10^{-9}$. Monotonicity is therefore one condition on one scalar field
+rather than two conditions that might disagree.
+
+\ptitle{Total positivity of the amplitude matrix is sufficient}
+The momenta $p_k$ increase in $k$ by construction, so
+$\mathrm{Cov}_\pi(p_k,p_l)$ is a covariance of two coordinates of the same
+bivariate law. The tilt $w_{kl}\mapsto w_{kl}A_kB_l$ multiplies by a factor of
+$k$ alone times a factor of $l$ alone, so each $2\times2$ minor of $\pi$ is a
+positive multiple of the same minor of $w$. Writing the covariance over two
+independent copies of the branch index and collecting terms,
+\begin{equation}
+  \begin{aligned}
+  \mathrm{Cov}_\pi(p_k,p_l) = \sum_{k<k'}\sum_{l<l'}
+    &(p_{k'}-p_k)(p_{l'}-p_l) \\[-4pt]
+    &\times(\pi_{kl}\pi_{k'l'}-\pi_{kl'}\pi_{k'l}),
+  \end{aligned}
+  \label{eqn:minors}
+\end{equation}
+a sum of those minors with positive coefficients. The conclusion is a case of a
+standard fact, reached also through stochastic orders: a bivariate law is totally
+positive of order two if and only if the conditional distribution of one
+coordinate given the other is increasing in the likelihood ratio order
+\cite[Theorem 13]{DuembgenESAIM2023}, and that order implies the usual stochastic
+order \cite[Remark 4]{DuembgenESAIM2023}. Hence if $w$ is totally positive of
+order two --- every
+$2\times2$ minor non-negative --- the coupling is non-negative everywhere on
+the plane at every time, the Jacobian is Metzler, and the flow is monotone. If
+$w$ is totally positive after reversing one index, the same holds with the
+sign reversed, which is monotonicity with respect to the other orthant.
+
+\ptitle{The same shape of condition is an active programme elsewhere}
+A positivity property deciding an order-preservation property of a flow is an
+active programme in control theory, where $k$-positivity of the variational
+system decides $k$-cooperativity \cite{WeissMargaliot2021} and the tools are
+compounds of the system matrix \cite{BarShalomTutorial2022}. The criterion above
+is not an instance of it: there the condition sits on the system's own Jacobian
+or its compounds, whereas $w$ is a kernel external to the dynamics, and the
+content here is exactly the passage from that kernel to the Jacobian's sign
+structure.
+
+\ptitle{At two outcomes the criterion is a single minor, and it retrodicts}
+At $d = 2$ there is one $2\times2$ minor, $w_{00}w_{11} - w_{01}w_{10}$, and
+the criterion reduces to its sign. For the
+Collins--Gisin--Linden--Massar--Popescu measurement \cite{CollinsPRL2002} at
+setting phase $\phi$ the minor is $f(0)^2 - f(1)^2$ with
+$f(0) = 1/16\sin^2(\pi\phi/2)$ and $f(1) = 1/16\cos^2(\pi\phi/2)$, positive
+exactly when $|\tan(\pi\phi/2)| < 1$, so it crosses zero once on the unit
+interval, at $\phi = 1/2$. Across $241$ sampled phases the sign of the minor
+predicts the sign of the coupling at every one, and the coupling vanishes
+identically at the crossing (Fig.~\ref{fig:criterion}). That is the
+cooperative-above, competitive-below behaviour of
+\cite{HeenanOrderStructure2026}, obtained here from total positivity rather
+than from the reduction, which locates what the earlier result was resting on.
+
+
+\begin{cliffordplate}
+\includegraphics[width=\columnwidth]{fig2-macmillan.pdf}
+\label{fig:criterion}
+\caption{The criterion against the behaviour, swept over the setting phase $\phi$ at
+$t = 0.10$. Both panels use a symmetric logarithmic vertical scale, since the
+quantities span three orders of magnitude across dimension and a linear scale
+renders the $d = 3$ and $d = 4$ curves in (a) as a flat line on the axis, which
+is the panel's content.
+(a) The worst $2\times2$ minor of $w$. The $d = 2$ minor crosses zero once, at
+$\phi = 1/2$, recovered from the sweep as $0.5000$ against the closed form; the
+$d = 3$ and $d = 4$ minors are negative at all $241$ sampled phases, ranging to
+$-1.11\times10^{-1}$ and $-6.23\times10^{-2}$.
+(b) The range of $\partial v_1/\partial z_2$ over the plane: the minimum drawn
+bold, since that is where the sign question lives, and the maximum drawn faint
+for context. Curves are labelled at the left edge, where the three minima are
+separated. The $d = 2$ band lies on one side of zero and changes
+side exactly where its minor changes sign. The $d = 4$ band straddles zero at
+all $241$ phases and the $d = 3$ band at $238$; the three exceptions are the
+extreme phases $\phi = 0.020, 0.024, 0.028$, where the joint is nearly diagonal
+and the minor is only $-6.6\times10^{-5}$ to $-1.3\times10^{-4}$, and where a
+$600^2$ grid over the populated region found no negative value.}
+\end{cliffordplate}
+
+\ptitle{Above two outcomes this measurement cannot meet the criterion}
+CGLMP's joint probabilities depend only on $(k - l) \bmod d$, so $w$ is a
+circulant, $w_{kl} = f((k-l)\bmod d)$. At $d = 3$ three of its nine minors are
+$f(0)^2 - f(1)f(2)$, $f(2)^2 - f(0)f(1)$ and $f(1)^2 - f(0)f(2)$, and the
+product of the three subtracted terms equals the product of the three leading
+terms. All three can be non-negative only if all three vanish, which forces
+$f(0) = f(1) = f(2)$. A circulant of unequal entries is therefore never totally
+positive of order two above $d = 2$, at any setting, and the same argument
+applies at every $d \geq 3$. The $d = 2$ case escapes because a two-cycle is
+its own reversal and there is one minor to satisfy.
+
+\ptitle{The coupling is measured taking both signs}
+Failing a sufficient condition settles nothing by itself, so the sign is
+measured. At $d = 3$ the coupling reaches $+3.2011$ at $(z_1,z_2) =
+(-0.100, +0.100)$ and $-0.5211$ at $(+2.369, -2.369)$, both at $t = 0.10$ and
+both six orders of magnitude above an eligibility floor set at one hundred
+times the measured residual between Eq.~(\ref{eqn:identity}) and a central
+difference; each is confirmed against that difference. At $d = 4$ the
+corresponding values are $+3.9975$ and $-2.2233$. No reversal of one coordinate
+makes the Jacobian Metzler, so the flow is not monotone at three or four
+outcomes per wing.
+
+
+\ptitle{A control locates the obstruction in the cyclic structure}
+The same numbers would appear if the cause were simply that there are more than
+two branches, so the two are separated by holding the branch count at three and
+replacing the circulant. The kernel $\exp[-(k-l)^2/2]$ restricted to
+$0 \leq k,l < 3$ is totally positive, and it gives a coupling that is
+non-negative everywhere, $+0.0058$ to $+1.9166$; its column reversal gives one
+that is non-positive everywhere (Fig.~\ref{fig:coupling}). Three outcomes per
+wing does not break monotonicity. The cyclic structure of the outcome relations
+does, and the criterion says why: a wrap-around is incompatible with a
+consistent ordering of the rows. The sign structure also survives $K$ from $1$
+to $100$ and $\sigma$ from $0.25$ to $4$, compared at the same stage of
+separation, $Kt/\sigma = 0.2$ and $1$. For the kernel a single sign at every
+scale is what Eq.~(\ref{eqn:minors}) requires; for the circulant, that both
+signs persist is measured.\footnote{Recomputed by central differences in code
+that shares nothing with the covariance form:
+\url{compute/crates/cglmp-guidance/tests/coupling_sign_circulant_and_totally_positive_kernel.rs},
+run log \url{runs/2026-12-02.log}. At the two scales where it was tried, before the branches separate,
+$Kt/\sigma \le 0.25$, the circulant's coupling has one sign.}
+
+\ptitle{Losing monotonicity removes an exclusion and does not establish chaos}
+A monotone flow is a constrained object: for autonomous systems the standard
+theory limits long-term behaviour severely, and in the plane each component of any
+solution is eventually increasing or decreasing
+\cite[Introduction and Section~3.4]{HirschSmithHandbook2005}. The flow here is
+non-autonomous, so those theorems do not apply to it as stated. The earlier result
+made the two-outcome flow monotone; what is obtained here is that the flow is not
+monotone above two outcomes. That is the
+removal of an exclusion and not the demonstration of anything positive. No
+Lyapunov exponent is computed here, and whether these trajectories are chaotic
+remains the question described at the outset, now without a structural argument
+settling it in advance.
+
+\ptitle{Scope}
+Three limits bound what is claimed. The criterion is sufficient and not
+necessary: a matrix failing it can still produce a fixed sign, and three
+sampled phases at $d = 3$ do exactly that (Fig.~\ref{fig:criterion}); the
+necessary condition is constancy of $\mathrm{sign}\,\mathrm{Cov}_\pi(p_k,p_l)$
+over the plane, which is not a property of $w$ alone, and stating it is open.
+The result is for one apparatus geometry, in which momenta are assigned
+linearly in the outcome index; an assignment that is not increasing in the index
+breaks the ordering of $p_k$ that Eq.~(\ref{eqn:minors}) uses. And every branch weight here is positive
+and every branch factor a Gaussian, so the density is strictly positive and
+this model has no nodes; the curl is zero by Eq.~(\ref{eqn:identity}) rather
+than by accident. Nothing obtained here bears on the literature on Bohmian
+chaos and on relaxation to equilibrium
+\cite{ValentiniPhysLettA1991a,ValentiniPhysLettA1991b}: a model with nodes is a
+different model rather than a longer run of this one. To our knowledge the criterion is not in the literature; the
+searches supporting that are recorded, and they do not cover vocabulary we did
+not guess.
+
+\section*{Tool and computational resource disclosure}
+The computations, the derivations, the literature searches and the drafting of
+this paper were carried out with Claude (Anthropic), an AI model, under the
+author's direction, in Rust (cargo workspace \texttt{compute/}), with every
+cited run's full output kept in the repository. The repository is \url{https://github.com/cliffordjheenan/beyond-quantum-correlations}, release v1.0; every path given in this paper is relative to it. The checks added in December 2026 and cited with run logs dated 2026-12-02 were run with Claude Opus~5.5.
+The results were re-examined in a referee check run by the same assistant,
+recorded in the repository (\texttt{review/}). The author directed the work
+and delegated the acceptance of each claim's statement to the assistant.
+Responsibility for the correctness of the arguments and results, and for the
+completeness and accuracy of the citations, rests with the author. No automated
+system is credited as an author.
+
+
+% The APS version's reference list, input as it stands, so the two editions
+% carry the same references in the same order. An eprint link is defined here
+% so that it swallows the line end after it in the bbl.
+\providecommand{\Eprint}[2]{\href{#1}{#2}\ignorespaces}
+\input{paper.bbl}
+\end{document}

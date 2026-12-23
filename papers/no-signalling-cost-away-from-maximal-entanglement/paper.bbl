@@ -1,0 +1,158 @@
+%apsrev4-2.bst 2019-01-14 (MD) hand-edited version of apsrev4-1.bst
+%Control: key (0)
+%Control: author (8) initials jnrlst
+%Control: editor formatted (1) identically to author
+%Control: production of article title (0) allowed
+%Control: page (0) single
+%Control: year (1) truncated
+%Control: production of eprint (0) enabled
+\begin{thebibliography}{10}%
+\makeatletter
+\providecommand \@ifxundefined [1]{%
+ \@ifx{#1\undefined}
+}%
+\providecommand \@ifnum [1]{%
+ \ifnum #1\expandafter \@firstoftwo
+ \else \expandafter \@secondoftwo
+ \fi
+}%
+\providecommand \@ifx [1]{%
+ \ifx #1\expandafter \@firstoftwo
+ \else \expandafter \@secondoftwo
+ \fi
+}%
+\providecommand \natexlab [1]{#1}%
+\providecommand \enquote  [1]{``#1''}%
+\providecommand \bibnamefont  [1]{#1}%
+\providecommand \bibfnamefont [1]{#1}%
+\providecommand \citenamefont [1]{#1}%
+\providecommand \href@noop [0]{\@secondoftwo}%
+\providecommand \href [0]{\begingroup \@sanitize@url \@href}%
+\providecommand \@href[1]{\@@startlink{#1}\@@href}%
+\providecommand \@@href[1]{\endgroup#1\@@endlink}%
+\providecommand \@sanitize@url [0]{\catcode `\\12\catcode `\$12\catcode
+  `\&12\catcode `\#12\catcode `\^12\catcode `\_12\catcode `\%12\relax}%
+\providecommand \@@startlink[1]{}%
+\providecommand \@@endlink[0]{}%
+\providecommand \url  [0]{\begingroup\@sanitize@url \@url }%
+\providecommand \@url [1]{\endgroup\@href {#1}{\urlprefix }}%
+\providecommand \urlprefix  [0]{URL }%
+\providecommand \Eprint [0]{\href }%
+\providecommand \doibase [0]{https://doi.org/}%
+\providecommand \selectlanguage [0]{\@gobble}%
+\providecommand \bibinfo  [0]{\@secondoftwo}%
+\providecommand \bibfield  [0]{\@secondoftwo}%
+\providecommand \translation [1]{[#1]}%
+\providecommand \BibitemOpen [0]{}%
+\providecommand \bibitemStop [0]{}%
+\providecommand \bibitemNoStop [0]{.\EOS\space}%
+\providecommand \EOS [0]{\spacefactor3000\relax}%
+\providecommand \BibitemShut  [1]{\csname bibitem#1\endcsname}%
+\let\auto@bib@innerbib\@empty
+%</preamble>
+\bibitem [{\citenamefont {Bohm}(1952)}]{BohmPhysRev1952}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {D.}~\bibnamefont
+  {Bohm}},\ }\bibfield  {title} {\bibinfo {title} {A suggested interpretation
+  of the quantum theory in terms of ``hidden'' variables. {I}},\ }\href
+  {https://doi.org/10.1103/PhysRev.85.166} {\bibfield  {journal} {\bibinfo
+  {journal} {Physical Review}\ }\textbf {\bibinfo {volume} {85}},\ \bibinfo
+  {pages} {166} (\bibinfo {year} {1952})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont
+  {Heenan}(2026{\natexlab{a}})}]{HeenanCostDimension2026}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {C.~J.}\ \bibnamefont
+  {Heenan}},\ }\bibfield  {title} {\bibinfo {title} {The cost of a
+  {P}opescu--{R}ohrlich box across dimension in pilot-wave theory}} (\bibinfo
+  {year} {2026}{\natexlab{a}}),\ \bibinfo {note} {preprint, 2026. In the
+  repository
+  \url{https://github.com/cliffordjheenan/beyond-quantum-correlations}, release
+  v1.0, \texttt{papers/cost-across-dimension/paper.pdf}}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Valentini}(1991)}]{ValentiniPhysLettA1991a}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Valentini}},\ }\bibfield  {title} {\bibinfo {title} {Signal-locality,
+  uncertainty, and the subquantum {H}-theorem. {I}},\ }\href
+  {https://doi.org/10.1016/0375-9601(91)90116-P} {\bibfield  {journal}
+  {\bibinfo  {journal} {Physics Letters A}\ }\textbf {\bibinfo {volume}
+  {156}},\ \bibinfo {pages} {5} (\bibinfo {year} {1991})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Valentini}(2002)}]{ValentiniPhysLettA2002}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Valentini}},\ }\bibfield  {title} {\bibinfo {title} {Signal-locality in
+  hidden-variables theories},\ }\href
+  {https://doi.org/10.1016/S0375-9601(02)00438-3} {\bibfield  {journal}
+  {\bibinfo  {journal} {Physics Letters A}\ }\textbf {\bibinfo {volume}
+  {297}},\ \bibinfo {pages} {273} (\bibinfo {year} {2002})},\ \Eprint
+  {https://arxiv.org/abs/quant-ph/0106098v2} {arXiv:quant-ph/0106098v2}
+  \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Clauser}\ \emph {et~al.}(1969)\citenamefont
+  {Clauser}, \citenamefont {Horne}, \citenamefont {Shimony},\ and\
+  \citenamefont {Holt}}]{ClauserPhysRevLett1969}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.~F.}\ \bibnamefont
+  {Clauser}}, \bibinfo {author} {\bibfnamefont {M.~A.}\ \bibnamefont {Horne}},
+  \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Shimony}},\ and\ \bibinfo
+  {author} {\bibfnamefont {R.~A.}\ \bibnamefont {Holt}},\ }\bibfield  {title}
+  {\bibinfo {title} {Proposed experiment to test local hidden-variable
+  theories},\ }\href {https://doi.org/10.1103/PhysRevLett.23.880} {\bibfield
+  {journal} {\bibinfo  {journal} {Physical Review Letters}\ }\textbf {\bibinfo
+  {volume} {23}},\ \bibinfo {pages} {880} (\bibinfo {year} {1969})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Heenan}(2026{\natexlab{b}})}]{HeenanPRBox2026}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {C.~J.}\ \bibnamefont
+  {Heenan}},\ }\bibfield  {title} {\bibinfo {title} {The relative-entropy cost
+  of a {P}opescu--{R}ohrlich box in pilot-wave theory}} (\bibinfo {year}
+  {2026}{\natexlab{b}}),\ \bibinfo {note} {preprint, 2026. In the repository
+  \url{https://github.com/cliffordjheenan/beyond-quantum-correlations}, release
+  v1.0, \texttt{papers/pr-box-cost/paper.pdf}}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont
+  {Heenan}(2026{\natexlab{c}})}]{HeenanOrderStructure2026}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {C.~J.}\ \bibnamefont
+  {Heenan}},\ }\bibfield  {title} {\bibinfo {title} {The order structure of the
+  two-particle guidance flow}} (\bibinfo {year} {2026}{\natexlab{c}}),\
+  \bibinfo {note} {preprint, 2026. In the repository
+  \url{https://github.com/cliffordjheenan/beyond-quantum-correlations}, release
+  v1.0, \texttt{papers/guidance-order-structure/paper.pdf}}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Popescu}\ and\ \citenamefont
+  {Rohrlich}(1994)}]{PopescuFoundPhys1994}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Popescu}}\ and\ \bibinfo {author} {\bibfnamefont {D.}~\bibnamefont
+  {Rohrlich}},\ }\bibfield  {title} {\bibinfo {title} {Quantum nonlocality as
+  an axiom},\ }\href {https://doi.org/10.1007/BF02058098} {\bibfield  {journal}
+  {\bibinfo  {journal} {Foundations of Physics}\ }\textbf {\bibinfo {volume}
+  {24}},\ \bibinfo {pages} {379} (\bibinfo {year} {1994})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Collins}\ \emph {et~al.}(2002)\citenamefont
+  {Collins}, \citenamefont {Gisin}, \citenamefont {Linden}, \citenamefont
+  {Massar},\ and\ \citenamefont {Popescu}}]{CollinsPRL2002}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {D.}~\bibnamefont
+  {Collins}}, \bibinfo {author} {\bibfnamefont {N.}~\bibnamefont {Gisin}},
+  \bibinfo {author} {\bibfnamefont {N.}~\bibnamefont {Linden}}, \bibinfo
+  {author} {\bibfnamefont {S.}~\bibnamefont {Massar}},\ and\ \bibinfo {author}
+  {\bibfnamefont {S.}~\bibnamefont {Popescu}},\ }\bibfield  {title} {\bibinfo
+  {title} {Bell inequalities for arbitrarily high-dimensional systems},\ }\href
+  {https://doi.org/10.1103/PhysRevLett.88.040404} {\bibfield  {journal}
+  {\bibinfo  {journal} {Physical Review Letters}\ }\textbf {\bibinfo {volume}
+  {88}},\ \bibinfo {pages} {040404} (\bibinfo {year} {2002})},\ \bibinfo {note}
+  {arXiv:quant-ph/0106024v2; equation numbers are cited from this
+  version}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Brunner}\ \emph {et~al.}(2008)\citenamefont
+  {Brunner}, \citenamefont {Gisin}, \citenamefont {Popescu},\ and\
+  \citenamefont {Scarani}}]{BrunnerPRA2008}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {N.}~\bibnamefont
+  {Brunner}}, \bibinfo {author} {\bibfnamefont {N.}~\bibnamefont {Gisin}},
+  \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Popescu}},\ and\ \bibinfo
+  {author} {\bibfnamefont {V.}~\bibnamefont {Scarani}},\ }\bibfield  {title}
+  {\bibinfo {title} {Simulation of partial entanglement with nonsignaling
+  resources},\ }\href {https://doi.org/10.1103/PhysRevA.78.052111} {\bibfield
+  {journal} {\bibinfo  {journal} {Physical Review A}\ }\textbf {\bibinfo
+  {volume} {78}},\ \bibinfo {pages} {052111} (\bibinfo {year}
+  {2008})}\BibitemShut {NoStop}%
+\end{thebibliography}%

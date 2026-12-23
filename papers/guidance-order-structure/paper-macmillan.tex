@@ -1,0 +1,427 @@
+% paper-macmillan.tex -- a reading edition of paper.tex, set after Macmillan's
+% mathematical books of the 1870s with the clifford package (clifford.sty,
+% paper-ground.jpg and paper-grain.png beside it; the researcher plugin's
+% macmillan skill). The text, numbers, date and references are those of
+% paper.tex; only the setting differs. The paper of record is paper.pdf, the
+% APS (REVTeX) version.
+% The figures (fig1-macmillan.pdf and so on) are the paper's own figure scripts run
+% unchanged with a transparent ground, so that they sit on the paper texture.
+% Build: tectonic -X compile paper-macmillan.tex
+\documentclass[10pt]{article}
+\usepackage{amsmath}
+\usepackage{clifford}
+\setrunninghead{The two-particle guidance flow}
+\usepackage[numbers,sort]{natbib}
+% The measure is narrow and lines shrink; TeX's default \medmuskip may shrink
+% to nothing. Half of it is kept.
+\medmuskip=4mu plus 2mu minus 2mu
+% \ptitle{...} names a paragraph's topic in the source and prints nothing.
+\newcommand{\ptitle}[1]{}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+% The licence note, set as the title footnote with a symbol rather than a number.
+\newcommand{\licencenote}{\copyright{} 2026 Clifford James Heenan. This work is licensed under a
+Creative Commons Attribution 4.0 International License,
+\url{https://creativecommons.org/licenses/by/4.0/}.}
+
+\begin{document}
+
+\title{The order structure of the two-particle guidance flow}
+
+\author{Clifford James Heenan{\normalfont\textsuperscript{*}}\\[0.2\baselineskip]{\normalfont\small Independent}}
+
+\date{2 December 2026\\[0.6\baselineskip]
+\textit{A reading edition, set after Macmillan's mathematical books of the 1870s;
+the paper of record is the APS version.}}
+
+\maketitle
+{\renewcommand{\thefootnote}{*}\footnotetext{\licencenote}}
+
+\begin{abstract}
+Whether de Broglie--Bohm trajectories are ordered or chaotic is settled in
+practice by integrating them and measuring a Lyapunov exponent. For two
+spin-half particles in a singlet, each confined to the deflection axis of its
+own Stern--Gerlach magnet, we give a structural answer instead. The two
+measurement settings enter the guidance field only through the single scalar
+$\tau = \tan^{2}(\theta/2)$, and enter it M\"obius-linearly, so the field at
+three settings determines it at every other. Differentiating in $\tau$, all
+but one term cancels, and the response of each wing carries the sign of the
+\emph{other} particle's coordinate. The same expansion applied to the
+off-diagonal entries of the Jacobian leaves both carrying the sign of
+$-\cos\theta$ everywhere on the configuration plane: the Jacobian is Metzler,
+the flow satisfies the Kamke condition, and it is monotone. At
+$\theta = \pi/2$ that factor vanishes and the flow decouples exactly into two
+independent one-particle flows, so the nonlocality is not a permanent feature
+of the dynamics but switches off at orthogonal settings. The nesting of the outcome level sets in the setting difference is derived,
+for magnets of equal strength, by a comparison theorem. The direction in which
+one wing responds to a setting is fixed by which side of the origin the
+distant particle occupies, and that is this model's nonlocality in closed
+form.
+\end{abstract}
+
+
+\ptitle{Order and chaos are decided by integration, and need not be}
+Whether the trajectories of a de Broglie--Bohm system are ordered or chaotic is
+decided, in the literature that studies it, by integrating them and measuring a
+Lyapunov characteristic number. The mechanism is understood: chaos is generated
+near the moving nodal points of the guiding wave function, and the distinction
+between ordered and chaotic trajectories turns on how closely a trajectory
+approaches them \cite{EfthymiopoulosJPhysA2007,ContopoulosRegChaosDyn2020}. For
+two entangled qubits this has been carried out in detail, with the critical
+points of the flow located and the Lyapunov number measured against the degree
+of entanglement, in order to find why some trajectories are ordered
+\cite{TzemosArXiv2025}. The question matters beyond dynamics, because ordered
+trajectories obstruct relaxation to the Born rule: where they dominate, an
+arbitrary initial distribution will not in general approach $|\psi|^{2}$
+\cite{ContopoulosRegChaosDyn2020}. Here we give, for two spin-half particles
+measured by Stern--Gerlach magnets, a model whose density has no nodes, a
+criterion that is checkable from the branch structure without integrating
+anything; the two approaches do not meet on a common system.
+
+\ptitle{The model}
+Two spin-half particles are each confined to one spatial coordinate, the
+deflection axis of the particle's own Stern--Gerlach magnet, so the
+configuration space is the plane $(z_1,z_2)$ and the wave function is a
+four-component spinor field on it; trajectories for a singlet in a double
+Stern--Gerlach experiment were computed by Dewdney, Holland and Kyprianidis
+\cite{DewdneyJPhysA1987}, and Bell experiments have been analysed in this
+configuration-space form \cite{DartoisArXiv2026}. The spin state is the singlet. Alice's
+magnet measures along a direction at angle $a$ and Bob's at angle $b$;
+expanding the singlet in the product eigenbasis of those directions gives four
+real amplitudes $c_{s_1 s_2}$ with
+\begin{equation}
+  \begin{aligned}
+    |c_{++}|^2 &= |c_{--}|^2 = \tfrac{1}{2}\sin^2(\theta/2), \\
+    |c_{+-}|^2 &= |c_{-+}|^2 = \tfrac{1}{2}\cos^2(\theta/2),
+  \end{aligned}
+  \label{eqn:amps}
+\end{equation}
+where $\theta = a-b$. The magnet is idealised as an impulse giving the branch
+with local spin eigenvalue $s$ a mean momentum $sk$, after which each branch is
+a freely spreading Gaussian packet. Configurations are guided by
+$v_j = \operatorname{Im}(\psi^{\dagger}\partial_j \psi)/(\psi^{\dagger}\psi)$
+with $\hbar = m = 1$, and the outcome of each wing is the sign of its final
+coordinate \cite{BohmPhysRev1952}.
+
+\ptitle{The branch cross terms vanish, and the field is a weighted average}
+Because the spin states of the two wings are orthonormal in the product
+eigenbasis of the measured directions, and the spatial gradient does not act on
+the spin factors, every branch cross term vanishes identically in both
+$\psi^{\dagger}\psi$ and $\operatorname{Im}(\psi^{\dagger}\partial_j\psi)$.
+Writing $G_{s_1 s_2}$ for the branch Gaussians and $m^{(j)}_{s_1 s_2}$ for the
+per-branch velocities, neither of which depends on the settings,
+\begin{equation}
+  v_j = \frac{\sum_{s_1 s_2} |c_{s_1 s_2}|^2 G_{s_1 s_2} m^{(j)}_{s_1 s_2}}
+             {\sum_{s_1 s_2} |c_{s_1 s_2}|^2 G_{s_1 s_2}},
+  \label{eqn:average}
+\end{equation}
+a weighted average of four fixed velocities whose weights carry the whole
+dependence on the settings. The branch Gaussians factorise,
+$G_{s_1 s_2} = f_{s_1}(z_1) g_{s_2}(z_2)$, because each branch is a product of
+one packet per particle.
+
+\ptitle{Two amplitude classes make the field M\"obius in a single scalar}
+By Eq.~(\ref{eqn:amps}) the four squared amplitudes take only two distinct
+values, $\alpha^2 = \tfrac{1}{2}\cos^2(\theta/2)$ and
+$\beta^2 = \tfrac{1}{2}\sin^2(\theta/2)$. Grouping the four terms of
+Eq.~(\ref{eqn:average}) into those two classes and dividing numerator and
+denominator by $\alpha^2$,
+\begin{equation}
+  v_j(z,t;\theta) = \frac{\tau A_j(z,t) + B_j(z,t)}{\tau\, C(z,t) + D(z,t)},
+  \qquad \tau = \tan^2(\theta/2),
+  \label{eqn:mobius}
+\end{equation}
+with $A_j, B_j, C, D$ independent of the settings and
+$D = f_+ g_- + f_- g_+ > 0$ everywhere as a sum of Gaussians, so the map never
+degenerates. The settings therefore enter the guidance field through one
+scalar, M\"obius-linearly. That scalar is better taken as
+\begin{equation}
+  c = -\cos\theta \in [-1,1], \qquad \tau = \frac{1+c}{1-c},
+  \label{eqn:cparam}
+\end{equation}
+in which the squared amplitudes are \emph{linear},
+$\alpha^2 = (1-c)/4$ and $\beta^2 = (1+c)/4$. Since $\tau$ is itself a
+M\"obius function of $c$, and a M\"obius function of a M\"obius function is
+M\"obius, the field is equally M\"obius in $c$:
+$v_j = [\,c(A_j - B_j) + (A_j + B_j)\,]/[\,c(C-D) + (C+D)\,]$. Everything
+below runs through $c$: it is bounded, the amplitudes are linear in it, its
+sign fixes which quadrants attract, and its magnitude is the strength of the
+drift across the axes.
+
+\ptitle{Three settings determine the field at every other}
+A M\"obius map has three free parameters, so Eq.~(\ref{eqn:mobius}) is a
+falsifiable statement rather than a restatement: the field at three values of
+$\tau$ fixes it everywhere. Fitting $(A,B,C)$ with $D=1$ from
+$\tau \in \{0.041, 0.376, 2.426\}$ and predicting at
+$\tau \in \{0.133, 0.959, 12.975\}$, over $150$ combinations of position, time
+and component, gives a worst absolute error of $1.005\times10^{-12}$ against a
+field of magnitude $9.670588$; the last test point lies five times outside the
+fit range, so this is extrapolation. The same check in $c$, fitting at
+$c \in \{-0.8, -0.1, 0.5\}$ and predicting at $\{-0.45, 0.15, 0.9\}$, gives
+$5.489\times10^{-13}$, and the amplitudes agree with their linear forms in $c$
+to $1.11\times10^{-16}$.
+
+\begin{cliffordplate}
+  \includegraphics[width=\columnwidth]{fig1-macmillan.pdf}
+  \caption{The two sign results on the configuration plane, at $t = 0.25$ with
+  $k = 10$, so the branch centres lie at $\pm 2.5$ and the window contains both
+  packets and the overlap between them. Colour is signed, scaled by the signed
+  cube root of the magnitude so that sign rather than size is legible; dashed
+  lines mark the axes. (a) and (b): the parametric drive
+  $\partial v_j/\partial\tau$ at $\tau = 1$. Its sign changes across
+  $z_2 = 0$ in (a) and across $z_1 = 0$ in (b) --- each wing's response to the
+  setting is signed by the \emph{other} particle's coordinate,
+  Eq.~(\ref{eqn:drive}). (c) and (d): the off-diagonal Jacobian entry
+  $\partial v_1/\partial z_2$ at $\theta = 60^\circ$ and $120^\circ$, either
+  side of $\pi/2$. Its sign is uniform over the whole plane in each panel and
+  reverses between them, which is the Metzler property of
+  Eq.~(\ref{eqn:offdiag}); the measured ranges are $[-12.118, 0]$ and
+  $[0, +12.118]$. Emitted by
+  \texttt{crates/bohm-chsh/tests/sign\_structure\_figure.rs}, which checks every
+  cell against the closed forms before writing: $61{,}462$ of $61{,}462$ sign
+  checks agree, against a null of one half. Central differences at
+  $h = 10^{-4}$, roundoff about $2\times10^{-11}$, cells below a magnitude of
+  $10^{-6}$ excluded from the check because the sign of a derivative smaller
+  than its own estimator noise is not a sign.}
+  \label{fig:signs}
+\end{cliffordplate}
+
+\ptitle{The response of one wing is signed by the other's coordinate}
+Differentiating Eq.~(\ref{eqn:mobius}) gives
+$\partial v_j/\partial\tau = (A_j D - B_j C)/(\tau C + D)^2$, whose sign does
+not depend on $\tau$ and is fixed by the numerator alone. Expanding that
+numerator with the factorisation $G_{s_1 s_2} = f_{s_1} g_{s_2}$, the terms in
+$f_+^2$ and $f_-^2$ cancel identically and
+\begin{equation}
+  A_1 D - B_1 C = f_+ f_- \,(P_+ - P_-)\,(g_+^2 - g_-^2),
+  \label{eqn:drive}
+\end{equation}
+where $P_\pm$ are the per-branch velocities on the first axis. Each factor has
+a known sign: $f_+ f_- > 0$; $P_+ - P_- = 2k\,[1 - t^2/(4\sigma^4 + t^2)] > 0$
+for all $t$; and $g_\pm = \exp[-(z_2 \mp kt)^2/2d]$, so $g_+^2 - g_-^2$ carries
+the sign of $z_2$.
+
+\ptitle{This is the nonlocality, in closed form}
+Hence $\partial v_1/\partial\tau$ carries the sign of $z_2$, and by exchanging
+the axes $\partial v_2/\partial\tau$ carries the sign of $z_1$, exactly,
+everywhere the field is defined and at every $\tau$ and $t>0$. Measured at
+$9950$ sampled points with the other coordinate at least $0.1$ from its axis,
+agreement is $9950$ of $9950$ against a null of one half. What is familiar in
+pilot-wave theory is that the guidance field depends on the distant
+configuration. What Eq.~(\ref{eqn:drive}) adds is the direction of that
+dependence: whether a wing is driven outward or inward as the setting
+difference grows is fixed by which side of the origin the \emph{distant}
+particle occupies.
+
+\ptitle{The off-diagonal Jacobian carries a single trigonometric sign}
+Applied to the off-diagonal entries of the Jacobian, the same cancellation
+leaves a single trigonometric factor and nothing else. Since $v_1$ depends on
+$z_2$ only through $g_\pm$, write
+$X = f_+(\beta^2 g_+ + \alpha^2 g_-)$ and
+$Y = f_-(\beta^2 g_- + \alpha^2 g_+)$, so that
+\begin{equation}
+  \frac{\partial v_1}{\partial z_2}
+    = (P_+ - P_-)\,\frac{X'Y - XY'}{(X+Y)^2},
+  \label{eqn:offdiagform}
+\end{equation}
+\noindent with the prime a $z_2$-derivative. Expanding, the cross terms in
+$\alpha^2\beta^2$ cancel and
+\begin{equation}
+  X'Y - XY' = f_+ f_- \,(\beta^4 - \alpha^4)\, g_+ g_- \,\frac{2kt}{d}.
+  \label{eqn:offdiag}
+\end{equation}
+Every factor but one is strictly positive for $t>0$, and
+$\beta^4 - \alpha^4 = (\beta^2-\alpha^2)(\beta^2+\alpha^2) =
+-\tfrac{1}{4}\cos\theta$.
+
+\ptitle{The Jacobian is Metzler and the flow is monotone}
+Both off-diagonal entries of the Jacobian therefore carry the sign of
+$-\cos\theta$, as Fig.~\ref{fig:signs} shows: the same sign as each other, constant over the whole
+configuration plane at fixed $\theta$, and reversing at $\theta = \pi/2$, where
+both vanish identically. There the decoupling is exact rather than linear: at
+$\theta = \pi/2$ all four squared amplitudes equal $1/4$, so numerator and
+denominator of Eq.~(\ref{eqn:average}) both factorise and the factor
+$(g_+ + g_-)$ cancels, leaving
+$v_1 = (f_+ P_+ + f_- P_-)/(f_+ + f_-)$, a function of $z_1$ and $t$ alone.
+Swept over $z_2$ at fixed $z_1$ and $t$, $v_1$ varies by
+$1.15\times10^{-14}$ at $\theta = \pi/2$ against spreads of order the field
+itself, between $3$ and $20$, at every other angle tested. The nonlocality of
+this flow is therefore not a permanent feature of it: it switches off
+identically at orthogonal settings, which is where the equilibrium correlation
+$-\cos\theta$ also vanishes. Measured over
+fifteen angles, three times and a grid of positions, agreement with
+$\operatorname{sign}(-\cos\theta)$ is $11492$ of $11492$, and the two entries
+agree with each other at $5746$ of $5746$. Off-diagonal entries of one sign is
+the Kamke--M\"uller condition: a matrix whose off-diagonal entries share a sign
+is Metzler up to a reversal of one coordinate, and non-negative off-diagonal
+Jacobian entries hold if and only if the flow is monotone with respect to the
+corresponding orthant \cite{SootlaArXiv2015}. The flow is therefore monotone,
+cooperative for $\theta > \pi/2$ and competitive below it, in the terminology
+of the standard treatment \cite[Section~3.3]{HirschSmithHandbook2005}.
+
+
+
+\ptitle{Nesting is a single-crossing condition}
+The outcome level sets are the sublevel sets of a single scalar field on the
+configuration plane, and nesting is a consequence of that rather than a
+property to be checked. Writing $p_c$ for the product of the two outcomes at
+parameter $c$ and $S_c = \{z : p_c(z) = +1\}$, suppose each configuration
+carries a threshold $c^*(z)$ with $p_c(z) = -1$ below it and $+1$ above. Then
+\begin{equation}
+  S_c = \{\, z : c^*(z) < c \,\},
+  \label{eqn:sublevel}
+\end{equation}
+and sublevel sets of any function are nested by construction. So nesting for
+every pair of settings is equivalent to $c^*$ being single-valued, which is a
+condition on each configuration separately.
+Nesting for all pairs holds if and only if
+$\{|\theta| : p_\theta(z)=+1\}$ is an up-set for each $z$, if and only if
+$p_\theta(z)$ is $-1$ on an initial segment and $+1$ after it, if and only if
+there is at most one crossing. Each step is immediate from the definitions, and
+the value of the equivalence is that a claim about pairs of angles becomes a
+claim about single configurations.
+
+\ptitle{The sign of $c$ fixes which quadrants attract}
+The sign of $c$ fixes which pair of quadrants the flow cannot leave, and that
+is the mechanism behind the nesting. On $z_2 = 0$ the two branch Gaussians of the second particle are
+equal, and with $Q_- = -Q_+$ the numerator collapses to
+$g\,Q_+(\beta^2-\alpha^2)(f_+-f_-)$ against a denominator
+$\tfrac{1}{2}g(f_++f_-)$, so
+\begin{equation}
+  v_2(z_1,0,t) = c\,Q_+ \,\frac{f_+ - f_-}{f_+ + f_-},
+  \label{eqn:axis}
+\end{equation}
+using $\beta^2-\alpha^2 = c/2$. With $Q_+>0$ and $f_+-f_-$ carrying the sign
+of $z_1$, the direction in which a trajectory crosses an axis is
+$\operatorname{sign}(c)$ times the sign of the \emph{other} coordinate;
+measured, $4224$ of $4224$. For $c>0$ the flow therefore enters the two
+correlated quadrants through every boundary point and cannot leave them, and
+for $c<0$ the two anticorrelated quadrants are invariant instead: of $980$
+trajectories launched in the quadrants this makes invariant, none escaped,
+while $384$ of $980$ escaped the others. Since $c$ changes sign exactly once as
+$\theta$ sweeps $0$ to $\pi$, the attracting pair switches exactly once.
+This is consistent with the nesting but does not by itself imply it, since it
+holds at each setting separately and compares no two; the argument that follows
+does.
+
+\ptitle{Single crossing is derived}
+Single crossing follows from a comparison theorem. With $c = \tanh J$ the
+squared amplitudes are $(1 + c\,s_1 s_2)/4 \propto e^{J s_1 s_2}$, and
+expanding the branch Gaussians leaves, up to a factor common to all four
+branches, $e^{h_1 s_1 + h_2 s_2}$ with $h_j = k t z_j/d$. The weights of
+Eq.~(\ref{eqn:average}) are therefore the Boltzmann weights of two Ising spins
+with coupling $J$ in local fields $h_1, h_2$, and
+$v_j = k(1 - a t)\langle s_j\rangle + a z_j$ with $a = t/(4\sigma^2 d)$. In the
+diagonal coordinates $X = z_1 + z_2$ and $Y = z_1 - z_2$, with $\kappa = kt/d$
+and $Z = e^{J}\cosh\kappa X + e^{-J}\cosh\kappa Y$,
+\begin{equation}
+  \begin{aligned}
+  X' &= aX + 2k(1-at)\,e^{J}\sinh(\kappa X)/Z, \\
+  Y' &= aY + 2k(1-at)\,e^{-J}\sinh(\kappa Y)/Z.
+  \end{aligned}
+  \label{eqn:diagonals}
+\end{equation}
+Each right-hand side carries the sign of its own variable, so both diagonals
+are invariant and $p_c = \operatorname{sign}(|X_T| - |Y_T|)$. On $x = |X| > 0$,
+$y = |Y| > 0$ the cross derivatives $\partial x'/\partial y$ and
+$\partial y'/\partial x$ are non-positive, $x'$ increases and $y'$ decreases
+with $J$, so the field of $(x, -y, J)$, with $J' = 0$, satisfies the
+Kamke--M\"uller condition and its flow preserves the orthant order
+\cite[Section~3.1, Theorem~3.2]{HirschSmithHandbook2005}. Hence
+$|X_T| - |Y_T|$ is nondecreasing in $J$, and so in $c$: every configuration off
+the two diagonals, which carry no Born measure, has at most one threshold, and
+Eq.~(\ref{eqn:sublevel}) holds. The argument uses equal impulses on the two
+wings and nothing about $k$, $\sigma$ or $T$.
+
+\ptitle{Single crossing measured on every configuration}
+The derivation is corroborated by measurement, two ways, and in each the
+argument is the rate at which the exceptional set shrinks rather than its value. Bisecting for $c^*$ at every
+cell of a $400^2$ grid over a ladder in $c$, $140{,}558$ of $160{,}000$
+configurations carry exactly one threshold and those carrying two hold Born
+measure $1.58\times10^{-3}$. Independently, counting sign changes of $p_\theta$
+across a forty-nine-angle ladder in $\theta$ gives $1.601\times10^{-3}$ at
+$800$ points per axis, which falls from the value at $400$ by a factor of
+$1.830$, and by $2.002$ with the degenerate endpoint $\theta=0$ excluded. The
+two figures are taken at different resolutions and over different ladders and
+are not directly comparable; what they share is that each population shrinks as
+the grid refines. The configurations whose threshold the ladder does not
+resolve behave the same way. They sit at setting differences approaching zero,
+where the four branches nearly coincide, and their measure falls by $1.94$
+between $N=200$ and $N=400$. Against the factor of $2$ that a one-dimensional
+locus predicts, both exceptional populations are therefore boundaries whose
+measure vanishes with the grid rather than features of the field, so $c^*$ is
+single-valued in the continuum and Eq.~(\ref{eqn:sublevel}) holds without
+qualification. This is a stronger test than checking nesting on sampled pairs
+of angles, because the equivalence licenses testing every configuration rather
+than every pair.
+
+\ptitle{Where the marginals are free}
+The same parity that underlies the order structure fixes where the wings'
+marginals sit at one half without constraint. Reflection through the origin
+carries the branch centred at $(s_1 kt, s_2 kt)$ onto the branch
+$(-s_1,-s_2)$, so the density is parity-even exactly when
+$|c_{++}|^2 = |c_{--}|^2$ and $|c_{+-}|^2 = |c_{-+}|^2$. For the partially
+entangled state $\cos\alpha\,|{+}{-}\rangle - \sin\alpha\,|{-}{+}\rangle$ both
+conditions hold at $\alpha = \pi/4$ for every setting pair. Away from it,
+expanding the amplitudes gives $c_{++} \mp c_{--}$ proportional to
+$(\cos\alpha \mp \sin\alpha)\sin((a+b)/2)$ and
+$(\cos\alpha + \sin\alpha)\sin((b-a)/2)$, and $c_{+-} \pm c_{-+}$ proportional to
+$(\cos\alpha - \sin\alpha)\cos((a+b)/2)$ and
+$(\cos\alpha + \sin\alpha)\cos((a-b)/2)$, so both conditions hold together only
+when $a, b \in \{\pi/2, 3\pi/2\}$: both magnets along the axis perpendicular to
+the state's quantisation axis. There every correlator is $\pm\sin 2\alpha$ with
+a local sign pattern, so the quantum value is at most $2\sin 2\alpha \le 2$.
+Consistently, a search over all arrangements on a seventy-two-point setting
+grid finds exactly one whose four branch densities are all parity-even; it carries two vanishing
+setting differences and reaches only $|S| = 1.931852$, below the local bound of
+two. At maximal entanglement, $6{,}533{,}136$ arrangements survive and reach
+$2\sqrt{2}$ \cite{CirelsonLettMathPhys1980,ClauserPhysRevLett1969}.
+
+\ptitle{Scope}
+The flow here is non-autonomous, the branch geometry is specific to two
+outcomes per wing, and nothing here is a claim about relaxation. The derivation
+of nesting uses magnets of equal strength on the two wings; with unequal
+impulses the diagonals are no longer invariant, and single crossing is measured
+only, with no configuration of $1600$ crossing twice at an impulse ratio of
+$2.5$. The flow is
+non-autonomous because the branch packets separate in time, so it is a monotone process rather
+than a monotone semiflow, and the convergence theorems available for autonomous
+monotone systems are not invoked \cite[Section~3.4]{HirschSmithHandbook2005}.
+The results are
+derived for the four-Gaussian branch geometry of an impulsive Stern--Gerlach
+measurement on a singlet, and their generality beyond it is open; the
+two-amplitude-class structure that yields Eq.~(\ref{eqn:mobius}) in particular
+is a feature of two outcomes per wing and does not survive to higher dimension.
+Taking the joint probabilities of Collins \emph{et al.}\
+\cite{CollinsPRL2002} for $d$ outcomes per wing, the squared amplitudes depend
+on the settings through the single scalar $\phi = \alpha_a + \beta_b$ and take
+exactly $d$ distinct values, so the field is a ratio of forms affine in $d-1$
+ratios. At $d=2$ the single ratio is $\tan^{2}(\pi\phi/2)$, which is $\tau$;
+at $d=3$ there are two ratios and the cross-ratios of four matched values
+differ by $4.97\times10^{-2}$, so neither is a M\"obius function of the other.
+What generalises is the weaker statement that $2d-1$ samples determine the
+field, which is three only at $d=2$. And nothing here is a claim about relaxation: monotonicity
+constrains a flow, but the inference from that constraint to the presence or
+absence of relaxation to the Born rule
+\cite{ValentiniPhysLettA1991a,ValentiniPhysLettA1991b,TowlerProcRSocA2012} requires the autonomous
+theory that the first limitation withholds.
+
+\section*{Tool and computational resource disclosure}
+The computations, the derivations, the literature searches and the drafting of
+this paper were carried out with Claude (Anthropic), an AI model, under the
+author's direction, in Rust (cargo workspace \texttt{compute/}), with every
+cited run's full output kept in the repository. The repository is \url{https://github.com/cliffordjheenan/beyond-quantum-correlations}, release v1.0; every path given in this paper is relative to it. The proofs stated as such are checked in Lean~4 (v4.36.0) with Mathlib (tag v4.36.0, commit \texttt{fc4f59e}) (\texttt{compute/lean/}, file \texttt{GuidanceAlgebra.lean}).
+The results were re-examined in a referee check run by the same assistant,
+recorded in the repository (\texttt{review/}). The author directed the work
+and delegated the acceptance of each claim's statement to the assistant.
+Responsibility for the correctness of the arguments and results, and for the
+completeness and accuracy of the citations, rests with the author. No automated
+system is credited as an author.
+
+
+% The APS version's reference list, input as it stands, so the two editions
+% carry the same references in the same order. An eprint link is defined here
+% so that it swallows the line end after it in the bbl.
+\providecommand{\Eprint}[2]{\href{#1}{#2}\ignorespaces}
+\input{paper.bbl}
+\end{document}
