@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 title: "The cost of beyond-quantum correlations in pilot-wave theory"
 type: software
-version: "1.2.1"
+version: "1.2.2"
 repository-code: "https://github.com/cliffordjheenan/beyond-quantum-correlations"
 authors:
   - family-names: Heenan
@@ -18,3 +18,12 @@ keywords:
   - Popescu-Rohrlich box
   - Bell inequalities
   - relative entropy
+references:
+  - type: article
+    title: "The relative-entropy cost of a Popescu–Rohrlich box in pilot-wave theory"
+    authors:
+      - family-names: Heenan
+        given-names: Clifford James
+        orcid: "https://orcid.org/0009-0002-6449-3302"
+    date-released: "2026-12-23"
+    doi: "10.5281/zenodo.25555142"

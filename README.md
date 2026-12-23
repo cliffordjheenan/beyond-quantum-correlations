@@ -20,7 +20,8 @@ Clifford James Heenan, ORCID [0009-0002-6449-3302](https://orcid.org/0009-0002-6
 Each folder holds the LaTeX source, the built PDF, the references, and each figure's script with the data it plots;
 `paper.json` (title, author, abstract); `literature.md`, the draft-time literature pass; `references-checked.md`, each
 reference resolved against its record; and `zenodo-record.md`, the text of the paper's archive record. This is release
-v1.2.1: v1.2, whose notes are `papers/RELEASE-NOTES-v1.2.md`, with the DOI of `pr-box-cost` added, those of v1.1 `papers/RELEASE-NOTES-v1.1.md`, and those of v1.0,
+v1.2.2: v1.2, whose notes are `papers/RELEASE-NOTES-v1.2.md`, with the DOI of `pr-box-cost` added here and in `CITATION.cff` and the count of
+claims corrected; the papers are those of v1.2. The notes of v1.1 are `papers/RELEASE-NOTES-v1.1.md`, and those of v1.0,
 which the papers cite, `papers/RELEASE-NOTES-v1.0.md`.
 On Zenodo: `pr-box-cost`, https://doi.org/10.5281/zenodo.25555142 (all versions). The other four papers' DOIs are pending.
 
