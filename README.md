@@ -21,13 +21,13 @@ Each folder holds the LaTeX source, the built PDF, the references, and each figu
 `paper.json` (title, author, abstract); `literature.md`, the draft-time literature pass; `references-checked.md`, each
 reference resolved against its record; and `zenodo-record.md`, the text of the paper's archive record. This is release
 v1.2.1: v1.2, whose notes are `papers/RELEASE-NOTES-v1.2.md`, with the DOI of `pr-box-cost` added, those of v1.1 `papers/RELEASE-NOTES-v1.1.md`, and those of v1.0,
-which the papers cite, `papers/RELEASE-NOTES-v1.0.md`. 
+which the papers cite, `papers/RELEASE-NOTES-v1.0.md`.
 On Zenodo: `pr-box-cost`, https://doi.org/10.5281/zenodo.25555142 (all versions). The other four papers' DOIs are pending.
 
 ## Claims
 
-`claims.md` lists every claim the papers make -- 36 in all -- with its status: `proved` (a Lean theorem, 6), `computed`
-(a test and the log of its run, 13), `derived` (a derivation written out, 16) or `stated` (as its paper states it, not
+`claims.md` lists every claim the papers make -- 37 in all -- with its status: `proved` (a Lean theorem, 6), `computed`
+(a test and the log of its run, 13), `derived` (a derivation written out, 17) or `stated` (as its paper states it, not
 re-examined, 1). Each entry names its evidence. `review/` holds the referee checks of the papers and the attack on each
 before release.
 
