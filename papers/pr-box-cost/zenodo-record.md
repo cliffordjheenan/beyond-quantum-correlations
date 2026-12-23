@@ -1,5 +1,7 @@
 # Zenodo record for "The relative-entropy cost of a Popescu–Rohrlich box in pilot-wave theory": the text of its record
 
+Deposited 2026-12-23 by the author: 10.5281/zenodo.25555142 (all versions), 10.5281/zenodo.25555143 (version 1).
+
 One record per paper, with its own concept DOI (the author's plan). Depositing is the
 author's. The fields follow Zenodo's policy on AI for depositors
 (https://support.zenodo.org/help/en-gb/13-policies/227-use-of-artificial-intelligence-ai, read 2026-12-02).
